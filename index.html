@@ -36,18 +36,35 @@ small{display:block;margin-top:22px;color:#789282;line-height:1.6}@media(max-wid
 <small>Trang này tự kiểm tra định kỳ. Khi shop hoạt động lại, bạn sẽ được chuyển về trang chính sau vài giây và có thể hủy chuyển hướng.</small>
 </main>
 <script>
-const u='https://shoplq.duckdns.org/assets/heroes/hero-01.webp',s=document.getElementById('status'),d=document.getElementById('dot'),c=document.getElementById('cancel');
+/* maintenance-redirect-backup-v1: only return when the backend explicitly
+   reports maintenance=false twice. A reachable homepage/image is not enough,
+   otherwise maintenance ON would bounce backup -> shop -> backup. */
+const API='https://api-shoplq.duckdns.org/api/maintenance',s=document.getElementById('status'),d=document.getElementById('dot'),c=document.getElementById('cancel');
 let n=0,t=null,stop=false;
-c.onclick=()=>{stop=true;clearTimeout(t);c.style.display='none';s.textContent='Trang chính đã hoạt động. Bấm nút phía trên khi bạn muốn vào shop.'};
-function check(){
+c.onclick=()=>{stop=true;clearTimeout(t);c.style.display='none';s.textContent='Shop đã mở lại. Bấm nút phía trên khi bạn muốn vào shop.'};
+async function check(){
  if(stop)return;
- const i=new Image(),started=Date.now();
- i.onload=()=>{n++;d.className='dot ok';s.textContent='Trang chính đã hoạt động lại. Đang chuẩn bị chuyển hướng…';
-  if(n>=2&&!t){let left=5;c.style.display='block';const tick=()=>{if(stop)return;s.textContent=`Trang chính đã hoạt động lại. Tự chuyển sau ${left} giây…`;if(left--<=0)location.href='https://shoplq.duckdns.org';else t=setTimeout(tick,1000)};tick()}
-  else setTimeout(check,3000)};
- i.onerror=()=>{n=0;d.className='dot bad';s.textContent='Trang chính chưa phản hồi. Đang tự kiểm tra lại…';setTimeout(check,15000)};
- i.src=u+'?check='+Date.now();
- setTimeout(()=>{if(!i.complete){i.src='';i.onerror()}},8000);
+ try{
+  const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),6000);
+  const r=await fetch(API,{cache:'no-store',credentials:'omit',headers:{Accept:'application/json'},signal:ctl.signal});
+  clearTimeout(timer);
+  if(!r.ok)throw new Error('maintenance status '+r.status);
+  const data=await r.json();
+  if(data&&data.maintenance===true){
+   n=0;d.className='dot';s.textContent='Shop đang bảo trì. Trang này sẽ tự kiểm tra lại…';
+   setTimeout(check,15000);return;
+  }
+  if(!data||data.maintenance!==false)throw new Error('invalid maintenance status');
+  n++;d.className='dot ok';s.textContent='Shop đã mở lại. Đang chuẩn bị chuyển hướng…';
+  if(n>=2&&!t){
+   let left=5;c.style.display='block';
+   const tick=()=>{if(stop)return;s.textContent=`Shop đã mở lại. Tự chuyển sau ${left} giây…`;if(left--<=0)location.href='https://shoplq.duckdns.org/';else t=setTimeout(tick,1000)};
+   tick();
+  }else setTimeout(check,3000);
+ }catch(e){
+  n=0;d.className='dot bad';s.textContent='Chưa xác nhận được trạng thái shop. Đang tự kiểm tra lại…';
+  setTimeout(check,15000);
+ }
 }
 check();
 </script>
