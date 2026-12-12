@@ -16,3 +16,30 @@
 .smTime{font-size:11px;opacity:.65;margin-top:4px}.smComposer{display:flex;gap:8px;padding:11px;border-top:1px solid #e5ebe7}.smComposer textarea{flex:1;resize:none;border:1px solid #d8e2dc;border-radius:16px;padding:10px;font:15px system-ui;max-height:90px}.smSend{border:0;border-radius:16px;background:#0b5d43;color:#fff;padding:0 16px;font-weight:750;cursor:pointer}
 .smNote{padding:10px 14px;color:#9a3412;background:#fff7ed;font-size:13px;display:none}
 @media(max-width:640px){#smBtn{right:14px;bottom:86px}#smPanel{right:12px;bottom:154px;height:min(620px,calc(100dvh - 170px))}}
+
+.smGrant{padding:10px 11px;border-bottom:1px solid #e5e7eb;display:grid;gap:7px}.smGrantH{font-weight:700}.smGrant input{padding:9px;border:1px solid #d1d5db;border-radius:9px}.smGrantRow{display:flex;justify-content:space-between;gap:8px;padding:6px 0}.smGrantRow button{border:0;border-radius:8px;padding:5px 9px;background:#fee2e2;color:#991b1b;cursor:pointer}
+
+/* messaging-panel-logic-scroll-v1 */
+#smPanel{max-height:calc(100dvh - 24px)}
+#smPanel.open{min-height:0}
+.smHead,.smSearch,.smNote,.smComposer{flex:0 0 auto}
+#smList{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;scrollbar-gutter:stable}
+#smChat{flex:1 1 auto;min-height:0}
+#smMsgs{min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+.smSectionH{position:sticky;top:0;z-index:1;padding:10px 11px 5px;background:rgba(255,255,255,.96);color:#315548;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.smGrant{flex:0 1 auto;min-height:0;max-height:46%;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;border-top:1px solid #e5e7eb;border-bottom:0;background:#fbfaf7;padding:0}
+.smGrant>summary{position:sticky;top:0;z-index:1;cursor:pointer;list-style:none;padding:12px 14px;background:#fbfaf7;color:#315548;font-weight:800}
+.smGrant>summary::-webkit-details-marker{display:none}
+.smGrant>summary:after{content:"▸";float:right}
+.smGrant[open]>summary:after{content:"▾"}
+.smGrantBody{display:grid;gap:8px;padding:0 12px 12px}
+.smGrantBody input{width:100%;box-sizing:border-box;padding:10px;border:1px solid #d1d5db;border-radius:10px;font-size:15px}
+.smGrantBtn{width:100%;padding:11px}
+.smGrantList{min-height:0}
+.smGrantRow{align-items:center}
+.smGrantRow span{min-width:0;overflow-wrap:anywhere}
+@media(max-width:640px){
+ #smPanel{left:8px;right:8px;width:auto;bottom:calc(86px + env(safe-area-inset-bottom));height:min(680px,calc(100dvh - 104px));max-height:calc(100dvh - 104px);border-radius:18px}
+ .smGrant{max-height:52%}
+ .smRow{min-height:58px}
+}

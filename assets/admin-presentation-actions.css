@@ -1,0 +1,44 @@
+/* admin-presentation-actions-v1 */
+#sec-orders,#sec-support,#sec-notify,#sec-audit{grid-column:1/-1!important;width:100%!important;max-width:none!important;box-sizing:border-box}
+#sec-orders{overflow:hidden}
+#sec-orders .card-head,#sec-support .ap-head,#sec-notify .ap-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
+#sec-orders .mgmt-filters{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;width:100%}
+#sec-orders .mgmt-filters .field:first-child{grid-column:span 2}
+#sec-orders #ohWrap,.oh-wrap{width:100%!important;max-width:none!important;box-sizing:border-box;margin:16px 0 0!important;padding:18px!important;border-radius:18px!important;box-shadow:0 14px 34px rgba(2,20,16,.22)}
+#sec-orders .oh-controls{display:flex!important;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;width:100%}
+#sec-orders .oh-show{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+#sec-orders .oh-search{display:flex;align-items:center;gap:10px;flex:1 1 340px;justify-content:flex-end}
+#sec-orders .oh-search input{flex:1 1 260px;max-width:520px;min-width:0}
+#sec-orders .oh-show select{width:auto;min-width:76px}
+#sec-orders #ohBody{width:100%;overflow-x:auto;border:1px solid rgba(148,184,169,.24);border-radius:14px;margin-top:14px}
+#sec-orders .oh-table{width:100%!important;min-width:920px}
+#sec-orders .oh-table th{white-space:nowrap}
+#sec-orders .oh-pager{justify-content:flex-end!important;gap:10px}
+#sec-orders .oh-pager button{min-width:92px}
+.ap-action-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+.ap-action-chip{appearance:none;border:1px solid #b9d2c6;background:#eef7f2;color:#07583f;border-radius:999px;padding:6px 10px;min-height:32px!important;font:inherit;font-size:12px;font-weight:700;cursor:pointer;line-height:1.2}
+.ap-action-chip:hover{border-color:#0b6b4f;background:#dff2e8}
+.ap-action-chip.ap-active{background:#064e3b;border-color:#064e3b;color:#fff}
+.ap-action-hint{display:block;margin-top:7px;color:#64766d;font-size:12px;line-height:1.4}
+#sec-notify .af-input,#sec-support .af-input{width:100%;box-sizing:border-box}
+#sec-notify .ap-check-row,#sec-system label:has(>input[type="checkbox"]),#sec-wheel label:has(>input[type="checkbox"]){display:flex!important;align-items:center;gap:10px;width:fit-content;max-width:100%;margin:12px 0;padding:10px 14px;border:1px solid #cfe0d6;border-radius:12px;background:#f2f8f4;color:#173b2e;font-weight:700;cursor:pointer;line-height:1.35}
+#sec-notify input[type="checkbox"],#sec-system input[type="checkbox"],#sec-wheel input[type="checkbox"]{flex:0 0 auto;width:20px!important;height:20px!important;min-height:20px!important;margin:0!important;padding:0!important;accent-color:#067a55;cursor:pointer}
+#sec-notify .ap-check-row:has(input:checked){border-color:#0b6b4f;background:#e2f3ea;box-shadow:0 0 0 3px rgba(11,107,79,.12)}
+#sec-notify .ap-users-disabled{opacity:.48}
+#sec-notify .ap-notify-hint{margin:-4px 0 12px;color:#64766d;font-size:13px}
+#sec-support{padding-bottom:20px}
+#sec-support .ap-subtitle{margin:6px 0 0;color:#64766d;line-height:1.5}
+#sec-support #afSupportLoad{margin:0}
+#sec-support #afSupportOut{margin-top:16px}
+#sec-support .af-noti,#sec-support #afSupportDetail .af-noti{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 16px;margin:10px 0;border:1px solid #dbe7df;border-radius:14px;background:#fbfdfb;line-height:1.5}
+#sec-support #afSupportDetail{margin-top:16px}
+#sec-support #afSupportDetail textarea{min-height:110px;resize:vertical}
+#sec-support .ap-empty{padding:18px;border:1px dashed #b9d2c6;border-radius:14px;background:#f6faf7;color:#52665b;text-align:center}
+@media(max-width:760px){
+ #sec-orders .mgmt-filters{grid-template-columns:1fr}
+ #sec-orders .mgmt-filters .field:first-child{grid-column:auto}
+ #sec-orders .oh-search{justify-content:stretch}
+ #sec-orders .oh-search input{max-width:none}
+ #sec-orders .oh-pager{justify-content:center!important}
+ #sec-notify .ap-check-row{width:100%;box-sizing:border-box}
+}

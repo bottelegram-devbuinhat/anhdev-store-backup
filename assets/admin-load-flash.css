@@ -1,0 +1,22 @@
+/* admin-load-flash-v1: no section flash on admin load.
+   Loaded in <head> (external file, CSP style-src 'self') so these rules
+   apply before first paint: every admin section starts hidden, only the
+   active one (set by admin-load-flash.js from the URL hash) is shown.
+   Previously all ~25 sections rendered stacked, then lazy payloads wrapped
+   tables in scroll frames seconds later -> flash + layout jump, and
+   content-visibility could leave some info blank. */
+#dashSec>section[id^="sec-"],
+main.content>section[id^="sec-"]{display:none!important}
+#dashSec>section[id^="sec-"].alf-active,
+main.content>section[id^="sec-"].alf-active{display:block!important;content-visibility:visible!important;contain-intrinsic-size:none!important}
+/* Overview (page head + stat cards) only on the Tổng quan view. */
+body:not(.alf-overview) #dashSec>.page-head,
+body:not(.alf-overview) #dashSec>.stat-grid{display:none!important}
+/* Loading skeleton: only while authed but not yet initialized. */
+#alfSkeleton{display:none}
+body.admin-authed:not(.alf-ready) #alfSkeleton{display:block;padding:8px 2px}
+body.admin-authed:not(.alf-ready) #dashSec{visibility:hidden}
+.alf-skel-bar{height:18px;border-radius:8px;margin:14px 0;background:linear-gradient(90deg,#e7e2d6 25%,#f4efe3 50%,#e7e2d6 75%);background-size:200% 100%;animation:alfShimmer 1.2s infinite}
+.alf-skel-bar.w40{width:40%}.alf-skel-bar.w70{width:70%}.alf-skel-bar.h120{height:120px}.alf-skel-bar.h220{height:220px}
+@keyframes alfShimmer{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.alf-skel-bar{animation:none}}

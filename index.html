@@ -2,24 +2,23 @@
 <html lang="vi">
   <head>
 <!-- Google Tag Manager -->
-<script src="assets/backup-config.js?v=20261212"></script><script src="assets/gtm-loader.js"></script>
+<script src="assets/gtm-loader.js"></script>
 <!-- End Google Tag Manager -->
 
     <meta charset="utf-8" />
     <!-- Content Security Policy: chi cho phep tai nguyen trang thuc su dung.
          style-src giu 'unsafe-inline' vi trang co <style> noi tuyen + nhieu style="..."
          (doi het sang file rieng la refactor lon, de vo giao dien). script-src KHONG co
-         'unsafe-inline' vi script chinh da doi sang assets/app.js?v=20261211-adminshop"onTelegramAuth(user)" thanh ham bang eval()
+         'unsafe-inline' vi script chinh da doi sang assets/app.js?v=20261212-contactadmin"onTelegramAuth(user)" thanh ham bang eval()
          (ham __parseFunction trong file widget) — khong co 'unsafe-eval' thi
          widget nem Uncaught EvalError ngay khi tai trang va nut dang nhap
          Telegram khong bao gio hien. Khong co code nao khac cua store dung
          eval (da grep: app.js / animations.js / admin-random-search.js = 0).
          frame-ancestors KHONG de trong <meta> vi trinh duyet bo qua directive
          nay o meta (chi co tac dung qua HTTP header) va log warning console.
-         [DOI-DOMAIN-BACKEND] Khi da dien API_BASE_URL trong assets/app.js?v=20261211-shopsonly"Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-eval' https://telegram.org https://cdn.jsdelivr.net https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://api-shoplq.duckdns.org https://img.vietqr.io https://t.me https://cdn.telegram.org https://www.googletagmanager.com https://*.google-analytics.com; media-src 'self' https://api-shoplq.duckdns.org; connect-src 'self' https://anhdev-balance.nhatdz2k011.workers.dev https://api-shoplq.duckdns.org https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; frame-src https://oauth.telegram.org https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+         [DOI-DOMAIN-BACKEND] Khi da dien API_BASE_URL trong assets/app.js?v=20261212-contactadmin"Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-eval' https://telegram.org https://cdn.jsdelivr.net https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://api-shoplq.duckdns.org https://img.vietqr.io https://t.me https://cdn.telegram.org https://www.googletagmanager.com https://*.google-analytics.com; media-src 'self' https://api-shoplq.duckdns.org; connect-src 'self' https://anhdev-balance.nhatdz2k011.workers.dev https://api-shoplq.duckdns.org https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; frame-src https://oauth.telegram.org https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
     <!-- Frame-buster chong clickjacking: chay dau tien, file rieng de khong vi pham CSP (script-src khong co 'unsafe-inline'). -->
     <script src="assets/frame-buster.js"></script>
-    
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark light" />
     <link rel="icon" href="data:," />
@@ -544,9 +543,14 @@
 @media(max-width:640px){.cat-row{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;padding:2px 2px 8px;margin:10px 0;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}.cat-row::-webkit-scrollbar{display:none}.cat-btn{flex:0 0 auto;white-space:nowrap;max-width:82vw;padding:8px 12px;gap:7px;font-size:13px}.cat-btn img,.cat-icon{width:24px;height:24px}}
 </style>
 <style id="storeShopsOnlyStyle">/* store-shops-only-v1 */#products,#comboSection,#buySubmenu{display:none!important}</style>
-<link rel="stylesheet" href="assets/account-features.css?v=20261212"><!-- admin-wheel-history-support-v1 -->
-<link rel="stylesheet" href="assets/store-messaging.css?v=20261212"><!-- store-messaging-v1 -->
-<link rel="stylesheet" href="assets/order-history.css?v=20261212"><!-- order-history-compact-v1 -->
+<link rel="stylesheet" href="assets/account-features.css?v=20261212-accountpanel"><!-- admin-wheel-history-support-v1 -->
+<link rel="stylesheet" href="assets/store-messaging.css?v=20261212-panel-scroll"><!-- store-messaging-v1 -->
+<link rel="stylesheet" href="assets/order-history.css?v=20261212-detail1"><!-- order-history-compact-v1 -->
+<!-- order-history-detail-resource-v1 -->
+<link rel="stylesheet" href="assets/ui-ux-upgrade.css?v=20261212-uiux"><!-- ui-ux-upgrade-v1 --><script src="assets/ui-ux-upgrade.js?v=20261212-perf2"></script><link rel="stylesheet" href="assets/remove-redundant-ui.css?v=20261212-redundant"><!-- remove-redundant-ui-v1 --><script src="assets/remove-redundant-ui.js?v=20261212-perf2" defer></script><script src="assets/wheel-purchase-spins.js?v=20261212-perf2" defer></script><!-- wheel-purchase-spins-v2 --><link rel="stylesheet" href="assets/order-detail-resource-fix.css?v=20261212-odr1"><!-- order-detail-backup-fix-v1 -->
+<link rel="stylesheet" href="assets/account-white-exact.css?v=20261212-whiteexact1"><!-- account-white-exact-v1 -->
+<link rel="stylesheet" href="assets/account-fullpage.css?v=20261212-fullpage1"><!-- account-fullpage-v1 -->
+<script src="assets/backup-config.js?v=20261212-odr1"></script>
 </head>
   <body>
 <!-- Google Tag Manager (noscript) -->
@@ -721,7 +725,7 @@
           <!-- ======== VIEW: HOME ======== -->
           <section class="view active" id="view-home">
             <div class="hero">
-              <img class="bg" src="https://shoplq.duckdns.org/assets/heroes/hero-01.webp" alt="Ảnh tướng Liên Quân Mobile trong banner kho tài khoản" loading="eager" decoding="async" fetchpriority="high" width="1920" height="1080" />
+              <img class="bg" src="assets/heroes/hero-01.webp" alt="Ảnh tướng Liên Quân Mobile trong banner kho tài khoản" loading="eager" decoding="async" fetchpriority="high" width="1920" height="1080" />
               <canvas id="heroFx" aria-hidden="true"></canvas>
               <div class="hero-inner">
                 <div class="kicker" data-i18n="heroKicker">Liên Quân Mobile · Kho Telegram &amp; Website</div>
@@ -941,7 +945,7 @@
                 <button class="btn pay-btn-gold" id="payConfirmBtn">Xác nhận đã chuyển</button>
                 <button class="btn pay-btn-ghost" id="payBackBtn" data-i18n="payBack">Huỷ</button>
               </div>
-              <p class="pay-support" id="paySupport" data-i18n-html="paySupport" hidden>Bạn đã chuyển xong nhưng tiền chưa vào ví? Liên hệ <a id="paySupportLink" href="https://t.me/devbn_bot" target="_blank" rel="noopener noreferrer">Hỗ trợ</a> — admin sẽ kiểm tra và cộng tiền cho bạn.</p>
+              <p class="pay-support" id="paySupport" data-i18n-html="paySupport" hidden>Bạn đã chuyển xong nhưng tiền chưa vào ví? Liên hệ <a id="paySupportLink" href="https://t.me/koka113" target="_blank" rel="noopener noreferrer">Hỗ trợ</a> — admin sẽ kiểm tra và cộng tiền cho bạn.</p>
             </div>
           </section>
 
@@ -990,7 +994,7 @@
         <div class="form-err" id="authErr"></div>
         <!-- Đăng nhập / Tạo tài khoản web (tên đăng nhập + mật khẩu) qua backend VPS.
              Backend (Flask) băm mật khẩu bằng bcrypt và cấp JWT + HttpOnly cookie;
-             xem API_BASE_URL trong assets/app.js?v=20261211-shopsonly"chưa cấu hình", không tạo tài khoản ảo. -->
+             xem API_BASE_URL trong assets/app.js?v=20261212-contactadmin"chưa cấu hình", không tạo tài khoản ảo. -->
         <form id="authForm" novalidate>
           <!-- Uiverse glitch card header (Phase 1): chi trang tri, form + ID giu nguyen -->
           <div class="uiv-glitch-head">
@@ -1125,12 +1129,20 @@
     <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" integrity="sha384-O55L/6rhHr9CFvrxqv5luxOCcmVaBmETbZbJDP+Do8T0pztTACsFBD/IXCNkj7DV" crossorigin="anonymous" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" integrity="sha384-sPwMflxqfAN+Q5mvlkLmHiX3PORGbZSXHiSGPTXT9VHCD/AB+b+r+vJWsqprv+7k" crossorigin="anonymous" defer></script>
     <script src="assets/check-loading.js" defer></script>
-    <script src="assets/app.js?v=20261211-shopsonly" defer></script>
+    <script src="assets/app.js?v=20261212-contactadmin" defer></script>
     <script src="assets/music-player.js" defer></script>
     <script src="assets/animations.js" defer></script>
   <script src="assets/categories.js?v=20261211-shopsonly" defer></script>
-<script src="assets/account-features.js?v=20261212" defer></script>
-<script src="assets/store-messaging.js?v=20261212" defer></script>
-<script src="assets/order-history.js?v=20261212" defer></script>
+<script src="assets/account-page.js?v=20261212-accountpanel" defer></script><!-- account-hidden-page-v1 --><script src="assets/account-features.js?v=20261212-accountpanel" defer></script><link rel="stylesheet" href="assets/account-panel.css?v=20261212-accountpanel"><!-- account-panel-v1 --><script src="assets/account-panel.js?v=20261212-accountpanel" defer></script>
+
+
+<script src="assets/store-messaging.js?v=20261212-panel-scroll" defer></script>
+<script src="assets/order-history.js?v=20261212-detail1" defer></script>
+<!-- messaging-admin-grant-v1 -->
+<script src="assets/delete-fix.js?v=20261212-deletefix"></script><!-- delete-functions-fix-v1 -->
+<script src="assets/tz-vn.js?v=20261212-tzvn" defer></script><!-- timezone-maintenance-top-v1 -->
+<script src="assets/order-detail-resource-fix.js?v=20261212-odr1" defer></script>
+<script src="assets/account-white-exact.js?v=20261212-whiteexact1" defer></script>
+<script src="assets/account-fullpage.js?v=20261212-fullpage1" defer></script>
 </body>
 </html>

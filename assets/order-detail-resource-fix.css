@@ -1,0 +1,12 @@
+/* order-detail-backup-fix-v1 */
+.odr-modal{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(4,20,16,.62);padding:16px;box-sizing:border-box}
+.odr-dialog{position:relative;width:min(760px,100%);max-height:88vh;overflow:auto;background:#0b2e25;color:#f5efe0;border:1px solid rgba(216,178,90,.45);border-radius:16px;padding:20px;box-sizing:border-box}
+.odr-dialog h3{margin:0 36px 14px 0;font-size:20px}
+.odr-close{position:absolute;top:10px;right:12px;width:36px;height:36px;border:0;border-radius:50%;background:rgba(255,255,255,.1);color:#fff;font-size:22px;cursor:pointer}
+.odr-table{width:100%;border-collapse:collapse}
+.odr-table th,.odr-table td{padding:10px 8px;border-bottom:1px solid rgba(255,255,255,.12);text-align:left;vertical-align:top}
+.odr-resource{word-break:break-all;white-space:pre-wrap;font-family:ui-monospace,Menlo,Consolas,monospace}
+.odr-muted{color:#b9c8bd;font-size:13px;margin-top:4px}
+.odr-copy{min-height:40px;padding:8px 14px;border:0;border-radius:10px;background:#c0392b;color:#fff;font-weight:700;cursor:pointer;white-space:nowrap}
+.odr-copy:hover{background:#a93226}
+@media(max-width:640px){.odr-dialog{padding:14px}.odr-table th,.odr-table td{padding:8px 5px}}

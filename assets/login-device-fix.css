@@ -1,0 +1,7 @@
+/* login-device-fix-v1: login history table never clips columns */
+#sec-loginhist .table-wrap{overflow-x:auto;overflow-y:auto;max-height:min(560px,68vh);-webkit-overflow-scrolling:touch;scrollbar-gutter:stable}
+#sec-loginhist table{min-width:980px;width:100%;border-collapse:separate;border-spacing:0}
+#sec-loginhist th{position:sticky;top:0;z-index:2;white-space:nowrap}
+#sec-loginhist th,#sec-loginhist td{white-space:nowrap;vertical-align:middle}
+#sec-loginhist td:nth-child(5){white-space:normal;min-width:150px;overflow-wrap:anywhere}
+@media(max-width:760px){#sec-loginhist table{min-width:860px}#sec-loginhist .table-wrap{max-height:62vh}}

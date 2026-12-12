@@ -55,3 +55,7 @@
 .af-header-menu .af-icon{width:20px;height:20px;flex:0 0 20px;display:grid;place-items:center;color:#35c4a0}
 .af-header-menu .af-icon svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:759px){.af-header-menu{left:12px!important;right:12px;width:auto}.af-role-badge{font-size:10px;padding-inline:7px}}
+/* bell-discount-cleanup-v1: chat is bottom:92px/58px desktop, 86px mobile; bell sits above it */
+.af-bell{bottom:162px!important;z-index:9997!important}
+.af-notis{bottom:222px!important;z-index:9999!important}
+@media(max-width:640px){.af-bell{right:14px!important;bottom:156px!important}.af-notis{right:12px!important;bottom:216px!important;width:calc(100vw - 24px)!important}}

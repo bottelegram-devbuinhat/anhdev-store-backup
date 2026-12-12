@@ -7,8 +7,8 @@
   /* ===== LINK HỖ TRỢ / TÀI KHOẢN ADMIN =====
      Link mà chữ "Hỗ trợ" (màu xanh) ở trang thanh toán trỏ tới — khách đã chuyển khoản
      xong bấm vào đây để nhắn admin. ĐỔI LINK NÀY thành acc admin của bạn khi có
-     (vd "https://t.me/ten_admin"). Mặc định đang trỏ về bot @devbn_bot. */
-  var ADMIN_SUPPORT_URL = "https://t.me/devbn_bot";
+     (vd "https://t.me/ten_admin"). Mặc định trỏ về admin @koka113. */
+  var ADMIN_SUPPORT_URL = "https://t.me/koka113"; /* contact-admin-fix-v1 */
 
   /* ===== BACKEND VPS — TÀI KHOẢN WEB + NẠP THẺ CÀO (Flask) =====
      Để trống "" = chưa cấu hình: form nạp thẻ qua máy chủ + đăng nhập TK/MK
@@ -3210,7 +3210,7 @@
     if (adminModulePromise) return adminModulePromise;
     var loader = (typeof window !== "undefined" && typeof window.__adminModuleLoader === "function")
       ? window.__adminModuleLoader()
-      : import("./admin-random-search.js");
+      : import("./admin-random-search.js?v=20261212-rolebadge");
     adminModulePromise = Promise.resolve(loader).then(function(m){
       adminModule = m;
       return m;
@@ -4921,7 +4921,7 @@
   var I18N_EN_HTML = {
     heroTitle:'Account warehouse <br />ANHDEV',
     payQrSub:'Use your <b>Internet Banking app</b> or a QR-capable camera app to scan the code',
-    paySupport:'Already transferred but the balance has not arrived? Contact <a id="paySupportLink" href="https://t.me/devbn_bot" target="_blank" rel="noopener noreferrer">Support</a> — the admin will check and credit you.'
+    paySupport:'Already transferred but the balance has not arrived? Contact <a id="paySupportLink" href="https://t.me/koka113" target="_blank" rel="noopener noreferrer">Support</a> — the admin will check and credit you.'
   };
   function captureVi(){
     $$("[data-i18n]").forEach(function(el){ I18N_VI[el.getAttribute("data-i18n")] = el.textContent; });
@@ -4994,7 +4994,7 @@
      từ đầu cho ảnh mới. */
   var HERO_COUNT = 20;
   var HERO_KEY = "anhdev_hero_idx";
-  var HERO_DEFAULT = "https://shoplq.duckdns.org/assets/heroes/hero-01.webp";
+  var HERO_DEFAULT = "assets/heroes/hero-01.webp";
   function heroSrc(i){ return "assets/heroes/hero-" + String(i + 1).padStart(2, "0") + ".webp"; }
   function heroStorage(){
     try { if (window.localStorage) return window.localStorage; } catch (e) {}

@@ -1,0 +1,21 @@
+/* ui-ux-upgrade-v1 — AnhDev emerald/champagne design layer */
+:root{--ad-emerald:#064e3b;--ad-emerald2:#0b6b4f;--ad-gold:#d6b25e;--ad-gold2:#f2d492;--ad-ink:#10231c;--ad-muted:#5d6f68;--ad-bg:#f6f3ea;--ad-card:#fffdf7;--ad-line:#e3ddcb;--ad-radius:18px;--ad-shadow:0 14px 36px rgba(6,78,59,.13);--ad-z-menu:9000;--ad-z-panel:9500;--ad-z-modal:10000}
+html{scroll-behavior:smooth}body{background:var(--ad-bg);color:var(--ad-ink)}
+:focus-visible{outline:3px solid var(--ad-gold)!important;outline-offset:2px!important}
+button,a,input,select,textarea{min-height:44px}button{cursor:pointer}
+.card,.panel,.shop-card,.product-card,.acc-card,.combo-card,.admin-card,.seller-card{border:1px solid var(--ad-line)!important;border-radius:var(--ad-radius)!important;background:var(--ad-card)!important;box-shadow:0 6px 22px rgba(6,78,59,.08)!important}
+.product-card,.acc-card,.combo-card{padding:14px!important}.product-card h3,.acc-card h3,.combo-card h3{line-height:1.25!important}
+.ad-hide-duplicate{display:none!important}
+.af-bell,.chat-fab,.store-chat-button{z-index:var(--ad-z-panel)!important}.af-notis,.store-chat-panel,.account-dropdown{z-index:var(--ad-z-modal)!important}
+.af-notis,.store-chat-panel{max-width:min(420px,calc(100vw - 24px))!important;max-height:calc(100dvh - 120px)!important;overflow:auto!important;border-radius:20px!important;box-shadow:var(--ad-shadow)!important}
+table{border-collapse:separate;border-spacing:0}th{background:var(--ad-emerald)!important;color:#fff!important}td,th{padding:10px 12px!important}
+input,select,textarea{border:1px solid var(--ad-line)!important;border-radius:12px!important;background:#fff!important;color:var(--ad-ink)!important}
+.btn-primary,.buy-btn,.btn-buy{background:linear-gradient(135deg,var(--ad-emerald),var(--ad-emerald2))!important;color:#fff!important;border:0!important;border-radius:999px!important}
+.price,.product-price,.acc-price{color:var(--ad-emerald)!important;font-weight:800!important}
+/* Admin: never squeeze sections beside login; stack full width */
+main.content{display:block!important;width:100%!important;max-width:1440px;margin-inline:auto}
+main.content>section,main.content>.card,main.content>.panel{width:100%!important;max-width:100%!important;margin:0 0 18px!important;box-sizing:border-box}
+body.ad-authenticated .login-section,body.ad-authenticated #loginSection{display:none!important}
+textarea{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+@media(max-width:760px){.product-card,.acc-card,.combo-card{padding:12px!important}table{display:block;overflow-x:auto;white-space:nowrap}.af-notis,.store-chat-panel{left:12px!important;right:12px!important;width:auto!important}main.content{padding:12px!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}

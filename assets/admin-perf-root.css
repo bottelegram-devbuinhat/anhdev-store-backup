@@ -1,0 +1,29 @@
+/* admin-perf-root-v1: external critical CSS.
+   admin.html CSP is style-src 'self' (no 'unsafe-inline'), so the inline
+   <style> blocks injected by hide-before-login / login-click-fix payloads
+   were BLOCKED by the browser. These rules live in a same-origin file so
+   they actually apply: login first, clickable, admin hidden pre-auth. */
+body:not(.admin-authed) main>*:not(#loginSec),
+body:not(.admin-authed) .sidebar,
+body:not(.admin-authed) .sidebar-overlay,
+body:not(.admin-authed) .topbar-actions,
+body:not(.admin-authed) #chip,
+body:not(.admin-authed) .af-bell,
+body:not(.admin-authed) .af-chat-btn,
+body:not(.admin-authed) .msg-fab,
+body:not(.admin-authed) .chat-fab{display:none!important}
+body:not(.admin-authed) #loginSec{display:block!important;position:relative!important;z-index:50!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
+body:not(.admin-authed) #loginSec *{pointer-events:auto!important}
+body:not(.admin-authed) #loginUser,
+body:not(.admin-authed) #loginPass,
+body:not(.admin-authed) #loginBtn{position:relative!important;z-index:51!important;visibility:visible!important;opacity:1!important}
+body:not(.admin-authed) #loginUser,
+body:not(.admin-authed) #loginPass{cursor:text!important;user-select:text!important}
+body:not(.admin-authed) #loginBtn{cursor:pointer!important}
+body:not(.admin-authed) .af-notis:not(.open),
+body:not(.admin-authed) .store-chat-panel:not(.open),
+body:not(.admin-authed) .modal-wrap:not(.open),
+body:not(.admin-authed) #toast{pointer-events:none!important}
+/* Cap layout/paint cost of the many long admin sections: off-screen
+   sections skip rendering until scrolled near. */
+.apr-lazy-sec{content-visibility:auto;contain-intrinsic-size:auto 640px}

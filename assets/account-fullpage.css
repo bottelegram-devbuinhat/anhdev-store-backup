@@ -1,0 +1,19 @@
+/* account-fullpage-v1: separate account page replacing shop views. Old bottom nav untouched. */
+body.afp-open{overflow:auto!important}
+#view-account{background:#fff}
+body.afp-open #view-account>.panel{background:#fff!important;border:0!important;box-shadow:none!important;padding:0!important}
+body.afp-open #view-account>.panel>h2,body.afp-open #view-account>.panel>.sub{display:none!important}
+#view-account #anhdevAccountPanel.aap-root{position:static!important;inset:auto!important;z-index:auto!important;width:100%}
+#view-account .aap-backdrop,#view-account .aap-head{display:none!important}
+#view-account .aap-drawer{position:static!important;width:100%!important;max-width:none!important;height:auto!important;min-height:0!important;background:#fff!important;box-shadow:none!important;animation:none!important}
+#view-account .aap-body{background:#fff!important;padding:28px 22px 110px!important;overflow:visible!important}
+@media(max-width:820px){#view-account .aap-body{padding:18px 14px 110px!important}}
+/* Long account info/tables: own scroll frame, never clipped/overflow page */
+#view-account .aap-body .af-panel,#view-account .aw-card{min-width:0;max-width:100%;box-sizing:border-box}
+#view-account .aw-meta div,#view-account .aw-fields label{min-width:0}
+#view-account .aw-meta b,#view-account .aw-card{overflow-wrap:anywhere}
+#view-account .afp-scroll{display:block;max-width:100%;max-height:min(520px,65vh);overflow:auto!important;overscroll-behavior:contain;border:1px solid #e3e7ea;border-radius:10px;background:#fff;scrollbar-gutter:stable}
+#view-account .afp-scroll>table{width:max-content;min-width:100%;border-collapse:separate;border-spacing:0}
+#view-account .afp-scroll thead th{position:sticky;top:0;z-index:2;background:#f8fafc!important;box-shadow:0 1px 0 #e5e7eb}
+#view-account .afp-scroll th,#view-account .afp-scroll td{white-space:nowrap}
+#view-account .afp-scroll-list{max-height:min(520px,65vh);overflow:auto!important;overscroll-behavior:contain;scrollbar-gutter:stable}

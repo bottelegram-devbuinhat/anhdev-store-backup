@@ -1,0 +1,24 @@
+/* admin-scroll-wheel-form-v1 */
+.admin-scroll-frame{max-height:min(520px,65vh);overflow:auto;overscroll-behavior:contain;border:1px solid #d8e2dc;border-radius:12px;background:#fff;scrollbar-gutter:stable}
+.admin-scroll-frame>table{margin:0!important;width:100%}
+.admin-scroll-frame thead th{position:sticky;top:0;z-index:3;background:#075e45!important;color:#fff!important;box-shadow:0 1px 0 #d8e2dc}
+.admin-scroll-frame::-webkit-scrollbar{width:10px;height:10px}
+.admin-scroll-frame::-webkit-scrollbar-thumb{background:#9db8ab;border-radius:99px;border:2px solid #fff}
+.af-prize-form{border:1px solid #d8e2dc;border-radius:14px;padding:14px;background:#fbfdfc;margin:10px 0}
+.af-prize-head,.af-prize-row{display:grid;grid-template-columns:minmax(150px,1.5fr) minmax(150px,1.2fr) minmax(105px,.8fr) minmax(90px,.65fr) 72px auto;gap:8px;align-items:end}
+.af-prize-head{font-size:12px;font-weight:700;color:#476257;padding:0 2px 6px}
+.af-prize-row{padding:10px;border:1px solid #e1eae4;border-radius:12px;background:#fff;margin-bottom:8px}
+.af-prize-row label{font-size:12px;font-weight:600;color:#476257}
+.af-prize-row input,.af-prize-row select{width:100%;box-sizing:border-box;margin-top:4px;padding:9px 10px;border:1px solid #c9d8cf;border-radius:9px;background:#fff;color:#12352a;font:inherit}
+.af-prize-row input:disabled{background:#eef3f0;color:#8aa096}
+.af-prize-row .af-invalid{border-color:#d64545!important;outline:2px solid rgba(214,69,69,.15)}
+.af-prize-chance{font-weight:800;color:#075e45;text-align:center;padding-bottom:10px;white-space:nowrap}
+.af-prize-actions{display:flex;gap:6px;padding-bottom:2px}
+.af-prize-actions button,.af-prize-add{border:1px solid #b9cec2;background:#eef7f2;color:#075e45;border-radius:9px;padding:8px 10px;font-weight:700;cursor:pointer;min-height:38px}
+.af-prize-actions button:hover,.af-prize-add:hover{background:#dff0e6}
+.af-prize-add{background:#075e45;color:#fff;border-color:#075e45}
+.af-prize-foot{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.af-prize-total{color:#476257;font-size:13px}
+.af-prize-error{color:#b3261e;font-weight:700;min-height:20px;margin:8px 0 0}
+@media(max-width:900px){.af-prize-head{display:none}.af-prize-row{grid-template-columns:1fr 1fr}.af-prize-chance{text-align:left;padding:0}.admin-scroll-frame{max-height:60vh}}
+@media(max-width:520px){.af-prize-row{grid-template-columns:1fr}}

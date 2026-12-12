@@ -16,13 +16,16 @@
   Chỉ mô phỏng bố cục/màu sắc bằng HTML/CSS/JS tĩnh tự viết,
   không dùng Alpine.js/Webpack/Tailwind runtime của template gốc.
 -->
-<link rel="stylesheet" href="admin.css">
-  <link rel="stylesheet" href="assets/admin-management.css?v=20261212">
-<link rel="stylesheet" href="assets/category-admin.css?v=20261211-panelperf">
-<link rel="stylesheet" href="assets/account-features.css?v=20261212"><!-- admin-wheel-history-support-v1 -->
-<link rel="stylesheet" href="assets/store-messaging.css?v=20261212"><!-- store-messaging-v1 -->
-<link rel="stylesheet" href="assets/order-history.css?v=20261212"><!-- order-history-compact-v1 -->
-<script src="assets/backup-config.js?v=20261212"></script>
+
+  
+
+<!-- admin-wheel-history-support-v1 -->
+<!-- store-messaging-v1 -->
+<!-- order-history-compact-v1 -->
+<!-- order-history-detail-resource-v1 -->
+<!-- ui-ux-upgrade-v1 --><!-- remove-redundant-ui-v1 --><style id="admin-hide-before-login">body:not(.admin-authed) main>*:not(#loginSec),body:not(.admin-authed) .sidebar,body:not(.admin-authed) .sidebar-overlay,body:not(.admin-authed) .topbar-actions,body:not(.admin-authed) #chip,body:not(.admin-authed) .af-bell,body:not(.admin-authed) .af-chat-btn,body:not(.admin-authed) .msg-fab,body:not(.admin-authed) .chat-fab{display:none!important}body:not(.admin-authed) #loginSec{display:block!important}</style><!-- admin-presentation-actions-v1 --><!-- admin-scroll-wheel-form-v1 --><style id="admin-login-click-fix">body:not(.admin-authed) .main-wrap,body:not(.admin-authed) main.content,body:not(.admin-authed) #loginSec,body:not(.admin-authed) #loginSec *{pointer-events:auto!important}body:not(.admin-authed) #loginSec{position:relative!important;z-index:50!important;visibility:visible!important;opacity:1!important}body:not(.admin-authed) #loginUser,body:not(.admin-authed) #loginPass,body:not(.admin-authed) #loginBtn{position:relative!important;z-index:51!important;visibility:visible!important;opacity:1!important}body:not(.admin-authed) #loginUser,body:not(.admin-authed) #loginPass{cursor:text!important;user-select:text!important}body:not(.admin-authed) #loginBtn{cursor:pointer!important}body:not(.admin-authed) .sidebar,body:not(.admin-authed) #sidebarOverlay,body:not(.admin-authed) .sidebar-overlay{display:none!important;pointer-events:none!important}body:not(.admin-authed) .af-notis:not(.open),body:not(.admin-authed) .store-chat-panel:not(.open),body:not(.admin-authed) .modal-wrap:not(.open),body:not(.admin-authed) #announcementModal[hidden],body:not(.admin-authed) #ohModal[hidden]{pointer-events:none!important}body:not(.admin-authed) #toast{pointer-events:none!important}body:not(.admin-authed) #toast *{pointer-events:auto!important}</style><!-- wheel-purchase-spins-v2 --><link rel="stylesheet" href="assets/admin-perf-root.css?v=20261212-perfroot"><!-- admin-load-flash-v1 --><link rel="stylesheet" href="assets/admin-load-flash.css?v=20261212-loadflash"><link rel="stylesheet" href="assets/admin-bundle.css?v=20261212-perfroot"><script src="assets/admin-perf-root.js?v=20261212-perfroot"></script><script src="assets/admin-load-flash.js?v=20261212-loadflash"></script><link rel="stylesheet" href="assets/login-device-fix.css?v=20261212-ldf"><!-- login-device-fix-v1 -->
+<link rel="stylesheet" href="assets/order-detail-resource-fix.css?v=20261212-odr1"><!-- order-detail-backup-fix-v1 -->
+<script src="assets/backup-config.js?v=20261212-odr1"></script>
 </head>
 <body class="logged-out">
 <div class="app">
@@ -159,7 +162,7 @@
       </div>
     </header>
 
-    <main class="content">
+    <main class="content"><div id="alfSkeleton" aria-hidden="true"><div class="alf-skel-bar w40"></div><div class="alf-skel-bar h120"></div><div class="alf-skel-bar w70"></div><div class="alf-skel-bar h220"></div></div>
       <!-- Đăng nhập -->
       <section id="loginSec" class="login-wrap">
         <div class="card login-card">
@@ -1053,10 +1056,15 @@
 <div id="toast" aria-live="polite"></div>
 
 <script src="admin.js?v=20261211-combotoggle" defer></script>
-<script src="assets/admin-management.js?v=20261212" defer></script>
-<script src="assets/category-admin.js?v=20261211-combotoggle" defer></script>
-<!-- combo-check-price-per-acc-v1 --><!-- combo-check-cleanup-v1 --><!-- combo-check-toggle-v1 --><script src="assets/account-features.js?v=20261212" defer></script>
-<script src="assets/store-messaging.js?v=20261212" defer></script>
-<script src="assets/order-history.js?v=20261212" defer></script>
+
+
+<!-- combo-check-price-per-acc-v1 --><!-- combo-check-cleanup-v1 --><!-- combo-check-toggle-v1 --><!-- account-hidden-page-v1 --><!-- account-panel-v1 -->
+
+
+<!-- messaging-admin-grant-v1 -->
+<script src="assets/admin-auth-guard.js?v=20261212-hide"></script><script src="assets/delete-fix.js?v=20261212-deletefix"></script><!-- delete-functions-fix-v1 -->
+<script src="assets/login-device-fix.js?v=20261212-ldf" defer></script>
+<script src="assets/tz-vn.js?v=20261212-tzvn" defer></script><!-- timezone-maintenance-top-v1 -->
+<script src="assets/order-detail-resource-fix.js?v=20261212-odr1" defer></script>
 </body>
 </html>
