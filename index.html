@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Trang dự phòng AnhDev Store">
+<title>AnhDev Store — Trang dự phòng</title>
+<style>
+:root{--bg:#07110d;--card:#0d1d16;--line:#234236;--text:#f4fbf7;--muted:#a9c4b5;--gold:#e8c476;--green:#1f9d68;--red:#ff6b6b}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(800px 500px at 50% -10%,#174c36 0,transparent 60%),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{width:min(680px,100%);background:color-mix(in srgb,var(--card) 92%,transparent);border:1px solid var(--line);border-radius:24px;padding:clamp(24px,6vw,48px);box-shadow:0 24px 80px #0008;text-align:center}
+.logo{width:72px;height:72px;margin:auto;display:grid;place-items:center;border-radius:20px;background:linear-gradient(145deg,#145c3e,#0b2d20);border:1px solid #2d6b4e;font-size:34px}
+.eyebrow{margin:20px 0 8px;color:var(--gold);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12px}
+h1{margin:0;font-size:clamp(30px,7vw,52px);line-height:1.08}p{color:var(--muted);line-height:1.7;font-size:17px}
+.status{display:flex;gap:10px;align-items:center;justify-content:center;margin:26px auto;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:#081711}
+.dot{width:11px;height:11px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 6px #e8c47622;animation:pulse 1.6s infinite}.dot.ok{background:var(--green);box-shadow:0 0 0 6px #1f9d6822}.dot.bad{background:var(--red);box-shadow:0 0 0 6px #ff6b6b22}
+@keyframes pulse{50%{transform:scale(1.25);opacity:.65}}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}a,button{min-height:52px;border-radius:14px;padding:14px 18px;font:inherit;font-weight:750;text-decoration:none;display:grid;place-items:center;cursor:pointer}
+.primary{background:var(--gold);color:#1d1605;border:0}.secondary{background:transparent;color:var(--text);border:1px solid var(--line)}#cancel{display:none;width:100%;margin-top:12px;background:transparent;color:var(--muted);border:1px solid var(--line)}
+small{display:block;margin-top:22px;color:#789282;line-height:1.6}@media(max-width:560px){.actions{grid-template-columns:1fr}body{padding:12px}main{border-radius:20px}}
+@media(prefers-reduced-motion:reduce){.dot{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<div class="logo" aria-hidden="true">◆</div>
+<div class="eyebrow">AnhDev Store · Trang dự phòng</div>
+<h1>Shop đang bảo trì</h1>
+<p>Trang chính có thể đang gián đoạn hoặc bảo trì. Bạn vẫn có thể thử vào shop, hoặc liên hệ qua Telegram để được hỗ trợ mua hàng và kiểm tra đơn.</p>
+<div class="status" role="status" aria-live="polite"><span id="dot" class="dot"></span><span id="status">Đang kiểm tra trang chính…</span></div>
+<div class="actions">
+<a class="primary" href="https://shoplq.duckdns.org">Vào AnhDev Store</a>
+<a class="secondary" href="https://t.me/devbn_bot">Telegram @devbn_bot</a>
+</div>
+<button id="cancel" type="button">Ở lại trang dự phòng</button>
+<small>Trang này tự kiểm tra định kỳ. Khi shop hoạt động lại, bạn sẽ được chuyển về trang chính sau vài giây và có thể hủy chuyển hướng.</small>
+</main>
+<script>
+const u='https://shoplq.duckdns.org/assets/heroes/hero-01.webp',s=document.getElementById('status'),d=document.getElementById('dot'),c=document.getElementById('cancel');
+let n=0,t=null,stop=false;
+c.onclick=()=>{stop=true;clearTimeout(t);c.style.display='none';s.textContent='Trang chính đã hoạt động. Bấm nút phía trên khi bạn muốn vào shop.'};
+function check(){
+ if(stop)return;
+ const i=new Image(),started=Date.now();
+ i.onload=()=>{n++;d.className='dot ok';s.textContent='Trang chính đã hoạt động lại. Đang chuẩn bị chuyển hướng…';
+  if(n>=2&&!t){let left=5;c.style.display='block';const tick=()=>{if(stop)return;s.textContent=`Trang chính đã hoạt động lại. Tự chuyển sau ${left} giây…`;if(left--<=0)location.href='https://shoplq.duckdns.org';else t=setTimeout(tick,1000)};tick()}
+  else setTimeout(check,3000)};
+ i.onerror=()=>{n=0;d.className='dot bad';s.textContent='Trang chính chưa phản hồi. Đang tự kiểm tra lại…';setTimeout(check,15000)};
+ i.src=u+'?check='+Date.now();
+ setTimeout(()=>{if(!i.complete){i.src='';i.onerror()}},8000);
+}
+check();
+</script>
+</body>
+</html>
