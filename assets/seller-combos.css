@@ -1,0 +1,29 @@
+/* seller-combo-posting-v1 */
+#sellerComboManager[hidden]{display:none!important}
+#sellerComboManager{margin:22px 0;padding:20px;background:#fff;border:1px solid #dbe4f0;border-radius:16px;color:#17233b;box-shadow:0 8px 24px rgba(23,35,59,.06)}
+#sellerComboManager .sc-title{margin:0;font-size:22px;color:#17233b}
+#sellerComboManager .sc-sub{margin:6px 0 16px;color:#5b6b82}
+#sellerComboManager .sc-notice{margin:0 0 14px;padding:12px 14px;background:#fff7e6;border:1px solid #f2d492;border-radius:12px;color:#7a5200}
+#sellerComboManager .sc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#sellerComboManager .sc-field{display:flex;flex-direction:column;gap:6px;min-width:0}
+#sellerComboManager .sc-label{font-weight:700}
+#sellerComboManager .sc-hint{color:#718096;line-height:1.4}
+#sellerComboManager .sc-input{width:100%;box-sizing:border-box;padding:11px 12px;background:#fff;border:1px solid #cbd5e1;border-radius:10px;color:#17233b;font:inherit}
+#sellerComboManager .sc-input:focus{outline:2px solid #bfdbfe;border-color:#2563eb}
+#sellerComboManager .sc-check{display:flex;align-items:center;gap:9px;align-self:end;padding:11px 0;font-weight:700}
+#sellerComboManager .sc-check input{width:18px;height:18px}
+#sellerComboManager button{font:inherit;font-weight:800;border-radius:10px;cursor:pointer}
+#sellerComboManager button:disabled,#sellerComboManager input:disabled,#sellerComboManager select:disabled{opacity:.55;cursor:not-allowed}
+#sellerComboManager .sc-primary{margin-top:16px;padding:12px 18px;border:0;background:#2563eb;color:#fff}
+#sellerComboManager .sc-secondary{padding:10px 14px;border:1px solid #bfdbfe;background:#eff6ff;color:#1d4ed8}
+#sellerComboManager .sc-danger{padding:10px 14px;border:1px solid #fecaca;background:#fff;color:#b91c1c}
+#sellerComboManager .sc-msg{min-height:22px;margin-top:10px;color:#1d4ed8;font-weight:700}
+#sellerComboManager .sc-heading{margin:18px 0 10px}
+#sellerComboManager .sc-list{display:grid;gap:12px}
+#sellerComboManager .sc-card{padding:14px;border:1px solid #e2e8f0;border-radius:12px;background:#f8fafc}
+#sellerComboManager .sc-card-head{display:flex;justify-content:space-between;gap:12px;align-items:center}
+#sellerComboManager .sc-badge{padding:4px 9px;border-radius:999px;background:#dcfce7;color:#166534;font-size:12px;font-weight:800}
+#sellerComboManager .sc-meta{margin:7px 0;color:#52627a}
+#sellerComboManager .sc-row{display:flex;gap:8px;align-items:center;margin-top:10px}
+#sellerComboManager .sc-row .sc-input{flex:1}
+@media(max-width:640px){#sellerComboManager{padding:16px}#sellerComboManager .sc-grid{grid-template-columns:1fr}#sellerComboManager .sc-row{flex-wrap:wrap}#sellerComboManager .sc-row .sc-input{flex-basis:100%}#sellerComboManager .sc-primary{width:100%}}

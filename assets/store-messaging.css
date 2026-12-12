@@ -1,0 +1,18 @@
+#smBtn{position:fixed;right:18px;bottom:92px;z-index:9998;width:58px;height:58px;border:0;border-radius:50%;cursor:pointer;color:#fff;background:linear-gradient(145deg,#0b5d43,#123f31 55%,#c9a45c);box-shadow:0 12px 30px rgba(0,0,0,.28);display:grid;place-items:center}
+#smBtn svg{width:28px;height:28px;fill:currentColor}
+#smBadge{position:absolute;top:-3px;right:-3px;min-width:22px;height:22px;padding:0 5px;border-radius:999px;background:#e11d48;color:#fff;font:700 12px system-ui;display:none;place-items:center;border:2px solid #fff}
+#smPanel{position:fixed;right:18px;bottom:162px;z-index:9999;width:min(390px,calc(100vw - 24px));height:min(620px,calc(100dvh - 190px));background:#fff;color:#17211c;border:1px solid #dce5df;border-radius:22px;box-shadow:0 24px 70px rgba(0,0,0,.28);overflow:hidden;display:none;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+#smPanel.open{display:flex;flex-direction:column}
+.smHead{padding:15px 16px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #e5ebe7;background:linear-gradient(120deg,#f7f3e8,#eef7f2)}
+.smHead b{font-size:19px;flex:1}.smIcon{border:0;background:transparent;font-size:22px;cursor:pointer;color:#315548;padding:4px}
+.smSearch{padding:12px}.smSearch input{width:100%;box-sizing:border-box;border:1px solid #d8e2dc;border-radius:999px;padding:11px 15px;font-size:15px;outline:none}.smSearch input:focus{border-color:#0b5d43}
+#smList{overflow:auto;flex:1;padding:0 8px 12px}.smEmpty{text-align:center;color:#7a8780;padding:70px 20px}.smEmpty svg{width:58px;height:58px;fill:#b9c8bf}
+.smRow{width:100%;border:0;background:#fff;text-align:left;display:flex;gap:11px;align-items:center;padding:11px;border-radius:15px;cursor:pointer}.smRow:hover{background:#f1f7f3}
+.smAva{width:46px;height:46px;border-radius:50%;flex:0 0 46px;display:grid;place-items:center;color:#fff;font-weight:800;background:linear-gradient(145deg,#0b5d43,#c9a45c)}
+.smMeta{min-width:0;flex:1}.smName{font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.smSub{color:#718078;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.smUnread{background:#e11d48;color:#fff;border-radius:999px;min-width:21px;height:21px;display:grid;place-items:center;font-size:12px;font-weight:800;padding:0 5px}
+#smChat{display:none;flex-direction:column;flex:1;min-height:0}#smMsgs{flex:1;overflow:auto;padding:14px;background:#f7faf8;display:flex;flex-direction:column;gap:8px}
+.smMsg{max-width:78%;padding:9px 12px;border-radius:17px;line-height:1.4;white-space:pre-wrap;word-break:break-word;background:#fff;border:1px solid #e0e8e2;align-self:flex-start}.smMsg.mine{align-self:flex-end;background:#0b5d43;color:#fff;border-color:#0b5d43}
+.smTime{font-size:11px;opacity:.65;margin-top:4px}.smComposer{display:flex;gap:8px;padding:11px;border-top:1px solid #e5ebe7}.smComposer textarea{flex:1;resize:none;border:1px solid #d8e2dc;border-radius:16px;padding:10px;font:15px system-ui;max-height:90px}.smSend{border:0;border-radius:16px;background:#0b5d43;color:#fff;padding:0 16px;font-weight:750;cursor:pointer}
+.smNote{padding:10px 14px;color:#9a3412;background:#fff7ed;font-size:13px;display:none}
+@media(max-width:640px){#smBtn{right:14px;bottom:86px}#smPanel{right:12px;bottom:154px;height:min(620px,calc(100dvh - 170px))}}

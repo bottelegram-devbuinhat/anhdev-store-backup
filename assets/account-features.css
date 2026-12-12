@@ -1,0 +1,57 @@
+.af-wrap{margin-top:18px}.af-menu{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.af-menu button,.af-btn{border:1px solid #d8dee9;background:#fff;border-radius:10px;padding:9px 13px;font-weight:700;cursor:pointer}.af-menu button.on{background:#123f35;color:#fff}.af-panel{border:1px solid #e3e7ef;border-radius:16px;padding:16px;background:#fff;overflow:auto}.af-table{width:100%;border-collapse:collapse;min-width:680px}.af-table th,.af-table td{padding:10px;border-bottom:1px solid #edf0f5;text-align:left}.af-input{width:100%;padding:10px;border:1px solid #d8dee9;border-radius:10px;margin:5px 0 10px;box-sizing:border-box}.af-bell{position:fixed;right:18px;bottom:92px;z-index:999;width:48px;height:48px;border-radius:50%;border:0;background:#123f35;color:#fff;font-size:22px;cursor:pointer;box-shadow:0 8px 24px #0003}.af-badge{position:absolute;top:-4px;right:-4px;background:#e11d48;color:#fff;border-radius:999px;min-width:20px;height:20px;font-size:12px;line-height:20px}.af-notis{position:fixed;right:18px;bottom:150px;z-index:999;width:min(380px,calc(100vw - 36px));max-height:60vh;overflow:auto;background:#fff;border-radius:16px;box-shadow:0 16px 50px #0004;padding:14px}.af-noti{padding:10px;border-bottom:1px solid #eee}.af-noti.unread{background:#fff7ed}.af-wheel{width:220px;height:220px;border-radius:50%;margin:16px auto;display:grid;place-items:center;background:conic-gradient(#f59e0b 0 25%,#10b981 25% 50%,#3b82f6 50% 75%,#ec4899 75%);color:#fff;font-weight:900;text-align:center;transition:transform 2.4s cubic-bezier(.1,.7,.1,1)}.af-muted{color:#64748b}.af-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+/* account-menu-ui-fix-v1 */
+.af-wrap{position:relative;margin-top:18px}
+.af-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.af-head h3{margin:0}
+.af-menu-toggle{display:none;border:1px solid #123f35;background:#123f35;color:#fff;border-radius:10px;padding:9px 13px;font-weight:800;cursor:pointer}
+.af-account-layout{display:grid;grid-template-columns:248px minmax(0,1fr);gap:16px;align-items:start}
+.af-menu{display:flex;flex-direction:column;gap:2px;flex-wrap:nowrap;width:248px;max-width:100%;margin:0;padding:10px;background:#101d2b;border:1px solid #1d3045;border-radius:14px;box-shadow:0 18px 45px #0f172a33;box-sizing:border-box}
+.af-menu button{display:flex;align-items:center;gap:11px;width:100%;min-height:44px;padding:10px 12px;border:0;border-radius:9px;background:transparent;color:#dbe7f3;text-align:left;font:inherit;font-weight:650;cursor:pointer;box-sizing:border-box}
+.af-menu button:hover,.af-menu button:focus-visible{background:#1a2d42;color:#fff;outline:none}
+.af-menu button.on{background:#123f35;color:#fff}
+.af-menu .af-icon{width:20px;height:20px;flex:0 0 20px;display:grid;place-items:center;color:#35c4a0}
+.af-menu .af-icon svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.af-menu button[data-af="logout"]{margin-top:8px;padding-top:14px;border-top:1px solid #2a4058;border-radius:0 0 9px 9px}
+.af-panel{min-width:0}
+.af-notis{right:18px;bottom:152px;z-index:1001;width:min(380px,calc(100vw - 36px));box-sizing:border-box}
+.af-notis>.af-row{justify-content:space-between;margin-bottom:6px}
+@media(max-width:759px){
+ .af-menu-toggle{display:inline-flex;align-items:center;gap:8px}
+ .af-account-layout{display:block}
+ .af-menu{position:absolute;top:52px;left:0;z-index:1000;width:min(280px,calc(100vw - 32px));max-height:calc(100vh - 96px);overflow:auto}
+ .af-menu[hidden]{display:none!important}
+ .af-panel{width:100%;box-sizing:border-box}
+ .af-bell{right:12px;bottom:86px}
+ .af-notis{left:12px;right:12px;bottom:146px;width:auto;max-height:calc(100vh - 170px)}
+}
+@media(min-width:760px){.af-menu[hidden]{display:flex!important}}
+
+/* account-menu-clip-fix-v1 */
+#accountBody,.af-wrap,.af-account-layout,.af-panel{box-sizing:border-box;max-width:100%;overflow:visible}
+.af-wrap{width:100%;margin-inline:auto}
+.af-account-layout{width:100%;grid-template-columns:minmax(232px,248px) minmax(0,1fr)}
+.af-menu{position:sticky;top:88px;left:auto;right:auto;margin:0;transform:none;max-height:calc(100dvh - 112px);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;z-index:20}
+.af-menu button{flex:0 0 auto;white-space:normal;overflow-wrap:anywhere}
+.af-menu button[data-af="logout"]{position:sticky;bottom:-10px;background:#101d2b;z-index:1}
+.af-menu [title]{pointer-events:auto}
+@media(max-width:759px){
+ .af-account-layout{display:block}
+ .af-menu{position:fixed;top:76px;left:12px;right:auto;width:min(300px,calc(100vw - 24px));max-height:calc(100dvh - 96px);z-index:1002}
+ .af-menu[hidden]{display:none!important}
+}
+@media(min-width:760px){.af-menu[hidden]{display:flex!important}}
+
+/* header-account-dropdown-v1 */
+#userChip{position:relative;cursor:pointer;border-radius:999px;padding:3px 6px 3px 3px;outline:none}
+#userChip:focus-visible{box-shadow:0 0 0 3px #35c4a066}
+.af-role-badge{display:inline-flex;align-items:center;min-height:22px;padding:2px 9px;border-radius:999px;background:#d71920;color:#fff;font-size:11px;font-weight:900;letter-spacing:.04em;line-height:1}
+.af-role-badge.seller{background:#0f766e}
+.af-header-menu{position:fixed;z-index:1005;width:min(280px,calc(100vw - 24px));max-height:calc(100dvh - 96px);overflow-y:auto;overscroll-behavior:contain;padding:10px;box-sizing:border-box;background:#101d2b;border:1px solid #243a52;border-radius:16px;box-shadow:0 22px 55px #02061766}
+.af-header-menu[hidden]{display:none!important}
+.af-header-menu button{display:flex;align-items:center;gap:11px;width:100%;min-height:44px;padding:10px 12px;border:0;border-radius:10px;background:transparent;color:#dbe7f3;text-align:left;font:inherit;font-weight:650;cursor:pointer;box-sizing:border-box}
+.af-header-menu button:hover,.af-header-menu button:focus-visible{background:#1a2d42;color:#fff;outline:none}
+.af-header-menu button[data-header-af="logout"]{margin-top:8px;padding-top:14px;border-top:1px solid #2a4058;border-radius:0 0 10px 10px}
+.af-header-menu .af-icon{width:20px;height:20px;flex:0 0 20px;display:grid;place-items:center;color:#35c4a0}
+.af-header-menu .af-icon svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:759px){.af-header-menu{left:12px!important;right:12px;width:auto}.af-role-badge{font-size:10px;padding-inline:7px}}

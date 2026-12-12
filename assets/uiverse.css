@@ -1,0 +1,1238 @@
+/* ============================================================================
+   Uiverse UI pack — AnhDev Store (Phase 1)
+   ----------------------------------------------------------------------------
+   5 component goc tu uiverse.io, da DOI SCOPE tuyet doi sang tien to `.uiv-`
+   de khong de class/ID chung (.button, .input, .grid, #poda, #main, .white,
+   .border, .card-header, .submit-btn, ...) ra global scope va khong pha
+   Sidebar / Toast / Modal / the Acc cua store.
+
+   [BRAND 2026-11-26] Palette Neon Aurora (tim/hong/cyan/lime, cau vong)
+   da doi sang Emerald + Vang kim: --brand-primary / --brand-gold /
+   --brand-secondary / var(--on-wine) theo theme (xem :root trong
+   index.html). Khong con gradient tim-hong, khong con hue-rotate doi
+   mau cau vong; cac hieu ung xoay/dao sang GIU NGUYEN nhung chi bang
+   mau thuong hieu. Chu tren nut CTA dung var(--on-wine): Light trang
+   tren #0C4A3B = 10.20:1, Dark #082A20 tren #10B981 = 6.08:1.
+
+   Cac sua doi so voi ban goc (theo PROMPT_TONG.md + worker check):
+   - 01 shine: hover scale(1.05) TAT tren nut full-width (.buy-btn,
+     #makeQrBtn, #cardSubmit) va o <=760px (tran card tren mobile).
+   - 02 loader: chu loading dung var(--ink) theo theme — ban goc chu trang
+     #ffffff tren nen sang Light mode chi 1.09:1 (khong doc duoc).
+     Gradient cua loader: Emerald (#0C4A3B Light / #10B981 Dark) ->
+     Vang kim (--brand-gold); bo hue-rotate doi mau.
+   - 03 glow search: bo comment `//` sai chuan, go block #poda:hover trung
+     lap, bo width co dinh (input 301px -> width:100%), wrapper co
+     position:relative + isolation (lop glow z-index:-1 truoc day can theo
+     viewport vi #poda khong co position), an nut xoa native cua
+     input[type=search] (dung nut × tuy chinh), nut filter la <button> that.
+     Dropdown autocomplete (#searchSuggest, z-index 32) la SIBLING cua
+     wrapper (khong nam trong wrapper) nen luon noi tren cac lop glow.
+     [BRAND] Light: nen input #FFFFFF (var(--bg-input)), vien sang conic
+     Emerald #0C4A3B + Vang kim #C68B2C — KHONG hop den tuyen;
+     Dark: nen #0E1614, vien Emerald #10B981 + Vang kim #F5B942.
+     Xoay lien tuc GIU NGUYEN, chi doi sang mau thuong hieu.
+   - 04 glitch login: ap len modal hien co (khong thay form), margin:0 khi
+     long trong .modal (ban goc margin:1rem tran ~32px o 390px).
+     [BRAND] neon cyan/tim -> Emerald #10B981 + Vang kim #F5B942;
+     bo goc 0 -> 16px (khop Modal 20px).
+   - 05 ripple: min-height 36px -> 44px (chuan cham); [BRAND] nen
+     var(--brand-secondary), vien var(--border-subtle), chu
+     var(--brand-secondary-text) (Light #0C4A3B tren #E6EFEA = 8.70:1,
+     Dark #6EE7B7 tren #162420 = 10.54:1), gon song var(--brand-primary).
+   - .grid o index.html:236 la product grid cua store, KHONG phai leak.
+   - Toast container (z-index:9999 literal) de nguyen, khong dung.
+   ============================================================================ */
+
+/* ================= 01. Shine pill button (.uiv-shine-btn) =================
+   From Uiverse.io by satyamchaudharydev -
+   https://uiverse.io/satyamchaudharydev/rude-wolverine-24 */
+.uiv-shine-btn {
+  position: relative;
+  transition: all 0.3s ease-in-out;
+  box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.2);
+  padding-block: 0.5rem;
+  padding-inline: 1.25rem;
+  min-height: 44px; /* [VA 2026-11-26] nut bam >=44px (goc .btn chi 42px) */
+  /* [BRAND 2026-11-26] Nen dac Emerald var(--brand-primary); chu
+     var(--on-wine) (Light trang tren #0C4A3B = 10.20:1, Dark #082A20
+     tren #10B981 = 6.08:1). Bo gradient tim-hong. */
+  background: var(--brand-primary);
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--on-wine);
+  gap: 10px;
+  font-weight: bold;
+  border: 3px solid #ffffff4d;
+  outline: none;
+  overflow: hidden;
+  font-size: 15px;
+  cursor: pointer;
+}
+/* [BRAND 2026-11-26] Vien Emerald→Vang kim XOAY quanh nut CTA (chi trang
+   tri: ::after nam tren cung nhung chi 2px o ria, chu dung yen). Dung co
+   che @property --beam-angle (animations.css). */
+.uiv-shine-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 2px;
+  background: conic-gradient(from var(--beam-angle, 0deg),
+    transparent 0deg, var(--brand-primary) 70deg, var(--brand-gold) 130deg,
+    transparent 200deg, transparent 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  animation: beamRotate 5s linear infinite;
+}
+.uiv-shine-btn .uiv-shine-icon {
+  width: 24px;
+  height: 24px;
+  transition: all 0.3s ease-in-out;
+}
+.uiv-shine-btn:hover {
+  transform: scale(1.05);
+  border-color: #fff9;
+  filter: brightness(1.12);
+}
+.uiv-shine-btn:hover .uiv-shine-icon {
+  transform: translate(4px);
+}
+.uiv-shine-btn:hover::before {
+  animation: uiv-shine 1.5s ease-out infinite;
+}
+.uiv-shine-btn::before {
+  content: "";
+  position: absolute;
+  width: 100px;
+  height: 100%;
+  /* [BRAND] Anh sang luot trang + vang kim tinh te (khong tim/hong). */
+  background-image: linear-gradient(
+    120deg,
+    rgba(255, 255, 255, 0) 30%,
+    rgba(255, 255, 255, 0.8) 48%,
+    rgba(245, 185, 66, 0.55) 52%,
+    rgba(255, 255, 255, 0) 70%
+  );
+  top: 0;
+  left: -100px;
+  opacity: 0.6;
+}
+@keyframes uiv-shine {
+  0% { left: -100px; }
+  60% { left: 100%; }
+  to { left: 100%; }
+}
+/* FIX (worker check Mobile): nut full-width ma scale(1.05) khi hover se tran
+   khoi card ~5% moi ben — tat scale tren cac nut full-width va o <=760px. */
+.buy-btn.uiv-shine-btn:hover,
+#makeQrBtn.uiv-shine-btn:hover,
+#cardSubmit.uiv-shine-btn:hover {
+  transform: none;
+}
+@media (max-width: 760px) {
+  .uiv-shine-btn:hover {
+    transform: none;
+  }
+}
+
+/* ================= 02. Liquid loader (.uiv-liquid-loader) =================
+   From Uiverse.io by ShaikhWahid99 -
+   https://uiverse.io/ShaikhWahid99/warm-emu-89
+   MIT License, Copyright (c) ShaikhWahid99 */
+.uiv-liquid-loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 20px;
+  font-family: system-ui, sans-serif;
+}
+.uiv-loader-track {
+  position: relative;
+  width: 180px;
+  height: 32px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.15),
+    0 1px 3px rgba(0, 0, 0, 0.08);
+}
+.uiv-liquid-fill {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  height: calc(100% - 4px);
+  /* [BRAND] Dai mau chay: Emerald var(--brand-primary) (#0C4A3B Light /
+     #10B981 Dark) -> Vang kim var(--brand-gold). Bo gradient tim-xanh-hong. */
+  background: linear-gradient(90deg, var(--brand-primary), var(--brand-gold));
+  border-radius: 14px;
+  animation: uiv-fill-progress 4s ease-out infinite;
+  box-shadow:
+    0 0 12px rgba(16, 185, 129, 0.4),
+    inset 0 1px 2px rgba(255, 255, 255, 0.2);
+}
+/* FIX (worker check Desktop): ban goc chu trang #ffffff — tren nen sang
+   Light mode chi 1.09:1 (khong doc duoc). Dung var(--ink) theo theme
+   (= var(--text-primary)): Light #121E1A tren #FFFFFF = 17.12:1,
+   Dark #F2F6F4 tren #111917 = 16.39:1. */
+.uiv-loading-text {
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  animation: uiv-text-glow 1s ease-in-out infinite;
+}
+.uiv-dot {
+  margin-left: 3px;
+  animation: uiv-blink 1.5s infinite;
+}
+.uiv-dot:nth-of-type(1) { animation-delay: 0s; }
+.uiv-dot:nth-of-type(2) { animation-delay: 0.3s; }
+.uiv-dot:nth-of-type(3) { animation-delay: 0.6s; }
+@keyframes uiv-fill-progress {
+  0% { width: 4px; }
+  25% { width: 25%; }
+  50% { width: 50%; }
+  75% { width: 75%; }
+  100% { width: calc(100% - 4px); }
+}
+/* [BRAND] Bo uiv-color-shift (hue-rotate doi mau cau vong) — dai mau
+   Emerald→Vang kim giu nguyen mau thuong hieu trong suot qua trinh chay. */
+@keyframes uiv-text-glow {
+  0%, 100% { opacity: 0.7; text-shadow: 0 0 8px rgba(16, 185, 129, 0.3); }
+  50% { opacity: 1; text-shadow: 0 0 16px rgba(245, 185, 66, 0.6); }
+}
+@keyframes uiv-blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+/* Loader long trong banner #syncStatus: gon lai cho vua banner. */
+.sync-status .uiv-liquid-loader {
+  padding: 6px 0 2px;
+}
+
+/* ================= 03. Glow search input (.uiv-glow-search) =================
+   From Uiverse.io by Lakshay-art -
+   https://uiverse.io/Lakshay-art/curvy-earwig-22
+   MIT License, Copyright (c) Lakshay-art (Lakshay Gupta)
+   Da sua so voi ban goc: xoa comment `//` sai chuan CSS, go block hover
+   trung lap, bo width co dinh (input 301px -> width:100% responsive),
+   KHONG co .grid 800px trong ban goc (chi co width co dinh o input va cac
+   ::before 600px/999px — cac ::before nay nam trong lop co overflow:hidden
+   nen khong tran trang). */
+.uiv-glow-search {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: 100%;
+  isolation: isolate;
+  z-index: 0;
+}
+.uiv-glow-layer,
+.uiv-glow-dark-border,
+.uiv-glow-white,
+.uiv-glow-border {
+  height: 100%;
+  width: 100%;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: -1;
+  border-radius: 8px;
+  filter: blur(3px);
+}
+.uiv-glow-input {
+  /* [BRAND] Nen theo theme: Light #FFFFFF, Dark #0E1614 (var(--bg-input));
+     KHONG hop den tuyen trong Light. Chu var(--ink) theo theme. */
+  background-color: var(--bg-input);
+  border: none;
+  width: 100%;
+  height: 56px;
+  border-radius: 8px;
+  color: var(--ink);
+  padding: 0 104px 0 59px; /* [VA 2026-11-26] phai 104px: clear ket thuc 96px + 8px dem */
+  font-size: 18px;
+}
+.uiv-glow-input::placeholder {
+  color: var(--muted);
+}
+.uiv-glow-input:focus {
+  outline: none;
+}
+/* An nut xoa native cua input[type=search] — store dung nut × tuy chinh
+   (#uivSearchClear) de khong bi icon filter de len. */
+.uiv-glow-input::-webkit-search-cancel-button,
+.uiv-glow-input::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+}
+.uiv-glow-main:focus-within > .uiv-glow-input-mask {
+  display: none;
+}
+/* [FIX 2026-11-26] An han lop mask nay: gradient trong suot -> mau nen cua
+   no (width 100px, top 18px, left 70px) de dung vung chu placeholder cua
+   input (padding-left 59px, font 18px) tao vet mo/bong de len chu
+   "Tim ten san pham..." (anh Anh gui). No chi co tac dung lam mo mep phai
+   cua chu khi cuon ngang trong o tim kiem — khong phai chuc nang chinh;
+   an han thi placeholder sach, cac lop glow khac van xoay binh thuong. */
+.uiv-glow-input-mask {
+  display: none;
+  pointer-events: none;
+  width: 100px;
+  height: 20px;
+  position: absolute;
+  background: linear-gradient(90deg, transparent, var(--bg-input));
+  top: 18px;
+  left: 70px;
+}
+.uiv-glow-pink-mask {
+  pointer-events: none;
+  width: 30px;
+  height: 20px;
+  position: absolute;
+  /* [BRAND] Cham vang kim (khong con hong); nhap nhay nhe
+     bang opacity thay vi hue-rotate doi mau. */
+  background: var(--brand-gold);
+  top: 10px;
+  left: 5px;
+  filter: blur(20px);
+  opacity: 0.8;
+  transition: opacity 2s;
+  animation: uiv-gold-pulse 5s ease-in-out infinite;
+}
+@keyframes uiv-gold-pulse {
+  0%, 100% { opacity: 0.8; }
+  50% { opacity: 0.35; }
+}
+.uiv-glow-main:hover > .uiv-glow-pink-mask {
+  opacity: 0;
+}
+.uiv-glow-white {
+  border-radius: 8px;
+  filter: blur(2px);
+}
+.uiv-glow-white::before {
+  content: "";
+  z-index: -2;
+  text-align: center;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(83deg);
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  background-repeat: no-repeat;
+  background-position: 0 0;
+  filter: brightness(1.4);
+  /* [BRAND] Vien sang conic Emerald + Vang kim (khong tim/hong). */
+  background-image: conic-gradient(
+    rgba(0, 0, 0, 0) 0%,
+    var(--brand-primary),
+    rgba(0, 0, 0, 0) 8%,
+    rgba(0, 0, 0, 0) 50%,
+    var(--brand-gold),
+    rgba(0, 0, 0, 0) 58%
+  );
+  /* [BRAND] XOAY LIEN TUC ngay ca khi khong bam (khong chi luc
+     hover/focus) — giu hieu ung Anh thich, chi doi sang mau thuong hieu. */
+  --uiv-rot: 83deg;
+  animation: uiv-glow-spin 9s linear infinite;
+}
+.uiv-glow-border {
+  border-radius: 8px;
+  filter: blur(0.5px);
+}
+.uiv-glow-border::before {
+  content: "";
+  z-index: -2;
+  text-align: center;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(70deg);
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  filter: brightness(1.3);
+  background-repeat: no-repeat;
+  background-position: 0 0;
+  background-image: conic-gradient(
+    var(--bg-input),
+    var(--brand-primary) 5%,
+    var(--bg-input) 14%,
+    var(--bg-input) 50%,
+    var(--brand-gold) 60%,
+    var(--bg-input) 64%
+  );
+  /* [BRAND] XOAY LIEN TUC. */
+  --uiv-rot: 70deg;
+  animation: uiv-glow-spin 7s linear infinite reverse;
+}
+.uiv-glow-dark-border::before {
+  content: "";
+  z-index: -2;
+  text-align: center;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(82deg);
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  background-repeat: no-repeat;
+  background-position: 0 0;
+  background-image: conic-gradient(
+    rgba(0, 0, 0, 0),
+    var(--brand-primary),
+    rgba(0, 0, 0, 0) 10%,
+    rgba(0, 0, 0, 0) 50%,
+    var(--brand-gold),
+    rgba(0, 0, 0, 0) 60%
+  );
+  /* [BRAND] XOAY LIEN TUC. */
+  --uiv-rot: 82deg;
+  animation: uiv-glow-spin 8s linear infinite;
+}
+.uiv-glow-search:hover > .uiv-glow-dark-border::before,
+.uiv-glow-search:hover > .uiv-glow-layer::before,
+.uiv-glow-search:hover > .uiv-glow-white::before,
+.uiv-glow-search:hover > .uiv-glow-border::before {
+  /* [BRAND] Xoay da chay lien tuc nen hover chi tang sang. */
+  filter: brightness(1.6);
+}
+.uiv-glow-search:focus-within > .uiv-glow-dark-border::before,
+.uiv-glow-search:focus-within > .uiv-glow-layer::before,
+.uiv-glow-search:focus-within > .uiv-glow-white::before,
+.uiv-glow-search:focus-within > .uiv-glow-border::before {
+  filter: brightness(1.9);
+}
+.uiv-glow-layer {
+  overflow: hidden;
+  filter: blur(30px);
+  opacity: 0.4;
+}
+.uiv-glow-layer::before {
+  content: "";
+  z-index: -2;
+  text-align: center;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(60deg);
+  position: absolute;
+  width: 999px;
+  height: 999px;
+  background-repeat: no-repeat;
+  background-position: 0 0;
+  background-image: conic-gradient(
+    var(--bg-main),
+    var(--brand-primary) 5%,
+    var(--bg-main) 38%,
+    var(--bg-main) 50%,
+    var(--brand-gold) 60%,
+    var(--bg-main) 87%
+  );
+  /* [BRAND] XOAY LIEN TUC. */
+  --uiv-rot: 60deg;
+  animation: uiv-glow-spin 6s linear infinite reverse;
+}
+/* [BRAND] Xoay lien tuc cho cac lop glow cua thanh tim kiem:
+   giu nguyen goc xuat phat (--uiv-rot) cua tung lop, quay them 360 do. */
+@keyframes uiv-glow-spin {
+  from { transform: translate(-50%, -50%) rotate(var(--uiv-rot, 0deg)); }
+  to { transform: translate(-50%, -50%) rotate(calc(var(--uiv-rot, 0deg) + 360deg)); }
+}
+@keyframes uiv-rotate {
+  100% {
+    transform: translate(-50%, -50%) rotate(450deg);
+  }
+}
+/* Nut filter: <button> that (ban goc chi la <div id="filter-icon">).
+   Bat/tat nhanh loc "Chi xem con hang" (dong bo voi #stockToggle). */
+.uiv-glow-filter {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  height: 40px;
+  width: 44px; /* [VA 2026-11-26] du 44px chuan cham (truoc 38px) */
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--surface-2);
+  border: 1px solid var(--border-subtle);
+  padding: 0;
+  cursor: pointer;
+}
+.uiv-glow-filter:hover {
+  border-color: var(--brand-primary);
+}
+.uiv-glow-filter.on {
+  border-color: var(--brand-gold);
+  box-shadow: 0 0 10px rgba(245, 185, 66, 0.55);
+}
+.uiv-glow-filter-border {
+  height: 42px;
+  width: 46px; /* [VA 2026-11-26] = filter 44px + 2px vien */
+  position: absolute;
+  overflow: hidden;
+  top: 7px;
+  right: 7px;
+  border-radius: 8px;
+}
+.uiv-glow-filter-border::before {
+  content: "";
+  text-align: center;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(90deg);
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  background-repeat: no-repeat;
+  background-position: 0 0;
+  filter: brightness(1.35);
+  background-image: conic-gradient(
+    rgba(0, 0, 0, 0),
+    var(--brand-primary),
+    rgba(0, 0, 0, 0) 50%,
+    rgba(0, 0, 0, 0) 50%,
+    var(--brand-gold),
+    rgba(0, 0, 0, 0) 100%
+  );
+  animation: uiv-rotate 4s linear infinite;
+}
+.uiv-glow-main {
+  position: relative;
+  width: 100%;
+}
+.uiv-glow-search-icon {
+  position: absolute;
+  left: 20px;
+  top: 15px;
+  z-index: 2;
+  pointer-events: none;
+  display: flex;
+}
+/* Nut × xoa tuy chinh: nam BEN TRAI icon filter, tach ro rang (cach 6px),
+   khong de len nut xoa native (da an) hay icon filter. */
+.uiv-glow-clear {
+  position: absolute;
+  top: 8px;
+  right: 56px; /* [VA 2026-11-26] lui ra 4px vi filter rong len 44px */
+  width: 40px;
+  height: 40px;
+  min-height: 40px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 22px;
+  line-height: 1;
+  padding: 0;
+  cursor: pointer;
+}
+.uiv-glow-clear:hover {
+  color: var(--ink);
+  background: var(--bg-subtle);
+}
+.uiv-glow-clear[hidden] {
+  display: none;
+}
+
+/* ================= 04. Cyberpunk glitch login (.uiv-glitch-auth) =================
+   From Uiverse.io by pharmacist-sabot -
+   https://uiverse.io/pharmacist-sabot/funny-gecko-48
+   MIT License, Copyright (c) pharmacist-sabot (Suradet P150)
+   Ap len modal hien co (#authModal): giu nguyen #authForm/#authUser/
+   #authPass/#authPass2/#authSubmit/#authTitle/#authErr, 2 tab, nut mat
+   mat khau, nut dong ✕, Esc + bam nen mo de dong, khung Telegram ben duoi.
+   Panel form mau toi #0d0d0d (nhu .glitch-card goc) nen chu cyan/trang doc
+   duoc ca Light lan Dark mode. margin:0 (ban goc margin:1rem tran ~32px
+   khi long trong .modal o 390px). */
+.uiv-glitch-auth #authForm {
+  --uiv-glitch-bg: #0E1614;
+  --uiv-glitch-primary: #10B981;
+  --uiv-glitch-secondary: #F5B942;
+  --uiv-glitch-text: #e5e5e5;
+  --uiv-glitch-anim-duration: 0.5s;
+  background-color: var(--uiv-glitch-bg);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+  border-radius: 16px;
+  box-shadow:
+    0 0 20px rgba(16, 185, 129, 0.1),
+    inset 0 0 10px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+  margin: 0;
+  padding: 1.25rem;
+  font-family: "Fira Code", Consolas, "Courier New", Courier, monospace;
+}
+.uiv-glitch-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: rgba(0, 0, 0, 0.3);
+  padding: 0.5em 0.75em;
+  border-bottom: 1px solid rgba(16, 185, 129, 0.2);
+  margin: -1.25rem -1.25rem 1.25rem;
+}
+.uiv-glitch-title {
+  color: var(--uiv-glitch-primary, #10B981);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+}
+.uiv-glitch-title svg {
+  width: 1.2em;
+  height: 1.2em;
+  stroke: var(--uiv-glitch-primary, #10B981);
+}
+.uiv-glitch-dots span {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #333;
+  margin-left: 5px;
+}
+.uiv-glitch-auth .auth-tabs {
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(16, 185, 129, 0.15);
+}
+.uiv-glitch-auth .auth-tabs button {
+  color: rgba(229, 229, 229, 0.6);
+  font-family: inherit;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 13px;
+}
+.uiv-glitch-auth .auth-tabs button.on {
+  background: rgba(16, 185, 129, 0.12);
+  color: #10B981;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  box-shadow: none;
+}
+.uiv-glitch-auth #authForm .field label {
+  color: #10B981;
+  font-family: inherit;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  opacity: 0.85;
+}
+.uiv-glitch-auth #authForm .field:focus-within label {
+  opacity: 1;
+  animation: uiv-glitch-label 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+}
+@keyframes uiv-glitch-label {
+  0% { transform: translate(0); text-shadow: none; }
+  20% { transform: translate(-2px, 1px); text-shadow: 2px 0 #F5B942, -2px 0 #10B981; }
+  40% { transform: translate(2px, -1px); text-shadow: -2px 0 #F5B942, 2px 0 #10B981; }
+  60% { transform: translate(-1px, 1px); text-shadow: 2px 0 #F5B942, -2px 0 #10B981; }
+  100% { transform: translate(0); text-shadow: none; }
+}
+.uiv-glitch-auth #authForm .field input {
+  width: 100%;
+  background: transparent;
+  border: 1px solid transparent;
+  border-bottom: 2px solid rgba(16, 185, 129, 0.3);
+  border-radius: 0;
+  padding: 0.75em 0;
+  font-size: 1rem;
+  color: #e5e5e5;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+.uiv-glitch-auth #authForm .field .pw-input {
+  padding-right: 44px;
+}
+.uiv-glitch-auth #authForm .field input:focus {
+  border-bottom-color: #10B981;
+  outline: none;
+}
+.uiv-glitch-auth #authForm .field .hint {
+  color: #8a9a94;
+}
+.uiv-glitch-auth #authForm .pw-eye {
+  color: rgba(16, 185, 129, 0.7);
+}
+.uiv-glitch-auth #authForm .pw-eye:hover {
+  color: #ffffff;
+}
+/* Nut submit glitch: data-text doi theo tab (Dang nhap/Dang ky) va VN/EN
+   — app.js ham syncAuthSubmitGlitch() cap nhat attr nay. */
+.uiv-glitch-auth #authSubmit {
+  width: 100%;
+  padding: 0.8em;
+  margin-top: 1rem;
+  background-color: transparent;
+  border: 2px solid #10B981;
+  color: #10B981;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.3s;
+  overflow: hidden;
+}
+.uiv-glitch-auth #authSubmit:hover,
+.uiv-glitch-auth #authSubmit:focus {
+  background-color: #10B981;
+  color: #082A20;
+  box-shadow: 0 0 25px rgba(16, 185, 129, 0.6);
+  outline: none;
+}
+.uiv-glitch-auth #authSubmit:active {
+  transform: scale(0.97);
+}
+.uiv-glitch-auth #authSubmit::before,
+.uiv-glitch-auth #authSubmit::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  background-color: #10B981;
+  transition: opacity 0.2s ease;
+}
+.uiv-glitch-auth #authSubmit:hover::before,
+.uiv-glitch-auth #authSubmit:focus::before {
+  opacity: 1;
+  color: #F5B942;
+  animation: uiv-glitch-anim 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+}
+.uiv-glitch-auth #authSubmit:hover::after,
+.uiv-glitch-auth #authSubmit:focus::after {
+  opacity: 1;
+  color: #082A20;
+  animation: uiv-glitch-anim 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) reverse both;
+}
+@keyframes uiv-glitch-anim {
+  0% { transform: translate(0); clip-path: inset(0 0 0 0); }
+  20% { transform: translate(-5px, 3px); clip-path: inset(50% 0 20% 0); }
+  40% { transform: translate(3px, -2px); clip-path: inset(20% 0 60% 0); }
+  60% { transform: translate(-4px, 2px); clip-path: inset(80% 0 5% 0); }
+  80% { transform: translate(4px, -3px); clip-path: inset(30% 0 45% 0); }
+  100% { transform: translate(0); clip-path: inset(0 0 0 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .uiv-glitch-auth #authForm .field:focus-within label,
+  .uiv-glitch-auth #authSubmit:hover::before,
+  .uiv-glitch-auth #authSubmit:focus::before,
+  .uiv-glitch-auth #authSubmit:hover::after,
+  .uiv-glitch-auth #authSubmit:focus::after {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+/* ================= 05. Ripple button (.uiv-ripple-btn) =================
+   Scoped Ripple Effect Button (da sua: flexbox can giua + min-height 44px
+   theo chuan cham; [BRAND] nen var(--brand-secondary), vien
+   var(--border-subtle), chu var(--brand-secondary-text) — Light #0C4A3B
+   tren #E6EFEA = 8.70:1, Dark #6EE7B7 tren #162420 = 10.54:1; gon song
+   var(--brand-primary) diu mat; hover nen Emerald, chu var(--on-wine)). */
+.uiv-ripple-btn {
+  color: var(--brand-secondary-text);
+  background-color: var(--brand-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  min-height: 44px;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-shadow: 0 0 4px rgba(16, 185, 129, 0.25);
+  outline: none;
+  background-position: center;
+  transition: background 0.8s, color 0.2s;
+}
+.uiv-ripple-btn:hover {
+  background: var(--brand-primary) radial-gradient(circle, transparent 1%, var(--brand-primary) 1%) center/15000%;
+  color: var(--on-wine);
+}
+/* Nut chon menh gia (.amount-btn): khoi phuc kich thuoc + mau goc cua store
+   (48px, padding 13px 6px, nen var(--surface-2), chu var(--ink)) — ripple
+   chi giu hieu ung hover/active. [VA 2026-11-26] Truoc day ripple ghi de
+   xuong 44px + nen xanh navy o ca Light mode. */
+.amount-btn.uiv-ripple-btn {
+  min-height: 48px;
+  padding: 13px 6px;
+  background-color: var(--surface-2);
+  color: var(--ink);
+  border-color: var(--line);
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 800;
+  box-shadow: none;
+}
+.uiv-ripple-btn:active {
+  background-color: var(--brand-secondary);
+  background-size: 100%;
+  transition: background 0s;
+}
+/* Nut amount: hover chi doi vien wine (giong goc store), active khong
+   nhay navy — ghi de :hover/:active cua ripple (rule amount o tren dat
+   sau :hover nen vo hieu hoa hover; :active dat sau rule amount nen
+   nhay navy khi nhan). [VA 2026-11-26, sau S10] */
+.amount-btn.uiv-ripple-btn:hover {
+  background: var(--surface-2);
+  color: var(--ink);
+  border-color: var(--wine);
+}
+.amount-btn.uiv-ripple-btn:active {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+/* Nut menh gia dang chon (.amount-btn.on): giu mau wine cua store
+   (alias sang --brand-primary) de chu luon dat tuong phan. */
+.uiv-ripple-btn.amount-btn.on {
+  background: var(--wine-soft);
+  border-color: var(--wine);
+  color: var(--wine);
+}
+
+/* ============================================================================
+   PHASE 1 — UI/UX POLISH (2026-11-27)
+   ----------------------------------------------------------------------------
+   CSS-only polish pass. No ID / class hook / data-* attribute is renamed;
+   every rule below styles hooks that already exist in index.html / app.js.
+   Contrast numbers quoted here were computed with the WCAG relative
+   luminance formula on 2026-11-27 (full table in the Phase 1 report).
+   ============================================================================ */
+
+/* ---------- P1-0. WCAG AA colour sync ----------
+   Audit results (text needs 4.5:1, UI boundaries 3:1):
+   - Light --line #E2DDD0: 1.23:1 vs #F6F4EE, 1.36:1 vs #FFFFFF -> FAIL.
+     Fixed to #857C6B: 3.75:1 vs #F6F4EE, 4.12:1 vs #FFFFFF, 3.65:1 vs
+     #F4F1E8, 3.37:1 vs #ECE8DF.
+   - Dark --line rgba(16,185,129,.16): blended 1.30:1 vs #111917, 1.26:1
+     vs #090D0C -> FAIL. Fixed to rgba(52,211,153,.6): 4.13:1 vs #111917,
+     4.23:1 vs #090D0C, 3.85:1 vs #1A2622, 3.93:1 vs #182320.
+   - Light --muted #5A6963 passed (5.25:1 vs #F6F4EE) but read washed out;
+     darkened to #4E5B55: 6.47:1 vs #F6F4EE, 7.11:1 vs #FFFFFF.
+   - Every other text pair already passes AA in both modes (worst case:
+     Light ok #047857 on ok-soft #D1FAE5 = 4.84:1; Dark on-wine #082A20
+     on wine-btn #10B981 = 6.08:1), so no other variable is changed.
+   - Light shadows get a slightly stronger first layer so cards stop
+     looking washed out on the ivory background. */
+html[data-theme="light"]{
+  --line:#857C6B;
+  --border-subtle:#857C6B;
+  --muted:#4E5B55;
+  --ink-2:#4E5B55;
+  --text-secondary:#4E5B55;
+  --shadow:0 1px 3px rgba(12,74,59,.14), 0 10px 30px rgba(12,74,59,.12);
+  --shadow-lg:0 2px 6px rgba(12,74,59,.14), 0 24px 60px rgba(12,74,59,.20);
+}
+@media (prefers-color-scheme: light){
+  :root{
+    --line:#857C6B;
+    --border-subtle:#857C6B;
+    --muted:#4E5B55;
+    --ink-2:#4E5B55;
+    --text-secondary:#4E5B55;
+    --shadow:0 1px 3px rgba(12,74,59,.14), 0 10px 30px rgba(12,74,59,.12);
+    --shadow-lg:0 2px 6px rgba(12,74,59,.14), 0 24px 60px rgba(12,74,59,.20);
+  }
+}
+html[data-theme="dark"]{
+  --line:rgba(52,211,153,.6);
+  --border-subtle:rgba(52,211,153,.6);
+}
+
+/* ---------- P1-1. Bottom navigation: glass bar (mobile) / floating dock (desktop) ----------
+   Mobile + portrait tablet (<900px): the 5 tabs stay fixed at the bottom
+   with a 16px-blur glass background; every tab is a >=44px touch target
+   (52px tall buttons) with a clear active state. body padding-bottom
+   matches the bar height so content is never covered.
+   Desktop (>=900px): the bar becomes a compact floating dock — centred,
+   max 560px wide, 20px radius, floating 16px above the bottom edge with
+   a glass background and a large shadow. body padding-bottom (96px)
+   clears the dock (dock height ~60px + 16px gap) plus the content's own
+   bottom padding, so the dock never covers the search bar or products. */
+@media (max-width:899px){
+  body{padding-bottom:calc(84px + env(safe-area-inset-bottom));}
+  .bottom-nav{
+    display:flex;
+    position:fixed; bottom:0; left:0; right:0;
+    z-index:var(--z-bottomnav);
+    background:var(--bg-glass);
+    backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
+    border-top:1px solid var(--line);
+    box-shadow:0 -8px 24px rgba(0,0,0,.14);
+    padding:6px 4px calc(6px + env(safe-area-inset-bottom));
+  }
+  .bottom-nav button{
+    flex:1 1 0; min-width:0; min-height:52px;
+    background:none; border:0; border-radius:12px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+    font-size:10.5px; font-weight:700; color:var(--muted);
+    padding:7px 2px;
+  }
+  .bottom-nav button svg{
+    width:21px; height:21px; stroke:currentColor; fill:none;
+    stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round;
+  }
+  .bottom-nav button.active{color:var(--wine); background:var(--wine-soft);}
+  .bottom-nav button:active{transform:scale(.96);}
+}
+@media (min-width:900px){
+  body{padding-bottom:120px;}
+  .bottom-nav{
+    display:flex;
+    position:fixed; left:50%; right:auto; bottom:16px; transform:translateX(-50%);
+    margin:0;
+    width:max-content; max-width:min(560px, calc(100vw - 32px));
+    z-index:var(--z-bottomnav);
+    background:var(--bg-glass);
+    backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
+    border:1px solid var(--line); border-radius:20px;
+    box-shadow:var(--shadow-lg);
+    padding:6px;
+  }
+  .bottom-nav button{
+    flex:1 1 0; min-width:0; min-height:48px;
+    background:none; border:0; border-radius:14px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+    font-size:11px; font-weight:700; color:var(--muted);
+    padding:6px 10px; white-space:nowrap;
+  }
+  .bottom-nav button svg{
+    width:21px; height:21px; stroke:currentColor; fill:none;
+    stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round;
+  }
+  .bottom-nav button.active{color:var(--wine); background:var(--wine-soft);}
+  .bottom-nav button:hover{background:var(--bg-soft); color:var(--ink);}
+  .bottom-nav button:active{transform:scale(.96);}
+}
+
+/* ---------- P1-2. Balance pill + brand mark ----------
+   Wallet pill (.wallet-pill in the topbar): wallet icon keeps its
+   spacing, the balance number uses tabular figures so it never jitters
+   when the amount changes, and a small gold "+" chip signals top-up.
+   The "+" chip is fixed gold #F5B942 with dark text #241A05 = 9.72:1
+   in both themes. The sidebar balance (.balance-card .val) gets the
+   same tabular figures.
+   Brand mark (.brand-mark, markup lands in Phase 2): a flex lockup —
+   hexagon badge (SVG, emerald button colour with on-wine strokes) +
+   "ANHDEV" wordmark in ink. The text hides below 380px so the header
+   never crowds on narrow phones. The sidebar .brand-mark (the "A"
+   square) has no svg / .brand-text children, so these rules leave it
+   alone except for the shared flex centring, which keeps the "A"
+   centred exactly as before. */
+.wallet-pill{gap:8px;}
+.wallet-pill svg{flex:0 0 auto;}
+.wallet-pill [data-balance]{font-variant-numeric:tabular-nums; font-weight:800; letter-spacing:.01em;}
+/* Phase 2 (A3): nut "+" nap tien THAT (index.html, class .wallet-topup) thay
+   cho dau "+" gia bang ::after cua Phase 1 — tranh 2 dau "+" chong nhau.
+   Vang #F5B942 / chu #241A05 = 9.72:1 ca 2 theme; 28x28px >= muc tieu
+   WCAG 2.2 AA 24x24px. */
+.wallet-topup{
+  flex:0 0 auto;
+  display:grid; place-items:center;
+  width:28px; height:28px; border-radius:50%;
+  background:#F5B942; color:#241A05;
+  font-size:16px; font-weight:900; line-height:1;
+  border:0; padding:0; cursor:pointer;
+}
+.wallet-topup:hover{filter:brightness(1.08);}
+.wallet-topup:active{transform:scale(.94);}
+.balance-card .val{font-variant-numeric:tabular-nums;}
+.balance-card [data-balance]{font-variant-numeric:tabular-nums;}
+.brand-mark{
+  display:inline-flex; align-items:center; justify-content:center; gap:9px;
+  flex:0 0 auto; min-height:36px;
+}
+/* Phase 2 (A1): lockup topbar la svg+text, KHONG phai o vuong 40px cua sidebar
+   (index.html:156) — tra width/height ve auto, chi ap dung trong .topbar. */
+.topbar .brand-mark{margin-right:2px; width:auto; height:auto;}
+.brand-mark svg{
+  flex:0 0 auto; width:34px; height:34px; padding:7px;
+  color:var(--on-wine); background:var(--wine-btn);
+  clip-path:polygon(50% 0%, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%);
+  stroke:currentColor; fill:none; stroke-width:2;
+  stroke-linecap:round; stroke-linejoin:round;
+}
+.brand-mark .brand-text{
+  font-weight:900; font-size:15px; letter-spacing:.08em; line-height:1;
+  color:var(--ink); text-transform:uppercase; white-space:nowrap;
+}
+@media (max-width:380px){
+  .brand-mark .brand-text{display:none;}
+}
+
+/* ---------- Header sizing fix (2026-11-27, theo feedback Anh) ----------
+   Van de: header cu moi control cao 42px (wallet-pill min-height:42,
+   .btn min-height:42, icon-btn 42x42, theme-toggle 42px) nhung nut "+"
+   28px lon hon vung content cua pill (42-16=26px) nen pill bi keo cao,
+   3 khoi (brand / vi / dang nhap) lech chieu cao nhau, header nang 62px.
+   Sua: thong nhat TAT CA control header ve 36px; nut "+" thu ve 22px
+   (chip nho, khong chen pill). Chi doi trong .topbar, khong dong den
+   .btn/.icon-btn o noi khac.
+   2026-11-30: nut "+" van hien thanh bau duc DUNG 22x36 thay vi tron
+   22x22 — do reset o index.html:138
+   (button,...{min-height:2.25rem = 36px}) thang height:22px, vi
+   min-height luon thang height. Them min-height:22px de tra chip ve
+   tron that. Pill cung dang cao 48px (min-height:36 content-box +
+   padding 10 + border 2) trong khi cac control khac 36px — them
+   box-sizing:border-box de pill dung 36px tong, thang hang header. */
+.topbar{padding-top:8px;padding-bottom:8px;}
+.topbar .icon-btn{width:36px;height:36px;}
+.topbar .icon-btn svg{width:18px;height:18px;}
+.wallet-pill{min-height:36px;padding:5px 10px;font-size:13px;box-sizing:border-box;}
+.wallet-pill svg{width:15px;height:15px;}
+.wallet-topup{width:22px;height:22px;min-height:22px;font-size:13px;}
+.topbar .btn{min-height:36px;padding:6px 14px;font-size:13px;}
+.topbar .theme-toggle button{width:36px;height:36px;}
+.topbar .theme-toggle svg{width:16px;height:16px;}
+.brand-mark{gap:8px;}
+.brand-mark svg{width:30px;height:30px;padding:6px;}
+.brand-mark .brand-text{font-size:14px;}
+@media (max-width:900px){
+  .topbar .btn{padding:6px 10px;}
+  .topbar .icon-btn{width:34px;height:34px;}
+}
+@media (max-width:400px){
+  .topbar .btn{padding:6px 8px;font-size:12.5px;}
+  .wallet-pill{padding:5px 8px;}
+}
+
+/* ---------- P1-3. Live telemetry status strip ----------
+   .sync-status (the sync banner) and #stockBar (the "12.115 tài khoản ·
+   Giá từ …" line under "Sản phẩm trong kho") share one compact strip:
+   36px minimum height, light glass background, a thin 1px border (the
+   state colour survives on the left edge via the existing
+   .sync-status.live/.saved/.demo/.syncing border-left-color rules).
+   .live-dot is the green pulse dot Phase 2 will prepend; the strip
+   reads correctly with or without it (flex gap handles the spacing).
+   The radar ring animation (liveDotPulse) lives in animations.css.
+   #stockBar carries inline style="margin:2px 0 0;color:var(--muted)" —
+   only !important restyles those two properties from a stylesheet.
+   :not([hidden]) keeps the demo-mode hiding working: setSyncStatus()
+   hides the banner with the hidden attribute, and an author display
+   rule would otherwise override the UA [hidden]{display:none}. */
+.sync-status:not([hidden]),
+#stockBar{
+  display:flex; align-items:center; gap:8px;
+  min-height:36px;
+  margin:0 0 14px;
+  padding:8px 12px;
+  background:var(--bg-glass);
+  backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+  border:1px solid var(--line);
+  border-left-width:1px;
+  border-radius:10px;
+  font-size:13px; line-height:1.45; color:var(--ink);
+}
+#stockBar{margin:0 0 14px !important; color:var(--ink) !important;}
+.sync-status .uiv-liquid-loader{flex:1 1 auto; min-width:0;}
+.live-dot{
+  flex:0 0 auto; width:8px; height:8px; border-radius:50%;
+  background:#22C55E; position:relative;
+}
+.live-dot::after{
+  content:""; position:absolute; inset:0; border-radius:50%;
+  background:#22C55E; animation:liveDotPulse 1.8s ease-out infinite;
+}
+
+/* ---------- P1-4. Search glow fix + unified 44px filter row ----------
+   Glow fix (Uiverse wrapper .uiv-glow-search): the visible glow is the
+   blur bleed of the conic ring layers behind the opaque input, so the
+   fix unifies the geometry instead of deleting the effect — one shared
+   radius variable (--uiv-search-radius) for the input, every glow
+   layer, the filter button and the clear button; the ring layers keep
+   inset:0 + overflow:hidden + the shared radius, and their blur is
+   tightened (3px -> 1px) so the halo hugs the frame instead of
+   smearing past the rounded corners; the ambient layer's blur is
+   tightened 30px -> 14px; .uiv-glow-main gets overflow:hidden + the
+   shared radius so inner elements cannot spill past the frame; focus
+   gets a crisp two-ring box-shadow that follows the shared radius.
+   Height unification: the glow input was 56px while the sort dropdown
+   and "Còn hàng" toggle are 44px — the input is now 44px and every
+   absolutely positioned inner element is re-centred for 44px
+   (filter 40px at top:2/right:2, clear 40px at top:2/right:50,
+   search icon 24px at left:12/top:10, gold mask centred at top:12).
+   Category / price chips are 44px tall; on mobile the two chip strips
+   scroll horizontally (edge-to-edge inside the 16px content padding)
+   with hidden scrollbars, and the selected chip gets an emerald
+   shadow for prominence (its emerald background + on-wine text is
+   10.20:1 Light / 6.08:1 Dark). */
+.uiv-glow-search{
+  --uiv-search-radius:8px;
+  border-radius:var(--uiv-search-radius);
+}
+.uiv-glow-layer,
+.uiv-glow-dark-border,
+.uiv-glow-white,
+.uiv-glow-border,
+.uiv-glow-input{
+  border-radius:var(--uiv-search-radius);
+}
+.uiv-glow-white{filter:blur(1px);}
+.uiv-glow-dark-border{filter:blur(1px);}
+.uiv-glow-layer{filter:blur(14px); opacity:.35;}
+.uiv-glow-main{overflow:hidden; border-radius:var(--uiv-search-radius);}
+.uiv-glow-search:focus-within{
+  box-shadow:0 0 0 3px rgba(245,185,66,.35), 0 0 0 5px rgba(16,185,129,.18);
+}
+.uiv-glow-input{height:44px; font-size:15px; padding:0 98px 0 46px;}
+.uiv-glow-search-icon{left:12px; top:10px;}
+.uiv-glow-filter{
+  top:2px; right:2px; height:40px; width:44px;
+  border-radius:var(--uiv-search-radius);
+}
+.uiv-glow-filter-border{top:1px; right:1px; width:46px; height:42px;}
+.uiv-glow-clear{
+  top:2px; right:50px; width:40px; height:40px;
+  border-radius:var(--uiv-search-radius);
+}
+.uiv-glow-pink-mask{top:12px;}
+.toolbar{align-items:stretch;}
+.toolbar select{height:44px; max-width:100%;}
+#stockToggle{height:44px;}
+.chip{min-height:44px; display:inline-flex; align-items:center; justify-content:center;}
+@media (max-width:899px){
+  .chips{
+    flex-wrap:nowrap; overflow-x:auto;
+    scrollbar-width:none; -webkit-overflow-scrolling:touch;
+    margin:12px -16px 4px; padding:2px 16px 6px;
+  }
+  .chips::-webkit-scrollbar{display:none;}
+  .chips .chip{flex:0 0 auto;}
+  .chips .chip.on{box-shadow:0 2px 12px rgba(16,185,129,.35);}
+}
+
+/* ---------- P1-5. Product cards ----------
+   Badges: .badge-white / .badge-vip / .badge-random / .badge-detail /
+   .badge-product are the Phase 2 segment modifiers (use as
+   <span class="badge badge-white">). Colours are AA-checked: white =
+   #34D399 on #0A4D3C = 5.11:1 (the task's #10B981 on #0A4D3C is only
+   3.87:1, so the lighter emerald is used); VIP = theme gold on gold-soft,
+   6.37:1 Light / 8.65:1 Dark; random = #EDE9FE on #4C1D95 = 9.23:1 in both
+   themes; detail = theme gold on gold-soft (same treatment as .badge.pend);
+   product = #EDE9FE on #6D28D9 = 5.98:1. .card .badge only sets in-flow
+   layout so Phase 2 can place the badge anywhere in the card without it
+   jumping out of flow.
+   Current cards (no badge markup yet) already read by segment: a 2px
+   inset top accent bar per data-cat (emerald = white, gold = ready-info
+   / products, violet = random) plus a matching tint on the .game
+   eyebrow of pack heads. The accent uses box-shadow inset so it never
+   changes layout and never fights the existing border-color hover.
+   Specs: names and descriptions clamp to 2 lines; every figure (stock
+   count, prices) uses tabular figures so columns line up.
+   Price & buy: price is 22px in ink (17.12:1 Light / 16.39:1 Dark);
+   the buy button lifts 2px on hover and presses to scale(.97) on
+   :active with a fast 180ms transform + opacity transition. The
+   :not(.out):not([disabled]) guard keeps disabled / sold-out buttons
+   perfectly still. */
+.card .badge{
+  position:static; display:inline-flex; align-items:center; gap:4px;
+  align-self:flex-start;
+  font-size:11.5px; font-weight:800; line-height:1; letter-spacing:.02em;
+  border-radius:99px; padding:5px 10px; white-space:nowrap;
+}
+.badge-white{background:#0A4D3C; color:#34D399;}
+.badge-vip{background:var(--gold-soft); color:var(--gold);}
+.badge-random{background:#4C1D95; color:#EDE9FE;}
+/* Phase 2 (A2): 2 modifier moi cho segmentBadge(). detail = vang theme giong
+   .badge.pend/.badge-vip; product = tim #6D28D9 / #EDE9FE = 5.98:1 (AA),
+   khac random #4C1D95. .badge-vip giu lai nhung chua dung — chua co field VIP
+   trong data (xem Q1 trong plan Phase 2). */
+.badge-detail{background:var(--gold-soft); color:var(--gold);}
+.badge-product{background:#6D28D9; color:#EDE9FE;}
+/* Gian hang (seller): badge ten shop tren the acc cua seller — xanh cyan
+   #155E75 / #A5F3FC = 7.1:1 (AA) o ca hai theme, khac cac badge segment. */
+.badge-shop{background:#155E75; color:#A5F3FC;}
+/* Tieu de + nut Quay lai cua chi tiet 1 shop trong muc Gian hang. */
+.shop-detail-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0}
+.shop-detail-head h3{margin:0}
+.card[data-cat="white"]{box-shadow:var(--shadow), inset 0 2px 0 var(--ok);}
+.card[data-cat="detail"]{box-shadow:var(--shadow), inset 0 2px 0 var(--gold);}
+.card[data-cat="random-tele"],
+.card[data-cat="random-lq"]{box-shadow:var(--shadow), inset 0 2px 0 #8B5CF6;}
+.card[data-cat="products"]{box-shadow:var(--shadow), inset 0 2px 0 var(--gold);}
+.card[data-cat="white"] .card-head .game{color:var(--ok);}
+.card[data-cat="detail"] .card-head .game{color:var(--gold);}
+.card[data-cat="products"] .card-head .game{color:var(--gold);}
+.card[data-cat="random-tele"] .card-head .game,
+.card[data-cat="random-lq"] .card-head .game{color:#6D28D9;}
+html[data-theme="dark"] .card[data-cat="random-tele"] .card-head .game,
+html[data-theme="dark"] .card[data-cat="random-lq"] .card-head .game{color:#C4B5FD;}
+.card .name{
+  font-variant-numeric:tabular-nums;
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;
+  line-clamp:2; overflow:hidden;
+}
+.card .desc{
+  font-variant-numeric:tabular-nums;
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;
+  line-clamp:2; overflow:hidden;
+}
+.card-meta{font-variant-numeric:tabular-nums;}
+.price-box{font-variant-numeric:tabular-nums;}
+.price-box .price{font-size:22px; color:var(--ink);}
+.buy-btn{transition:transform .18s ease, opacity .18s ease;}
+.buy-btn:not(.out):not([disabled]):hover{transform:translateY(-2px);}
+.buy-btn:not(.out):not([disabled]):active{transform:scale(.97);}
+
+/* ---------- P1-6. Modal + order-history surfaces ----------
+   The buy modal and the VietQR top-up modal share .modal: a 1px
+   --line border now defines the panel in both modes (the --line fix
+   in P1-0 makes this 3.75:1 Light / 4.13:1 Dark against the panel
+   surface). Order rows and payment figures use tabular figures so
+   amounts and codes line up. */
+.modal{border:1px solid var(--line);}
+.order .meta,
+.transfer-info .row b,
+.pay-val{font-variant-numeric:tabular-nums;}
+
+
+/* ---------- Bao tri shop (maintenance) ----------
+   Banner tren cung khi backend bat bao tri; nut Mua bi khoa
+   (disabled + class maintenance-disabled) o ca luoi chinh lan gian hang. */
+.maintenance-banner{
+  position:sticky; top:0; z-index:60;
+  display:flex; align-items:center; justify-content:center; gap:10px; flex-wrap:wrap;
+  padding:12px 16px; text-align:center;
+  background:linear-gradient(90deg,#8B5CF6,#06B6D4); color:#fff;
+  font-size:15px; line-height:1.45;
+}
+.maintenance-banner[hidden]{display:none;}
+.maintenance-banner svg{
+  width:20px; height:20px; flex:none; fill:none; stroke:#fff;
+  stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round;
+}
+.maintenance-banner strong{font-weight:800; letter-spacing:.01em;}
+.buy-btn.maintenance-disabled,
+button[data-buy-confirm].maintenance-disabled{
+  opacity:.55; cursor:not-allowed; filter:grayscale(.35);
+}

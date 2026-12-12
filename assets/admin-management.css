@@ -1,0 +1,5 @@
+/* admin-management-deposits-v1 */
+.mgmt-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.mgmt-filters .field{min-width:0}.mgmt-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.mgmt-summary{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.mgmt-detail{margin-top:12px}
+@media(max-width:640px){.mgmt-filters{grid-template-columns:1fr 1fr}.mgmt-actions .btn{flex:1}}

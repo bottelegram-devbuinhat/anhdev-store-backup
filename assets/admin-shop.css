@@ -1,0 +1,7 @@
+/* admin-as-shop-v1 */
+#shopDetail .admin-shop-controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0 14px}
+#shopDetail .admin-shop-search{flex:1 1 260px;min-height:44px;border:1px solid #e5e7eb;border-radius:999px;padding:10px 16px;background:#fff;color:#17233b;font:inherit}
+#shopDetail .admin-shop-search:focus{outline:2px solid rgba(216,27,96,.35);border-color:#d81b60}
+#shopDetail .admin-shop-more{display:block;margin:16px auto 4px;border:0;border-radius:999px;padding:11px 20px;background:#d81b60;color:#fff;font-weight:800;cursor:pointer}
+#shopDetail .admin-shop-more:disabled{opacity:.55;cursor:wait}
+@media(max-width:640px){#shopDetail .admin-shop-search{flex-basis:100%}#shopDetail .admin-shop-more{width:100%;min-height:44px}}
