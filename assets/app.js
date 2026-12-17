@@ -1757,7 +1757,7 @@
   }
   function applyMaintenance(d){
     var prev = MAINTENANCE.on;
-    MAINTENANCE.on = !!(d && d.maintenance);
+    MAINTENANCE.on = !!(d && d.maintenance) && !/\.github\.io$/i.test(location.hostname); /* backup-maintenance-fix-v1 backup shop stays open */
     MAINTENANCE.message = (d && d.message) ? String(d.message) : "";
     var banner = $("#maintenanceBanner");
     if (banner){
