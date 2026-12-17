@@ -1,0 +1,11 @@
+/* account-nav-values-recheck-v1: bottom nav always tappable above the
+   account layers; overview values always visible in both themes. */
+html body .bottom-nav{pointer-events:auto!important}
+html body .bottom-nav button{pointer-events:auto!important;cursor:pointer}
+html body #view-account .sum-row b,
+html body #view-account .sum-row code{
+ color:#111827!important;opacity:1!important;visibility:visible!important;
+ text-align:right;word-break:break-word;min-height:1em}
+html[data-theme="dark"] body #view-account .sum-row b,
+html[data-theme="dark"] body #view-account .sum-row code{
+ color:var(--ad-ink,#f2f6f4)!important}

@@ -1,0 +1,12 @@
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap');
+:root{--ad-font:'Be Vietnam Pro',system-ui,sans-serif;--ad-err-bg:#fef2f2;--ad-err:#b91c1c;--ad-ok-bg:#ecfdf5;--ad-ok:#047857;--ad-warn-bg:#fffbeb;--ad-warn:#b45309}
+html[data-theme="dark"]{--ad-err-bg:#3b1111;--ad-err:#fca5a5;--ad-ok-bg:#052e22;--ad-ok:#6ee7b7;--ad-warn-bg:#3a2a05;--ad-warn:#fcd34d}
+body,button,input,select,textarea,table{font-family:var(--ad-font)!important;letter-spacing:0}
+#sec-audit .chip,#sec-audit [class*=chip],#sec-checklog .chip{display:inline-flex;flex-wrap:wrap;margin:2px}
+#sec-audit,#sec-checklog,#sec-check,#sec-proxy,#sec-scan{max-width:100%;overflow-x:auto}
+#sec-audit table,#sec-checklog table{min-width:720px;width:100%}
+.ad-toast{position:fixed;right:16px;bottom:88px;z-index:9999;max-width:min(420px,92vw);padding:12px 16px;border-radius:12px;font:600 14px var(--ad-font);box-shadow:0 12px 32px rgba(0,0,0,.18);border:1px solid currentColor}
+.ad-toast-error{background:var(--ad-err-bg);color:var(--ad-err)}
+.ad-toast-success{background:var(--ad-ok-bg);color:var(--ad-ok)}
+.ad-toast-warning{background:var(--ad-warn-bg);color:var(--ad-warn)}
+[class*=categor],[class*=danh-muc]{position:static!important;float:none!important}

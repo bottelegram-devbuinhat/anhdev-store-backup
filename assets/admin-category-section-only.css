@@ -1,0 +1,10 @@
+/* admin-category-section-only-v1: the category panel lives inside
+   #sec-category and is visible only while that section is the active
+   admin section. !important beats category-admin.css display:block
+   and the panel's own hidden toggling, so it can never leak onto
+   Doanh thu / Log check / any other section again. */
+#dashSec>section#sec-category,
+main.content>section#sec-category{display:none!important}
+#dashSec>section#sec-category.alf-active,
+main.content>section#sec-category.alf-active{display:block!important;content-visibility:visible!important;contain-intrinsic-size:none!important}
+#sec-category #categoryManager{margin:0!important}

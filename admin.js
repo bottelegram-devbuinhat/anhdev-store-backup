@@ -3,7 +3,7 @@
 
 const A = "https://api-shoplq.duckdns.org";
 let T = "";
-window.__anhdevToken = function(){ return T; }; /* category-system-v1 */
+window.AnhDevAuth = window.__anhdevAuthClient ? window.__anhdevAuthClient(function(){ return T; }) : null; /* procurveux-auth-v1 */
 let U = null;
 /* Loc role: usersCache = danh sach user da load (loc client-side, khong
    goi API moi); roleFilter = all|user|admin|seller; usersLoaded = da
@@ -47,7 +47,10 @@ function fmtTime(ts){
   var d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +(m[6] || 0)) + 7 * 3600 * 1000);
   if (isNaN(d.getTime())) return String(ts);
   function p(n){ return (n < 10 ? "0" : "") + n; }
-  return d.getUTCFullYear() + "-" + p(d.getUTCMonth() + 1) + "-" + p(d.getUTCDate()) + " " + p(d.getUTCHours()) + ":" + p(d.getUTCMinutes()) + ":" + p(d.getUTCSeconds());
+  var out = d.getUTCFullYear() + "-" + p(d.getUTCMonth() + 1) + "-" + p(d.getUTCDate()) + " " + p(d.getUTCHours()) + ":" + p(d.getUTCMinutes()) + ":" + p(d.getUTCSeconds());
+  /* admin-visible-fixes-v1: danh dau gio da doi VN, lop quet DOM khong doi lai lan 2. */
+  try { (window.__anhdevTzDone = window.__anhdevTzDone || new Set()).add(out); } catch (e) {}
+  return out;
 }
 let lastToastMsg="",lastToastAt=0;
 function err(w,m){let n=el(w);if(n)n.textContent=m||"";if(m)toast(m,false);}
@@ -140,7 +143,7 @@ function roleBadge(r){
     JOB_NOT_FOUND:"Phiên check đã hết hạn", JOB_EXPIRED:"Phiên check đã hết hạn",
     CHECKER_UNREACHABLE:"Không kết nối được máy chủ check", CHECKER_UNAVAILABLE:"Máy chủ check không phản hồi",
     CHECKER_DISABLED:"Máy chủ check chưa được cấu hình", CHECKER_BUSY:"Máy chủ check đang bận",
-    CHECKER_FORBIDDEN:"Máy chủ check từ chối yêu cầu", CHECKER_BAD_REQUEST:"Máy chủ check từ chối dữ liệu check",
+    API_HTTP_401:"Check từ chối quyền (401)" /* admin-orders-table-fix-v1 */,CHECKER_FORBIDDEN:"Máy chủ check từ chối yêu cầu", CHECKER_BAD_REQUEST:"Máy chủ check từ chối dữ liệu check",
     NETWORK_ERROR:"Lỗi kết nối tới Garena", CONNECTION_FAILED:"Lỗi kết nối tới Garena",
     BROWSER_OR_SELECTOR_FAILED:"Lỗi trình duyệt check", BROWSER_FAILED:"Lỗi trình duyệt check",
     NO_RESULT:"Garena không trả kết quả check", UNKNOWN:"Chưa xác định được trạng thái ban",
@@ -177,14 +180,22 @@ function roleBadge(r){
 
 /* Trang thai check-ban -> badge tieng Viet. */
 function checkBadge(st, err){
+  /* sold-check-rootfix-v3: chuan hoa alias, khong bao gio badge trong. */
+  st = String(st || "skipped").toLowerCase();
+  if (st === "no_check" || st === "none" || st === "null" || st === "") st = "skipped";
+  if (st === "pending") st = "running";
+  /* sold-check-rootfix-v2: chuan hoa alias, khong bao gio badge trong. */
+  st = String(st || "skipped").toLowerCase();
+  if (st === "no_check" || st === "none" || st === "null" || st === "") st = "skipped";
+  if (st === "pending") st = "running";
   if (st === "clean") return badge("Không ban", "success");
   if (st === "banned" || st === "login_error") return badge(checkErrorLabel(err || {}, st), "danger");
   if (st === "unknown") return badge(checkErrorLabel(err || {}, st), "warning");
   if (st === "error") return badge(checkErrorLabel(err || {}, st), "danger");
   if (st === "pending" || st === "running") return badge("Đang check", "info");
-  if (st === "no_check" || st === "skipped") return badge("Chưa check", "gray");
+  if (st === "no_check" || st === "skipped") { var _gb = badge("Chưa check", "gray"); _gb.style.cssText = "display:inline-flex;opacity:1;visibility:visible;color:#1f2937;background:#e5e7eb"; _gb.setAttribute("data-status", "skipped"); return _gb; }
   if (st === "not_found") return badge("Chưa có đơn", "gray");
-  return badge("—", "gray");
+  return badge("Đang tải", "gray");  /* admin-sold-check-badges-v1 */
 }
 /* Nut copy ma acc (clipboard API, co fallback, khong vo trang khi thieu). */
 function copyBtn(code){
@@ -214,8 +225,8 @@ function copyBtn(code){
   });
   return b;
 }
-function codeCell(code){
-  let w = ce("span");
+function codeCell(code){ /* acc-code-contrast-fix-v1 */
+  let w = ce("span", "acc-code");
   w.appendChild(document.createTextNode(code));
   w.appendChild(copyBtn(code));
   return w;
@@ -449,19 +460,36 @@ async function loadDash(){
   await Promise.all([dashWorker(), dashWorker()]); /* admin-clean-module5 */
 }
 
+/* admin-visible-fixes-v1: merge trang thai check don da ban.
+   Trang thai yeu (null/skipped/no_check) tu auto-refresh khong duoc
+   de len ket qua da biet (clean/banned/error/running...). */
+function mergeSoldStatus(x){
+  if (!x || !x.code) return;
+  var weak = function(s){ return !s || s === "skipped" || s === "no_check"; };
+  var cur = soldCheckMap[x.code];
+  var inc = x.check_status;
+  if (inc && (!weak(inc) || weak(cur))) {
+    soldCheckMap[x.code] = inc;
+    soldCheckErrorMap[x.code] = x;
+  } else if (!cur) {
+    soldCheckMap[x.code] = "skipped";
+    soldCheckErrorMap[x.code] = x;
+  }
+}
 async function loadSold(){
-  skel("soldOut", 3);
+  if(!soldLoaded) skel("soldOut", 3);
   let o = el("soldOut");
   try {
-    let d = await api("/api/admin/shop/sold");
+    let d = await api("/api/admin/shop/sold",{noCache:true});
     el("statSold").textContent = fmt(d.count);
     soldCache = d.sold || [];
     soldCache.forEach(function(x){
-      if (x.check_status) { soldCheckMap[x.code] = x.check_status; soldCheckErrorMap[x.code] = x; }
+      mergeSoldStatus(x);
     });
     soldLoaded = true;
     renderSold();
   } catch (e) {
+    if(soldLoaded){toast("Lỗi làm mới đơn đã bán, giữ dữ liệu cũ: "+e.message,false);return;}
     clr(o);
     o.appendChild(ce("p", "err", "Không tải được danh sách đã bán: " + e.message));
   }
@@ -505,10 +533,10 @@ function renderSold(){
     return;
   }
   let r = list.map(function(x){
-    let st = soldCheckMap[x.code];
+    let st = soldCheckMap[x.code] || x.check_status || "skipped";
     let chk = ce("button", "btn btn-secondary btn-sm", "Check");
     chk.type = "button";
-    chk.addEventListener("click", function(){ gotoCheck(x.code, true); });
+    chk.addEventListener("click", function(){ gotoCheck(x.code, false, chk); });
     return [
       { e: codeCell(x.code), c: "code" },
       { t: x.username || "—" },
@@ -1757,7 +1785,7 @@ const CHECK_RESULT_VI = { clean: "Sạch", banned: "Tài khoản bị ban", logi
 const CHECK_SOURCE_VI = { buy: "Mua acc", manual: "Check tay", range: "Check khoảng", combo: "Combo", legacy: "Trước đây" };
 async function loadCheckLog(){
   let o = el("checkLogOut"); if (!o) return;
-  skel("checkLogOut", 3);
+  if(!o.querySelector("table")) skel("checkLogOut", 3);
   let q = [];
   let r = el("checkLogResult").value, s = el("checkLogSource").value, c = el("checkLogCode").value.trim();
   if (r) q.push("result=" + encodeURIComponent(r));
@@ -1765,9 +1793,10 @@ async function loadCheckLog(){
   if (c) q.push("code=" + encodeURIComponent(c));
   q.push("limit=200");
   try {
-    let d = await api("/api/admin/check-log?" + q.join("&"));
+    let d = await api("/api/admin/check-log?" + q.join("&"),{noCache:true});
     let a = (d && d.logs) || [];
     clr(o);
+    o.appendChild(ce("p","note","Hiển thị "+a.length+" log mới nhất khớp bộ lọc (tối đa 200/lần tải; lọc theo mã/kết quả để xem cũ hơn)."));
     if (!a.length) { o.appendChild(ce("p", "note", "Chưa có log check nào khớp bộ lọc.")); return; }
     let rows = a.map(function(v){
       let tone = v.result === "clean" ? "success" : (v.result === "banned" || v.result === "login_error") ? "danger" : "warning";
@@ -1776,7 +1805,7 @@ async function loadCheckLog(){
         { e: codeCell(v.code || "") },
         { t: CHECK_SOURCE_VI[v.source] || v.source || "" },
         { e: badge(checkErrorLabel(v, v.result) || CHECK_RESULT_VI[v.result] || v.result || "", tone) },
-        { t: v.refund_amount ? fmt(v.refund_amount) + "đ" : "—", c: "num" },
+        { t: v.refund_amount ? fmt(v.refund_amount) + "đ" : ((v.source === "buy" && (v.result === "banned" || v.result === "login_error")) ? "0đ" : "—"), c: "num" }, /* refund-visible-v1 */
         { t: v.buyer || "—" }
       ];
     });
@@ -1784,6 +1813,7 @@ async function loadCheckLog(){
       [{ t: "Thời gian" }, { t: "Mã acc" }, { t: "Nguồn" }, { t: "Kết quả" }, { t: "Hoàn tiền", c: "num" }, { t: "Người mua" }],
       rows));
   } catch (e) {
+    if(o.querySelector("table")){toast("Lỗi làm mới log check, giữ dữ liệu cũ: "+e.message,false);return;}
     clr(o);
     o.appendChild(ce("p", "err", "Không tải được log check: " + e.message));
   }
@@ -2101,11 +2131,12 @@ async function doCheckView(){
 
 /* Chay check moi qua endpoint admin: bat ky acc nao trong kho.
    Loi 404 = ma khong ton tai trong kho — bao ro, khong gia lap. */
-async function doCheckRun(){
+async function doCheckRun(btn){
   let code = readCheckCode();
   if (!code) return;
   let b = el("checkRunBtn");
   lock(b, true);
+  if (btn && btn.nodeType === 1) lock(btn, true);
   try {
     await api("/api/admin/shop/stock/" + encodeURIComponent(code) + "/check-ban", { method: "POST", body: {} });
     clr(el("checkOut"));
@@ -2128,7 +2159,7 @@ async function doCheckRun(){
     } else {
       err("checkErr", "Không chạy được check: " + e.message);
     }
-  } finally { lock(b, false); }
+  } finally { lock(b, false); if (btn && btn.nodeType === 1) lock(btn, false); }
 }
 
 /* Check theo khoang ma: POST /api/admin/shop/check-range chay batch
@@ -2232,13 +2263,13 @@ async function doRangeStop(){
 
 /* Tu bang don da ban bam Check: dien ma, cuon toi muc Check acc,
    va xem ket qua ngay. */
-function gotoCheck(code, view){
+function gotoCheck(code, view, btn){
   el("checkCode").value = code;
   let sec = el("sec-check");
   if (sec && sec.scrollIntoView) {
     try { sec.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) { sec.scrollIntoView(); }
   }
-  if (view) doCheckView();
+  if (view) doCheckView(); else doCheckRun(btn);
 }
 
 /* ---------- UX bo sung: thu gon muc, xuat CSV, chart phu, tim chuc nang ----------
@@ -2326,7 +2357,9 @@ function initCollapsible(){
 
 /* ----- CSV ----- */
 function csvField(v){
-  return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"';
+  var s = String(v == null ? "" : v);
+  if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; /* procurveux csv-formula */
+  return '"' + s.replace(/"/g, '""') + '"';
 }
 function buildCsv(headers, rows){
   let lines = [headers].concat(rows || []).map(function(r){
@@ -2335,6 +2368,9 @@ function buildCsv(headers, rows){
   return "\uFEFF" + lines.join("\r\n") + "\r\n";
 }
 function csvFilename(type){
+  /* server-time-vn-v1: ngay VN theo gio host. */
+  let ymd = window.AnhDevTime ? AnhDevTime.vnDate() : null;
+  if (ymd) return "anhdev-" + type + "-" + ymd.replace(/-/g, "") + ".csv";
   let d = new Date();
   function p(n){ return (n < 10 ? "0" : "") + n; }
   return "anhdev-" + type + "-" + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + ".csv";
@@ -2359,7 +2395,7 @@ async function ensureSoldData(){
   el("statSold").textContent = fmt(d.count);
   soldCache = d.sold || [];
   soldCache.forEach(function(x){
-    if (x.check_status) { soldCheckMap[x.code] = x.check_status; soldCheckErrorMap[x.code] = x; }
+    mergeSoldStatus(x);
   });
   soldLoaded = true;
   renderSold();
@@ -3154,7 +3190,7 @@ function fillComboForm(v){
   el("comboActive").checked = isActiveRow(v);
   el("comboCheckBan").checked = v.check_ban_enabled !== false;
   el("comboIsNew").checked = !!v.is_new;
-  if (v.new_until) { let ms = Date.parse(String(v.new_until).replace(" ", "T") + "Z") - Date.now(); el("comboNewDays").value = String(Math.min(365, Math.max(1, Math.ceil(ms / 86400000) || 7))); }
+  if (v.new_until) { let ms = (window.AnhDevTime ? AnhDevTime.parse(v.new_until) : Date.parse(String(v.new_until).replace(" ", "T") + "Z")) - (window.AnhDevTime ? AnhDevTime.now() : Date.now()); /* server-time-vn-v1 */ el("comboNewDays").value = String(Math.min(365, Math.max(1, Math.ceil(ms / 86400000) || 7))); }
   clearComboFile();
   setComboSource(v.source === "file" ? "file" : "stock", true);
   el("comboSaveBtn").textContent = "Lưu combo";
@@ -3255,10 +3291,11 @@ function voucherPayloadFromForm(){
     return raw === "" ? null : Math.trunc(Number(raw));
   }
   let maxD = opt("voucherMaxDiscount"), minS = opt("voucherMinSubtotal"), limit = opt("voucherUsageLimit");
+  let perAccount = opt("voucherPerAccountLimit"), perIp = opt("voucherMaxAccountsPerIp"); // voucher-anti-fraud-limits-v1
   if (!code) return { err: "Nhập mã voucher." };
   if (!isFinite(value) || value <= 0) return { err: "Giá trị giảm phải là số nguyên lớn hơn 0." };
   if (type === "percent" && value > 100) return { err: "Giảm theo % tối đa 100%." };
-  if ([maxD, minS, limit].some(function(n){ return n != null && (!isFinite(n) || n < 0); }))
+  if ([maxD, minS, limit, perAccount, perIp].some(function(n){ return n != null && (!isFinite(n) || n < 0); }))
     return { err: "Giảm tối đa / đơn tối thiểu / giới hạn lượt phải là số nguyên >= 0." };
   let exp = el("voucherExpires").value;
   let active = el("voucherActive").checked;
@@ -3266,6 +3303,8 @@ function voucherPayloadFromForm(){
     code: code, discount_type: type, type: type,
     discount_value: value, value: value,
     max_discount: maxD, min_subtotal: minS, usage_limit: limit,
+    per_account_limit: perAccount == null ? 1 : perAccount,
+    max_accounts_per_ip: perIp == null ? 3 : perIp,
     expires_at: exp ? exp.replace("T", " ") + ":00" : null,
     active: active, is_active: active
   } };
@@ -3273,6 +3312,8 @@ function voucherPayloadFromForm(){
 function resetVoucherForm(){
   voucherEditId = null;
   el("voucherForm").reset();
+  el("voucherPerAccountLimit").value = "1";
+  el("voucherMaxAccountsPerIp").value = "3";
   el("voucherActive").checked = true;
   el("voucherSaveBtn").textContent = "Tạo voucher";
   el("voucherCancelBtn").classList.add("hidden");
@@ -3287,6 +3328,8 @@ function fillVoucherForm(v){
   el("voucherMinSubtotal").value = (v.min_subtotal != null ? v.min_subtotal : v.min_order) != null
     ? String(v.min_subtotal != null ? v.min_subtotal : v.min_order) : "";
   el("voucherUsageLimit").value = v.usage_limit != null ? String(v.usage_limit) : "";
+  el("voucherPerAccountLimit").value = v.per_account_limit != null ? String(v.per_account_limit) : "0";
+  el("voucherMaxAccountsPerIp").value = v.max_accounts_per_ip != null ? String(v.max_accounts_per_ip) : "0";
   el("voucherExpires").value = v.expires_at ? String(v.expires_at).replace(" ", "T").slice(0, 16) : "";
   el("voucherActive").checked = isActiveRow(v);
   el("voucherSaveBtn").textContent = "Lưu voucher";
@@ -3327,7 +3370,10 @@ async function loadAdminVouchers(){
                   code: v.code, discount_type: voucherTypeOf(v), type: voucherTypeOf(v),
                   discount_value: voucherValueOf(v), value: voucherValueOf(v),
                   max_discount: v.max_discount, min_subtotal: v.min_subtotal,
-                  usage_limit: v.usage_limit, expires_at: v.expires_at,
+                  usage_limit: v.usage_limit,
+                  per_account_limit: v.per_account_limit,
+                  max_accounts_per_ip: v.max_accounts_per_ip,
+                  expires_at: v.expires_at,
                   active: next, is_active: next
                 });
                 toast(next ? "Đã bật voucher." : "Đã tắt voucher.", true);

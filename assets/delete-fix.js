@@ -31,7 +31,7 @@
    b.onclick=function(){
     if(!confirm("Xóa acc "+code+" khỏi gian hàng? Acc đã bán không xóa được."))return;
     b.disabled=true;
-    var tok="";try{tok=window.__anhdevToken?window.__anhdevToken():""}catch(e){}
+    var tok="";try{tok=""}catch(e){}
     fetch("https://api-shoplq.duckdns.org/api/seller/listings/"+encodeURIComponent(code)+"/delete",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+tok},body:"{}"})
      .then(function(r){return r.json().catch(function(){return{}}).then(function(d){if(!r.ok||d.ok===false)throw new Error(d.message||"Xóa thất bại");tr.remove();alert("Đã xóa "+code);});})
      .catch(function(e){b.disabled=false;alert(e.message);});

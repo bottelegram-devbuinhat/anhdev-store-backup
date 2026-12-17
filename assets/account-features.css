@@ -59,3 +59,10 @@
 .af-bell{bottom:162px!important;z-index:9997!important}
 .af-notis{bottom:222px!important;z-index:9999!important}
 @media(max-width:640px){.af-bell{right:14px!important;bottom:156px!important}.af-notis{right:12px!important;bottom:216px!important;width:calc(100vw - 24px)!important}}
+
+/* notification-close-x-v1 */
+.af-notis[hidden]{display:none!important}
+.af-notis>.af-row{position:sticky;top:0;z-index:2;background:inherit;margin:-14px -14px 6px;padding:14px 14px 8px}
+.af-notis-actions{display:flex;align-items:center;gap:8px;margin-left:auto}
+.af-notis-close{min-width:40px;width:40px;height:40px;padding:0!important;display:inline-grid;place-items:center;font-size:22px;line-height:1}
+.af-notis-close:focus-visible{outline:3px solid #35c4a066;outline-offset:2px}

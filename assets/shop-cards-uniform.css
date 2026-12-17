@@ -1,0 +1,15 @@
+/* shop-cards-uniform-v1 */
+#shops .seller-shop-list{display:grid!important;grid-template-columns:1fr!important;gap:12px!important}
+#shops .seller-shop-card{display:grid!important;grid-template-columns:minmax(0,1fr) 168px!important;align-items:center!important;gap:16px!important;min-height:104px!important;padding:16px!important;box-sizing:border-box!important}
+#shops .seller-shop-main{min-width:0!important}
+#shops .seller-shop-chips{display:grid!important;grid-template-columns:minmax(180px,1.2fr) minmax(150px,1fr) minmax(130px,.8fr)!important;gap:8px!important;align-items:stretch!important}
+#shops .seller-chip{display:flex!important;align-items:center!important;justify-content:flex-start!important;height:38px!important;min-height:38px!important;padding:0 12px!important;box-sizing:border-box!important;overflow:hidden!important;white-space:nowrap!important;text-overflow:ellipsis!important}
+#shops .seller-chip-name{overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+#shops .seller-shop-meta{margin-top:8px!important;line-height:1.35!important}
+#shops .seller-view-btn{width:168px!important;height:44px!important;min-height:44px!important;padding:0 16px!important;box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;white-space:nowrap!important}
+@media(max-width:760px){
+#shops .seller-shop-card{grid-template-columns:1fr!important;min-height:0!important}
+#shops .seller-shop-chips{grid-template-columns:1fr!important}
+#shops .seller-chip{width:100%!important}
+#shops .seller-view-btn{width:100%!important}
+}

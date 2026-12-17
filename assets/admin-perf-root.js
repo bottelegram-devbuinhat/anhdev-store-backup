@@ -61,21 +61,22 @@
     "assets/account-page.js",
     "assets/account-features.js",
     "assets/account-panel.js",
-    "assets/store-messaging.js",
+    "assets/store-messaging.js?v=20261215-tgchecker1",
     "assets/order-history.js",
     "assets/ui-ux-upgrade.js",
     "assets/remove-redundant-ui.js",
     "assets/admin-presentation-actions.js",
     "assets/admin-scroll-wheel-form.js",
     "assets/wheel-purchase-spins.js",
-    "assets/admin-login-click-fix.js"
+    "assets/admin-login-click-fix.js",
+    "assets/admin-tg-checker.js" /* admin-tg-checker-v1 */
   ];
   var started = false, idx = 0;
   function loadNext() {
     if (idx >= LAZY.length) return;
     var src = LAZY[idx++];
     var s = document.createElement("script");
-    s.src = src + "?v=20261212-perfroot";
+    s.src = src + (src.indexOf("?")>=0?"&":"?") + "v=20261217-badgefix1"; /* admin-bell-token-v1 admin-auth-bridge-fix-v1 admin-wheel-ui-fix-v1 admin-wheel-ui-fix-v2 */
     s.onload = s.onerror = function () { idle(loadNext); };
     document.body.appendChild(s);
   }

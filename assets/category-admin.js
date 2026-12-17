@@ -14,10 +14,8 @@
   }
   function token() {
     try {
-      if (typeof window.__anhdevToken === "function") {
-        var t = jwtShape(window.__anhdevToken());
-        if (t) return t;
-      }
+      if (window.AnhDevAuth && window.AnhDevAuth.hasSession &&
+          window.AnhDevAuth.hasSession()) return "session"; /* admin-auth-bridge-fix-v1 */
     } catch (e) {}
     var keys = ["anhdev_web_token", "anhdev_admin_token",
                 "anhdev_seller_token", "web_token", "admin_token",
@@ -45,8 +43,10 @@
   }
   function req(path, opts) {
     opts = opts || {};
-    opts.headers = Object.assign(
-      { Authorization: "Bearer " + token() }, opts.headers || {});
+    opts.headers = Object.assign({}, opts.headers || {});
+    var _tk = token();
+    if (_tk && _tk !== "session")
+      opts.headers.Authorization = "Bearer " + _tk; /* admin-auth-bridge-fix-v1 */
     if (opts.body && typeof opts.body === "object" &&
         !(opts.body instanceof FormData)) {
       opts.headers["Content-Type"] = "application/json";
@@ -55,7 +55,10 @@
     var ctrl = window.AbortController ? new AbortController() : null;
     var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 8000) : null;
     if (ctrl) opts.signal = ctrl.signal;
-    return fetch(API + path, opts).then(function (r) {
+    var _fetch = (window.AnhDevAuth && window.AnhDevAuth.fetch)
+      ? function (u, o) { return window.AnhDevAuth.fetch(u, o); }
+      : fetch;
+    return _fetch(API + path, opts).then(function (r) { /* admin-auth-bridge-fix-v1 */
       if (timer) clearTimeout(timer);
       return r.json().catch(function () {
         return { ok: false, message: "Lỗi " + r.status };

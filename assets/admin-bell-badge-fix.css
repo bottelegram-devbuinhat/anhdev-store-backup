@@ -1,0 +1,35 @@
+/* admin-bell-badge-fix-v1 (2026-12-15)
+   Anh: "bỏ cái chuông đi admin ko cần" + badge "Thành công" mất màu,
+   wrap 2 dòng, cột lệch. Bell creation is stopped in
+   account-features.js for admin.html only; this CSS also hides any
+   already-created bell/panel in admin. Storefront bell untouched
+   (this stylesheet is only linked from admin.html).
+   Badge root cause: admin-data-consistency.css .table-wrap .badge
+   {white-space:normal} + auto table layout squeezed short status
+   badges into narrow columns. Short badges now stay on one line with
+   explicit tint colours; the long CHECK badge in #ordOut/#soldOut
+   keeps wrapping (higher-specificity rules in orders-table-fix). */
+#afBell,.af-bell,.af-notis{display:none!important}
+.table-wrap .badge{white-space:nowrap}
+#ordOut .badge,#soldOut .badge{white-space:normal}
+.badge-success{background:#e3f4ec!important;color:#0b6b45!important;
+ border:1px solid #35a06f!important}
+.badge-danger{background:#fdecec!important;color:#b42318!important;
+ border:1px solid #e5736b!important}
+.badge-warning{background:#fff4e0!important;color:#9a5b00!important;
+ border:1px solid #e0a83c!important}
+.badge-gray{background:#eef1f4!important;color:#5b6672!important;
+ border:1px solid #c9d2da!important}
+.badge-brand,.badge-info{background:#e8f0ec!important;color:#123f35!important;
+ border:1px solid #2e7d5f!important}
+/* Login-history table: balanced fixed columns, result badge fits. */
+#loginHistOut .table-wrap table{table-layout:fixed;width:100%;min-width:980px}
+#loginHistOut th:nth-child(1),#loginHistOut td:nth-child(1){width:13%}
+#loginHistOut th:nth-child(2),#loginHistOut td:nth-child(2){width:16%}
+#loginHistOut th:nth-child(3),#loginHistOut td:nth-child(3){width:13%}
+#loginHistOut th:nth-child(4),#loginHistOut td:nth-child(4){width:13%}
+#loginHistOut th:nth-child(5),#loginHistOut td:nth-child(5){width:13%}
+#loginHistOut th:nth-child(6),#loginHistOut td:nth-child(6){width:11%}
+#loginHistOut th:nth-child(7),#loginHistOut td:nth-child(7){width:11%}
+#loginHistOut th:nth-child(8),#loginHistOut td:nth-child(8){width:10%}
+#loginHistOut td{vertical-align:middle;overflow-wrap:break-word}

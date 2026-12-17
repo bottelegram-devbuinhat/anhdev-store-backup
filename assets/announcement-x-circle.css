@@ -1,0 +1,37 @@
+/* announcement-x-circle-v1: the close button rendered as a tall oval
+   (global button min-height/padding stretched the 36px circle).
+   Lock every box dimension to one square size and draw the X with two
+   centred bars, so neither global button rules nor the × glyph's font
+   metrics can distort or off-centre it. Loaded last in <head>. */
+#announcementModal .ann-close{
+  position:absolute!important;
+  top:12px!important;right:12px!important;
+  width:40px!important;height:40px!important;
+  min-width:40px!important;min-height:40px!important;
+  max-width:40px!important;max-height:40px!important;
+  aspect-ratio:1/1!important;
+  box-sizing:border-box!important;
+  padding:0!important;margin:0!important;
+  flex:0 0 40px!important;
+  display:grid!important;place-items:center!important;
+  border-radius:50%!important;
+  line-height:1!important;
+  color:transparent!important;
+  overflow:hidden!important;
+}
+#announcementModal .ann-close::before,
+#announcementModal .ann-close::after{
+  content:""!important;
+  position:absolute!important;
+  top:50%!important;left:50%!important;
+  width:15px!important;height:2px!important;
+  border-radius:999px!important;
+  background:#f4ead2!important;
+  pointer-events:none!important;
+}
+#announcementModal .ann-close::before{transform:translate(-50%,-50%) rotate(45deg)!important}
+#announcementModal .ann-close::after{transform:translate(-50%,-50%) rotate(-45deg)!important}
+#announcementModal .ann-close:hover::before,
+#announcementModal .ann-close:hover::after,
+#announcementModal .ann-close:focus-visible::before,
+#announcementModal .ann-close:focus-visible::after{background:#ffffff!important}

@@ -1,0 +1,44 @@
+/* admin-orders-table-fix-v1 (2026-12-15)
+   Screenshot: CHECK badge "Máy chủ check từ chối quyền (API_HTTP_401)"
+   ballooned into a tall oval and columns were unbalanced.
+   Root cause: admin-data-consistency.css set .badge{white-space:normal}
+   while the table used auto layout, so the long check label got squeezed
+   into a narrow column, wrapped word-by-word, and border-radius:999px
+   turned the multi-line badge into an oval. "Hoàn tiền" wrapped too.
+   Fix (CSS only, scoped to the two order tables):
+   - table-layout:fixed with balanced column widths, wider CHECK column;
+   - min-width so narrow screens scroll horizontally instead of squeezing;
+   - badges wrap at word boundaries (never anywhere), radius 12px so a
+     wrapped badge reads as a rounded tag, not an oval;
+   - cells vertically centred, money/time/code stay on one line. */
+#ordOut .table-wrap table,#soldOut .table-wrap table{
+ table-layout:fixed;width:100%}
+#ordOut .table-wrap table{min-width:980px}
+#soldOut .table-wrap table{min-width:900px}
+/* Đơn đã mua: Đơn | Mã acc | Người mua | Số tiền | Trạng thái | Check | Hoàn | Thời gian | nút */
+#ordOut th:nth-child(1),#ordOut td:nth-child(1){width:6%}
+#ordOut th:nth-child(2),#ordOut td:nth-child(2){width:11%}
+#ordOut th:nth-child(3),#ordOut td:nth-child(3){width:12%}
+#ordOut th:nth-child(4),#ordOut td:nth-child(4){width:9%}
+#ordOut th:nth-child(5),#ordOut td:nth-child(5){width:12%}
+#ordOut th:nth-child(6),#ordOut td:nth-child(6){width:19%}
+#ordOut th:nth-child(7),#ordOut td:nth-child(7){width:8%}
+#ordOut th:nth-child(8),#ordOut td:nth-child(8){width:15%}
+#ordOut th:nth-child(9),#ordOut td:nth-child(9){width:8%}
+/* Đơn đã bán: Mã acc | Người mua | Giá | Thời gian bán | Trạng thái check | nút */
+#soldOut th:nth-child(1),#soldOut td:nth-child(1){width:14%}
+#soldOut th:nth-child(2),#soldOut td:nth-child(2){width:16%}
+#soldOut th:nth-child(3),#soldOut td:nth-child(3){width:10%}
+#soldOut th:nth-child(4),#soldOut td:nth-child(4){width:16%}
+#soldOut th:nth-child(5),#soldOut td:nth-child(5){width:32%}
+#soldOut th:nth-child(6),#soldOut td:nth-child(6){width:12%}
+#ordOut td,#soldOut td{vertical-align:middle;padding:10px 12px;
+ overflow-wrap:break-word;word-break:normal}
+#ordOut td.mono,#soldOut td.mono,#ordOut td.code,#soldOut td.code{
+ white-space:nowrap;overflow-wrap:normal}
+#ordOut td.act,#soldOut td.act{white-space:nowrap;text-align:right}
+#ordOut .badge,#soldOut .badge{
+ display:inline-flex;align-items:center;gap:6px;box-sizing:border-box;
+ max-width:100%;min-height:26px;padding:4px 10px;border-radius:12px;
+ font-size:12px;line-height:1.35;font-weight:800;text-align:left;
+ white-space:normal;overflow-wrap:break-word;word-break:normal}

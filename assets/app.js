@@ -24,7 +24,11 @@
      API số dư / nạp tiền qua Cloudflare Worker là API_BASE riêng
      (đừng nhầm với API_BASE_URL này). */
   var API_BASE_URL = "https://api-shoplq.duckdns.org";
-  window.ANHDEV_BACKEND_URL = API_BASE_URL; /* music-player.js (file rieng) doc URL backend qua day — khong hardcode lai */
+  window.ANHDEV_BACKEND_URL = API_BASE_URL;
+  /* server-time-vn-v1: gio host doi VN, khong lay dong ho may khach. */
+  function serverNow(){ return window.AnhDevTime ? AnhDevTime.now() : Date.now(); }
+  function serverParse(v){ return window.AnhDevTime ? AnhDevTime.parse(v) : new Date(v).getTime(); }
+  function serverFmt(v){ return window.AnhDevTime ? AnhDevTime.format(v) : new Date(v).toLocaleString("vi-VN",{timeZone:"Asia/Ho_Chi_Minh"}); } /* music-player.js (file rieng) doc URL backend qua day — khong hardcode lai */
   function backendReady(){ return !!API_BASE_URL && API_BASE_URL.indexOf("REPLACE-WITH") === -1; }
 
   /* ===== BẢNG CHIẾT KHẤU NẠP THẺ (CHỈ ĐỂ HIỂN THỊ) =====
@@ -90,7 +94,7 @@
   var STOCK_LIVE_TIMEOUT_MS = 60000;
   var BOT_LINK = "https://t.me/devbn_bot";
   var SYNC = { mode:"syncing", updatedAt:null };
-  var STOCK_SERVER = { active:false, page:0, total:0, totalPages:0, summary:null, loading:false, seed:Math.floor(Math.random()*1000003), seq:0, etags:{}, pages:{} }; // stock-clean-module2 // mode: "syncing" | "live" | "saved" | "demo"
+  var STOCK_SERVER = { active:false, page:0, total:0, totalPages:0, summary:null, loading:false, seed:Math.floor(Math.random()*1000003), seq:0, etags:{}, pages:{}, preloadSeq:0 }; /* shop-pagination-stamp-check-v1 */ // stock-clean-module2 // mode: "syncing" | "live" | "saved" | "demo"
   /* Bao tri shop: backend GET /api/maintenance quyet dinh; on=true thi
      hien banner + khoa moi nut Mua (cardHtml render disabled, handler
      mua chan them 1 lop). Fetch loi thi giu off (fail-open UI — backend
@@ -300,9 +304,9 @@
       setTimeout(function(){ if(item.parentNode) item.parentNode.removeChild(item); }, 340);
     }, 2600);
   }
-  function nowStr(){
-    var d = new Date();
-    return d.toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"}) + " · " + d.toLocaleDateString("vi-VN");
+  function nowStr(){ /* server-time-vn-v1 */
+    var d = new Date(serverNow());
+    return d.toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit",timeZone:"Asia/Ho_Chi_Minh"}) + " · " + d.toLocaleDateString("vi-VN",{timeZone:"Asia/Ho_Chi_Minh"});
   }
   function randCode(prefix){
     return prefix + Math.random().toString(36).slice(2,8).toUpperCase();
@@ -773,9 +777,10 @@
       : "";
     /* Acc cua gian hang (seller): them badge ten shop de khach biet acc
        nay do shop nao ban — mua van qua flow mua thuong nhu acc chinh. */
-    var shopBadge = p.shop_name
-      ? '<span class="badge badge-shop">Gian hàng: ' + esc(p.shop_name) + '</span>'
-      : "";
+    /* shop-pagination-stamp-check-v1: tem gian hang luon hien, khong phu thuoc shop_name
+       co trong response hay khong (thieu thi la gian chinh AnhDev Store). */
+    var shopBadge = '<span class="badge badge-shop shop-stamp" data-shop-stamp="1">Gian hàng: ' +
+      esc(p.shop_name || "AnhDev Store") + '</span>';
     return '<article class="card" data-cat="' + esc(p.cat) + '">' + head +
       '<div class="card-body">' + segmentBadge(p) + shopBadge + '<div class="name">' + esc(p.name) + '</div><div class="desc">' + esc(productDesc(p, game)) + '</div>' +
       '<div class="card-meta">' + stockHtml(p) + priceHtml(p) + '</div>' + btn + whiteNote + '</div></article>';
@@ -791,7 +796,7 @@
     return state.lang === "en" && CATS_EN[key] ? CATS_EN[key] : CATS[key];
   }
   /* store-page-size-12-v1: 12 acc/trang moi viewport. */
-  function stockPageSize(){ return 12; }
+  function stockPageSize(){ return 12; } /* procurveux: owner-fixed 12/page, go-to-page added */
   function pageSize(){ return stockPageSize(); }
   function pagerHtml(total, totalPages, start){
     if (totalPages <= 1) return "";
@@ -820,6 +825,21 @@
     area.textContent = "";
     area.appendChild(frag);
   }
+  /* shop-pagination-stamp-check-v1: phan trang that (truoc/sau + so trang), khong "Xem them". */
+  function shopPagerHtml(page, totalPages, attr){
+    if (!totalPages || totalPages <= 1) return "";
+    var nums = "", from = Math.max(1, page - 2), to = Math.min(totalPages, page + 2);
+    if (from > 1) nums += '<button class="pg-num" ' + attr + '="1">1</button><span class="pg-dots">…</span>';
+    for (var i = from; i <= to; i++)
+      nums += '<button class="pg-num' + (i === page ? ' on' : '') + '" ' + attr + '="' + i + '">' + i + '</button>';
+    if (to < totalPages) nums += '<span class="pg-dots">…</span><button class="pg-num" ' + attr + '="' + totalPages + '">' + totalPages + '</button>';
+    return '<div class="pager shop-pager"><button class="pg-btn" ' + attr + '="' + (page - 1) + '"' +
+      (page <= 1 ? ' disabled' : '') + '>&larr; Trang trước</button>' +
+      '<span class="pg-info">Trang ' + page + '/' + totalPages + '</span>' +
+      '<div class="pg-nums">' + nums + '</div>' +
+      '<button class="pg-btn" ' + attr + '="' + (page + 1) + '"' +
+      (page >= totalPages ? ' disabled' : '') + '>Trang sau &rarr;</button></div>';
+  }
   function renderProducts(){
     applyCategoryDiscounts(); /* frontend-features-v1 */
     /* Đang hiển thị kết quả soi skin Acc Random: module admin tự quản lý
@@ -839,8 +859,7 @@
       return;
     }
     if (STOCK_SERVER.active){
-      var more = STOCK_SERVER.page < STOCK_SERVER.totalPages
-        ? '<div class="pager"><button class="pg-btn" data-stock-more="1"' + (STOCK_SERVER.loading ? ' disabled' : '') + '>' + (STOCK_SERVER.loading ? 'Đang tải...' : 'Xem thêm acc') + ' (' + list.length + '/' + STOCK_SERVER.total + ')</button></div>' : '';
+      var more = shopPagerHtml(STOCK_SERVER.page, STOCK_SERVER.totalPages, "data-stock-page"); /* shop-pagination-stamp-check-v1 */
       setAreaHtml(area, '<div class="grid">' + list.map(cardHtml).join("") + '</div>' + more);
       return;
     }
@@ -1372,7 +1391,7 @@
        _searchKey cho object mới, khỏi build lại cụm. */
     if (sameData && SEARCH_INDEX.built) keyProducts(PRODUCTS);
     else buildSearchIndex();
-    var when = SYNC.updatedAt ? new Date(SYNC.updatedAt).toLocaleString("vi-VN") : "";
+    var when = SYNC.updatedAt ? serverFmt(SYNC.updatedAt) : ""; /* server-time-vn-v1 */
     var totalAccounts = accs.length.toLocaleString("vi-VN");
     var syncedAt = when ? " (" + when + ")" : "";
     var savedAt = when ? " (bản lưu lúc " + when + ")" : "";
@@ -1438,7 +1457,7 @@
   }
   function stockAgeOk(data){
     if (!data || !data.updated_at) return false;
-    var age = Date.now() - new Date(data.updated_at).getTime();
+    var age = serverNow() - serverParse(data.updated_at); /* server-time-vn-v1 */
     return !isNaN(age) && age <= 7*24*60*60*1000;
   }
   /* ===== KHO LIVE TU BACKEND (GET /api/shop/stock) ======================
@@ -1464,12 +1483,14 @@
     if (pr){ qs.push("price_min=" + pr.min); if (isFinite(pr.max)) qs.push("price_max=" + pr.max); }
     return API_BASE_URL.replace(/\/$/, "") + "/api/shop/stock?" + qs.join("&");
   }
-  function fetchLiveStock(page){
+  function fetchLiveStock(page, opts){
+    opts = opts || {}; /* shop-pagination-stamp-check-v1: cache trang + preload nen */
     if (!backendReady()) return Promise.reject(new Error("backend chua cau hinh"));
-    abortLiveStock();
-    var ctrl = new AbortController(); liveStockCtrl = ctrl;
-    var timer = setTimeout(function(){ ctrl.abort(); }, STOCK_LIVE_TIMEOUT_MS);
     var url = stockServerUrl(page || 1);
+    if (!opts.fresh && STOCK_SERVER.pages[url]) return Promise.resolve(STOCK_SERVER.pages[url]);
+    if (!opts.background) abortLiveStock();
+    var ctrl = new AbortController(); if (!opts.background) liveStockCtrl = ctrl;
+    var timer = setTimeout(function(){ ctrl.abort(); }, STOCK_LIVE_TIMEOUT_MS);
     var headers = {};
     if (STOCK_SERVER.etags[url]) headers["If-None-Match"] = STOCK_SERVER.etags[url];
     return fetch(url, { signal: ctrl.signal, headers: headers })
@@ -1487,10 +1508,7 @@
   }
   function useServerStock(data, append){
     var accs = (data.accounts || []).map(apiProduct).filter(function(p){ return !isSoldCode(p.code); });
-    if (append){
-      var seen = {}; PRODUCTS.forEach(function(p){ seen[p.code] = 1; });
-      PRODUCTS = PRODUCTS.concat(accs.filter(function(p){ return !seen[p.code]; }));
-    } else PRODUCTS = accs;
+    PRODUCTS = accs; /* shop-pagination-stamp-check-v1: chi giu trang dang xem, khong cong don */
     STOCK_SERVER.active = true;
     STOCK_SERVER.page = data.page || 1;
     STOCK_SERVER.total = data.total || 0;
@@ -1498,16 +1516,54 @@
     STOCK_SERVER.summary = data.summary || null;
     SYNC.updatedAt = data.updated_at || null;
     buildSearchIndex();
-    var when = SYNC.updatedAt ? new Date(SYNC.updatedAt).toLocaleString("vi-VN") : "";
+    var when = SYNC.updatedAt ? serverFmt(SYNC.updatedAt) : ""; /* server-time-vn-v1 */
     var totalAccounts = (STOCK_SERVER.summary ? STOCK_SERVER.summary.total : STOCK_SERVER.total).toLocaleString("vi-VN");
     setSyncStatus("live", "Kho live · cập nhật lúc " + when + " · " + totalAccounts + " tài khoản sẵn có — Giao dịch tự động trên Web hoặc qua @devbn_bot.");
+    state.filter.page = STOCK_SERVER.page; /* shop-pagination-stamp-check-v1 */
     renderProducts(); renderStockBar();
+    preloadStockPages(STOCK_SERVER.page);
+  }
+  /* shop-pagination-stamp-check-v1: tai truoc toi da 2 trang ke tiep (tong cua so 3 trang),
+     tuan tu, nen; doi loc/trang thi dung chuoi cu. Qua trang moi lai
+     tai tiep 2 trang sau trang do. */
+  function preloadStockPages(page){
+    var seq = ++STOCK_SERVER.preloadSeq;
+    var sig = stockServerUrl(1).replace(/([?&])page=\d+/, "$1page=X");
+    var queue = [page + 1, page + 2].filter(function(p){ return p <= STOCK_SERVER.totalPages; });
+    var chain = Promise.resolve();
+    queue.forEach(function(p){
+      chain = chain.then(function(){
+        if (seq !== STOCK_SERVER.preloadSeq) return;
+        if (stockServerUrl(1).replace(/([?&])page=\d+/, "$1page=X") !== sig) return;
+        return new Promise(function(res){ setTimeout(res, 250); }).then(function(){
+          if (seq !== STOCK_SERVER.preloadSeq) return;
+          return fetchLiveStock(p, { background: true }).catch(function(){});
+        });
+      });
+    });
+    return chain;
+  }
+  function goStockPage(page){
+    if (!STOCK_SERVER.active || STOCK_SERVER.loading) return;
+    page = Math.max(1, Math.min(page || 1, STOCK_SERVER.totalPages || 1));
+    if (page === STOCK_SERVER.page) return;
+    var seq = ++STOCK_SERVER.seq;
+    STOCK_SERVER.loading = true; renderProducts();
+    fetchLiveStock(page).then(function(data){
+      if (seq !== STOCK_SERVER.seq) return;
+      STOCK_SERVER.loading = false; useServerStock(data, false);
+    }).catch(function(){
+      if (seq !== STOCK_SERVER.seq) return;
+      STOCK_SERVER.loading = false; renderProducts();
+      toast("Không tải được trang acc, thử lại sau.", "error");
+    });
   }
   function refreshStockFromServer(){
     if (!STOCK_SERVER.active){ renderProducts(); return; }
     var seq = ++STOCK_SERVER.seq;
+    STOCK_SERVER.preloadSeq++; /* shop-pagination-stamp-check-v1 */
     STOCK_SERVER.loading = true; renderProducts();
-    fetchLiveStock(1).then(function(data){
+    fetchLiveStock(1, { fresh: true }).then(function(data){
       if (seq !== STOCK_SERVER.seq) return;
       STOCK_SERVER.loading = false; useServerStock(data, false);
     }).catch(function(){
@@ -1516,26 +1572,14 @@
       toast("Không tải được kho, thử lại sau.", "error");
     });
   }
-  function loadMoreStock(){
-    if (!STOCK_SERVER.active || STOCK_SERVER.loading || STOCK_SERVER.page >= STOCK_SERVER.totalPages) return;
-    var seq = ++STOCK_SERVER.seq;
-    STOCK_SERVER.loading = true; renderProducts();
-    fetchLiveStock(STOCK_SERVER.page + 1).then(function(data){
-      if (seq !== STOCK_SERVER.seq) return;
-      STOCK_SERVER.loading = false; useServerStock(data, true);
-    }).catch(function(){
-      if (seq !== STOCK_SERVER.seq) return;
-      STOCK_SERVER.loading = false; renderProducts();
-      toast("Không tải thêm được acc, thử lại sau.", "error");
-    });
-  }
+  function loadMoreStock(){ goStockPage(STOCK_SERVER.page + 1); } /* shop-pagination-stamp-check-v1 */
   function syncStock(){
     document.dispatchEvent(new CustomEvent("anhdev:stock-syncing"));
     var hadLiveStock = (SYNC.mode === "live" || SYNC.mode === "saved");
       if (!hadLiveStock) showStockSkeleton();
     var liveDone = false;
     var fromLive = function(){
-      return fetchLiveStock(1).then(function(data){
+      return fetchLiveStock(1, { fresh: true }).then(function(data){ /* shop-pagination-stamp-check-v1 */
         liveDone = true; useServerStock(data, false); return true;
       });
     };
@@ -1801,7 +1845,7 @@
     if (annClosedHash === hash){ hide(); return; }
     try {
       var until = parseInt(localStorage.getItem(zKey) || "0", 10);
-      if (until > Date.now()){ hide(); return; }
+      if (until > serverNow()){ hide(); return; } /* server-time-vn-v1 */
     } catch (e) {}
     $("#announcementTitle").textContent = a.title || "Thông báo";
     $("#announcementBody").textContent = a.body || "";
@@ -1825,7 +1869,7 @@
     if (snooze) snooze.onclick = function(){
       hide();
       annClosedHash = hash;
-      try { localStorage.setItem(zKey, String(Date.now() + 2 * 60 * 60 * 1000)); } catch (e) {}
+      try { localStorage.setItem(zKey, String(serverNow() + 2 * 60 * 60 * 1000)) /* server-time-vn-v1 */; } catch (e) {}
     };
     if (!modal.dataset.annBound){
       modal.dataset.annBound = "1";
@@ -1910,7 +1954,8 @@
 
   /* admin-as-shop-v1 */
   var ADMIN_SHOP_SLUG = "anhdev-store";
-  var ADMIN_SHOP = { page: 1, total: 0, hasMore: false, combos: [], q: "", busy: false };
+  var ADMIN_SHOP = { page: 1, total: 0, hasMore: false, combos: [], q: "", busy: false, seq: 0, cat: undefined, cache: {}, cacheKey: "", combosKey: null, totalPages: 0, preloadSeq: 0 }; /* category-filter-empty-v1 + shop-pagination-stamp-check-v1 */
+  var SELLER_PAGE = 1; /* shop-pagination-stamp-check-v1: trang gian seller (loc client) */
   function isAdminShop(s){ return !!s && (s.is_admin_shop || s.slug === ADMIN_SHOP_SLUG); }
   function ensureShopControls(){
     var det = $("#shopDetail"), grid = $("#shopDetailGrid");
@@ -1929,7 +1974,7 @@
         timer = setTimeout(function(){
           ADMIN_SHOP.q = input.value.trim();
           if (sellerCurrent === ADMIN_SHOP_SLUG) loadAdminShop(1, false);
-          else renderShopAccounts();
+          else { SELLER_PAGE = 1; renderShopAccounts(); } /* shop-pagination-stamp-check-v1 */
         }, 300);
       });
       box.appendChild(input);
@@ -1937,10 +1982,52 @@
     }
     return box;
   }
+  /* shop-pagination-stamp-check-v1: cache tung trang gian chinh + tai truoc 2 trang ke. */
+  function adminShopKey(cat){ return String(cat == null ? "" : cat) + "|" + ADMIN_SHOP.q; }
+  function fetchAdminShopPage(page, cat, shop){
+    var qs = ["page=" + page, "per_page=12", "sort=shuffle", "seed=" + STOCK_SERVER.seed]; /* info-price-shuffle-v1 */
+    if (cat != null) qs.push("category_id=" + encodeURIComponent(cat));
+    if (ADMIN_SHOP.q) qs.push("q=" + encodeURIComponent(ADMIN_SHOP.q));
+    return backendFetch("/api/seller/shops/" + ADMIN_SHOP_SLUG + "/accounts?" + qs.join("&"))
+      .then(function(d){
+        d = d || {};
+        var list = (d.accounts || d.items || d.results || [])
+          .filter(function(a){ return a && a.code && !isSoldCode(a.code); })
+          .map(function(a){ return shopAccountProduct(a, shop); })/* info-price-shuffle-v1: server seeded shuffle, keep order */;
+        var total = typeof d.total === "number" ? d.total : list.length;
+        return { list: list, total: total, page: d.page || page,
+                 hasMore: !!d.has_more, totalPages: Math.max(1, Math.ceil(total / 12)) };
+      });
+  }
+  function preloadAdminShopPages(page, cat, shop, key){
+    var seq = ++ADMIN_SHOP.preloadSeq;
+    var queue = [].filter(function(p){ /* shop-load-sort-v1: no preload, current page only */
+      return p <= ADMIN_SHOP.totalPages && !ADMIN_SHOP.cache[p];
+    });
+    var chain = Promise.resolve();
+    queue.forEach(function(p){
+      chain = chain.then(function(){
+        if (seq !== ADMIN_SHOP.preloadSeq || ADMIN_SHOP.cacheKey !== key) return;
+        return new Promise(function(res){ setTimeout(res, 250); }).then(function(){
+          if (ADMIN_SHOP.cacheKey !== key || ADMIN_SHOP.cache[p]) return;
+          return fetchAdminShopPage(p, cat, shop).then(function(hit){
+            if (ADMIN_SHOP.cacheKey === key) ADMIN_SHOP.cache[p] = hit;
+          }).catch(function(){});
+        });
+      });
+    });
+    return chain;
+  }
   function loadAdminShop(page, append){
     var shop = SELLER_SHOPS.filter(function(s){ return s.slug === ADMIN_SHOP_SLUG; })[0];
-    if (!shop || ADMIN_SHOP.busy) return;
+    if (!shop) return;
+    /* category-filter-empty-v1: never drop a category/search change
+       because an earlier load is still in flight; sequence-guard the
+       responses so only the latest one renders. */
+    var _seq = ++ADMIN_SHOP.seq;
     ADMIN_SHOP.busy = true;
+    if (ADMIN_SHOP.cat !== window.__sellerCategoryId &&
+        sellerCurrent === ADMIN_SHOP_SLUG) renderShopAccounts();
     var cat = window.__sellerCategoryId;
     var qs = ["page=" + page, "per_page=12"];
     if (cat != null) qs.push("category_id=" + encodeURIComponent(cat));
@@ -1948,30 +2035,75 @@
     var comboQs = ["owner=admin"];
     if (cat != null) comboQs.push("category_id=" + encodeURIComponent(cat));
     if (ADMIN_SHOP.q) comboQs.push("q=" + encodeURIComponent(ADMIN_SHOP.q));
-    Promise.all([
-      backendFetch("/api/seller/shops/" + ADMIN_SHOP_SLUG + "/accounts?" + qs.join("&")),
-      backendFetch("/api/combos?" + comboQs.join("&")).catch(function(){ return null; })
-    ]).then(function(res){
-      ADMIN_SHOP.busy = false;
-      if (sellerCurrent !== ADMIN_SHOP_SLUG) return;
-      var d = res[0] || {};
-      var list = (d.accounts || d.items || d.results || [])
-        .filter(function(a){ return a && a.code && !isSoldCode(a.code); })
-        .map(function(a){ return shopAccountProduct(a, shop); });
-      SELLER_PRODUCTS = append ? SELLER_PRODUCTS.concat(list) : list;
-      ADMIN_SHOP.page = d.page || page;
-      ADMIN_SHOP.total = typeof d.total === "number" ? d.total : SELLER_PRODUCTS.length;
-      ADMIN_SHOP.hasMore = !!d.has_more;
-      var combos = (res[1] && (res[1].combos || res[1].items || res[1])) || [];
-      ADMIN_SHOP.combos = (Array.isArray(combos) ? combos : [])
-        .filter(function(c){ return c && c.id != null && c.owner_id == null; });
-      ADMIN_SHOP.combos.forEach(function(c){
-        var i = COMBOS.findIndex(function(x){ return x.id === c.id; });
-        if (i >= 0) COMBOS[i] = c; else COMBOS.push(c);
-      });
+    /* shop-pagination-stamp-check-v1: doi danh muc/tim kiem thi xoa cache trang + combo;
+       trang da tai truoc thi hien ngay, khong goi lai API. */
+    page = Math.max(1, page || 1);
+    var _key = adminShopKey(cat);
+    if (ADMIN_SHOP.cacheKey !== _key){
+      ADMIN_SHOP.cache = {}; ADMIN_SHOP.cacheKey = _key;
+      ADMIN_SHOP.combos = []; ADMIN_SHOP.combosKey = null;
+      ADMIN_SHOP.totalPages = 0; ADMIN_SHOP.preloadSeq++;
+    }
+    if (ADMIN_SHOP.totalPages && page > ADMIN_SHOP.totalPages) page = ADMIN_SHOP.totalPages;
+    var _needCombos = ADMIN_SHOP.combosKey !== _key;
+    if (ADMIN_SHOP.cache[page] && !_needCombos){
+      var _hit = ADMIN_SHOP.cache[page];
+      ADMIN_SHOP.busy = false; ADMIN_SHOP.cat = cat;
+      SELLER_PRODUCTS = _hit.list; ADMIN_SHOP.page = page;
+      ADMIN_SHOP.total = _hit.total; ADMIN_SHOP.hasMore = _hit.hasMore;
+      ADMIN_SHOP.totalPages = _hit.totalPages;
+      if (sellerCurrent === ADMIN_SHOP_SLUG){
+        renderShopHead(shop, ADMIN_SHOP.total + ADMIN_SHOP.combos.length);
+        renderShopAccounts();
+      }
+      preloadAdminShopPages(page, cat, shop, _key);
+      return;
+    }
+    if (_needCombos){ /* shop-load-sort-v1: combos async, do not block acc */
+  backendFetch("/api/combos?" + comboQs.join("&"))
+  .then(function(d){
+    if (ADMIN_SHOP.cacheKey !== _key) return;
+    var combos = (d && (d.combos || d.items || d)) || [];
+    ADMIN_SHOP.combos = (Array.isArray(combos) ? combos : [])
+      .filter(function(c){ return c && c.id != null && c.owner_id == null; });
+    ADMIN_SHOP.combos.forEach(function(c){
+      var i = COMBOS.findIndex(function(x){ return x.id === c.id; });
+      if (i >= 0) COMBOS[i] = c; else COMBOS.push(c);
+    });
+    ADMIN_SHOP.combosKey = _key;
+    if (sellerCurrent === ADMIN_SHOP_SLUG && !ADMIN_SHOP.busy){
       renderShopHead(shop, ADMIN_SHOP.total + ADMIN_SHOP.combos.length);
       renderShopAccounts();
+    }
+  }).catch(function(){});
+}
+Promise.all([fetchAdminShopPage(page, cat, shop), Promise.resolve(null)]).then(function(res){
+      if (_seq !== ADMIN_SHOP.seq) return; /* stale response */
+      ADMIN_SHOP.busy = false;
+      ADMIN_SHOP.cat = cat;
+      if (sellerCurrent !== ADMIN_SHOP_SLUG) return;
+      var _hit2 = res[0]; /* shop-pagination-stamp-check-v1: chi trang dang xem */
+      ADMIN_SHOP.cache[page] = _hit2;
+      SELLER_PRODUCTS = _hit2.list;
+      ADMIN_SHOP.page = page;
+      ADMIN_SHOP.total = _hit2.total;
+      ADMIN_SHOP.hasMore = _hit2.hasMore;
+      ADMIN_SHOP.totalPages = _hit2.totalPages;
+      if (false){ /* shop-load-sort-v1: combos handled async above */
+        var combos = (res[1] && (res[1].combos || res[1].items || res[1])) || [];
+        ADMIN_SHOP.combos = (Array.isArray(combos) ? combos : [])
+          .filter(function(c){ return c && c.id != null && c.owner_id == null; });
+        ADMIN_SHOP.combos.forEach(function(c){
+          var i = COMBOS.findIndex(function(x){ return x.id === c.id; });
+          if (i >= 0) COMBOS[i] = c; else COMBOS.push(c);
+        });
+        if (res[1]) ADMIN_SHOP.combosKey = _key;
+      }
+      renderShopHead(shop, ADMIN_SHOP.total + ADMIN_SHOP.combos.length);
+      renderShopAccounts();
+      preloadAdminShopPages(page, cat, shop, _key); /* shop-pagination-stamp-check-v1 */
     }).catch(function(){
+      if (_seq !== ADMIN_SHOP.seq) return; /* stale response */
       ADMIN_SHOP.busy = false;
       var grid = $("#shopDetailGrid");
       if (grid && sellerCurrent === ADMIN_SHOP_SLUG)
@@ -1979,6 +2111,7 @@
     });
   }
   function renderShopList(){
+    sellerCurrent = null; /* category-filter-empty-v1: close must not reload */
     try { document.dispatchEvent(new CustomEvent('anhdev:seller-shop-close')); } catch (e) {}
     var box = $("#shopList");
     if (!box) return;
@@ -2004,7 +2137,17 @@
     if (!grid || !sellerCurrent) return;
     var shop = SELLER_SHOPS.filter(function(s){ return s.slug === sellerCurrent; })[0];
     var count = $("#shopDetailCount");
-    var _vis = (window.__sellerCategoryId == null) ? SELLER_PRODUCTS : SELLER_PRODUCTS.filter(function(p){ return p.category_id === window.__sellerCategoryId; });
+    /* category-filter-empty-v1: admin-shop accounts are filtered by
+       the server; do not re-filter them here. If the loaded list still
+       belongs to the previous category, show loading instead of the
+       empty box. Seller shops compare ids as strings. */
+    if (sellerCurrent === ADMIN_SHOP_SLUG && ADMIN_SHOP.cat !== window.__sellerCategoryId) {
+      grid.innerHTML = '<div class="empty-box"><b>Đang tải acc…</b></div>';
+      return;
+    }
+    var _vis = (sellerCurrent === ADMIN_SHOP_SLUG || window.__sellerCategoryId == null)
+      ? SELLER_PRODUCTS
+      : SELLER_PRODUCTS.filter(function(p){ return String(p.category_id) === String(window.__sellerCategoryId); });
     if (sellerCurrent !== ADMIN_SHOP_SLUG && ADMIN_SHOP.q) {
       var _q = ADMIN_SHOP.q.toLowerCase();
       _vis = _vis.filter(function(p){ return String(p.code || '').toLowerCase().indexOf(_q) >= 0 || String(p.name || '').toLowerCase().indexOf(_q) >= 0 || String(p.game_name || '').toLowerCase().indexOf(_q) >= 0; });
@@ -2012,17 +2155,26 @@
     if (count) count.textContent = (sellerCurrent === ADMIN_SHOP_SLUG
       ? (ADMIN_SHOP.total + ADMIN_SHOP.combos.length) + " sản phẩm"
       : _vis.length + " acc");
-    if (!_vis.length && !(sellerCurrent === ADMIN_SHOP_SLUG && ADMIN_SHOP.combos.length)){
+    if (!_vis.length && !(sellerCurrent === ADMIN_SHOP_SLUG && ADMIN_SHOP.page === 1 && ADMIN_SHOP.combos.length)){ /* shop-pagination-stamp-check-v1 */
       grid.innerHTML = '<div class="empty-box"><b>Shop này chưa có acc nào đang bán</b></div>';
       return;
     }
     if (shop) renderShopHead(shop, sellerCurrent === ADMIN_SHOP_SLUG ? ADMIN_SHOP.total + ADMIN_SHOP.combos.length : SELLER_PRODUCTS.length);
-    var _comboHtml = (sellerCurrent === ADMIN_SHOP_SLUG)
+    /* shop-pagination-stamp-check-v1: combo chi trang 1; acc phan trang, khong Xem them.
+       Gian seller loc client nen cat 12/trang tu danh sach da loc. */
+    var _comboHtml = (sellerCurrent === ADMIN_SHOP_SLUG && ADMIN_SHOP.page === 1)
       ? ADMIN_SHOP.combos.map(comboCardHtml).join("") : "";
-    grid.innerHTML = '<div class="grid">' + _comboHtml + _vis.map(cardHtml).join("") + '</div>' +
-      ((sellerCurrent === ADMIN_SHOP_SLUG && ADMIN_SHOP.hasMore)
-        ? '<button class="admin-shop-more" type="button" data-admin-more="1">Xem thêm acc (' +
-          SELLER_PRODUCTS.length + '/' + ADMIN_SHOP.total + ')</button>' : '');
+    var _pageItems = _vis, _pager = "";
+    if (sellerCurrent === ADMIN_SHOP_SLUG){
+      _pager = shopPagerHtml(ADMIN_SHOP.page, ADMIN_SHOP.totalPages, "data-admin-page");
+    } else {
+      var _tp = Math.max(1, Math.ceil(_vis.length / 12));
+      if (SELLER_PAGE > _tp) SELLER_PAGE = _tp;
+      if (SELLER_PAGE < 1) SELLER_PAGE = 1;
+      _pageItems = _vis.slice((SELLER_PAGE - 1) * 12, SELLER_PAGE * 12);
+      _pager = shopPagerHtml(SELLER_PAGE, _tp, "data-shop-page");
+    }
+    grid.innerHTML = '<div class="grid">' + _comboHtml + _pageItems.map(cardHtml).join("") + '</div>' + _pager;
   }
   function loadShops(){
     var box = $("#shopList");
@@ -2045,11 +2197,13 @@
       ADMIN_SHOP.q = (state.filter && state.filter.q) || "";
       var _si = $("#adminShopSearch"); if (_si) _si.value = ADMIN_SHOP.q;
       SELLER_PRODUCTS = []; ADMIN_SHOP.combos = [];
+      window.__sellerCategoryId = null; ADMIN_SHOP.cat = undefined; ADMIN_SHOP.seq++;
       loadAdminShop(1, false);
       var _t = document.getElementById("shops");
       if (_t && typeof _t.scrollIntoView === "function") _t.scrollIntoView({ behavior: prefersReduced() ? "auto" : "smooth", block: "start" });
       return;
     }
+    SELLER_PAGE = 1; /* shop-pagination-stamp-check-v1 */
     var grid = $("#shopDetailGrid");
     if (grid) grid.innerHTML = '<div class="empty-box"><b>Đang tải acc của shop…</b></div>';
     Promise.all([
@@ -2062,7 +2216,8 @@
         SELLER_PRODUCTS = list
           .filter(function(a){ return a && a.code && !isSoldCode(a.code); })
           .map(function(a){ if (a.category_id == null && assign[a.code] != null) a.category_id = assign[a.code]; return shopAccountProduct(a, shop); });
-        renderShopAccounts();
+SELLER_PRODUCTS.sort(function(a,b){ /* shop-load-sort-v1: stable, no shuffle */ var ca=a.category_id==null?1e9:a.category_id, cb=b.category_id==null?1e9:b.category_id; if(ca!==cb) return ca-cb; return String(a.code||'').localeCompare(String(b.code||''), undefined, {numeric:true}); });
+renderShopAccounts();
         var t = document.getElementById("shops");
         if (t && typeof t.scrollIntoView === "function") t.scrollIntoView({ behavior: prefersReduced() ? "auto" : "smooth", block: "start" });
       })
@@ -2072,7 +2227,11 @@
       });
   }
   document.addEventListener("click", function(e){
-    if (e.target.closest("[data-admin-more]")) { loadAdminShop(ADMIN_SHOP.page + 1, true); return; }
+    if (e.target.closest("[data-admin-more]")) { loadAdminShop(ADMIN_SHOP.page + 1, false); return; }
+    var _ap = e.target.closest("[data-admin-page]");
+    if (_ap && !_ap.disabled) { loadAdminShop(parseInt(_ap.getAttribute("data-admin-page"), 10) || 1, false); return; }
+    var _sp = e.target.closest("[data-shop-page]");
+    if (_sp && !_sp.disabled) { SELLER_PAGE = parseInt(_sp.getAttribute("data-shop-page"), 10) || 1; renderShopAccounts(); return; } /* shop-pagination-stamp-check-v1 */
     var sb = e.target.closest("[data-shop]");
     if (sb){ openShop(sb.getAttribute("data-shop")); return; }
     if (e.target.closest("#shopBack")){ renderShopList(); }
@@ -2135,6 +2294,7 @@
     return '<article class="card"><div class="card-head"><div class="game">AnhDev Store · Combo</div>' +
       '<div class="ttl">' + esc(c.qty) + ' ACC</div></div><div class="card-body">' +
       '<span class="badge badge-random">Combo ' + esc(c.qty) + ' acc</span>' +
+      '<span class="badge badge-shop shop-stamp" data-shop-stamp="1">Gian hàng: ' + esc(c.shop_name || "AnhDev Store") + '</span>' + /* shop-pagination-stamp-check-v1 */
       (c.is_new ? '<span class="badge" style="background:#ff5a1f;color:#fff;font-weight:800">NEW</span>' : "") +
       (comboKindLabel(c.kind) ? '<span class="badge badge-detail">' + esc(comboKindLabel(c.kind)) + '</span>' : "") +
       '<div class="name">' + esc(c.name) + '</div>' +
@@ -2625,7 +2785,7 @@
             time: nowStr(), status: "delivered",
             checkStatus: od.check_status || null, check_error_code: od.check_error_code || null, check_error_label: od.check_error_label || null, refunded: false,
             comboGroup: (d && d.combo_group) || null, comboName: c.name,
-            ts: Date.now(),
+            ts: serverNow(), /* server-time-vn-v1 */
             user: (od.account && od.account.username) || undefined,
             pass: (od.account && od.account.password) || undefined
           });
@@ -2752,7 +2912,7 @@
           refList.innerHTML = people.length
             ? people.map(function(p){
                 return '<div class="sum-row"><span>' + esc(p.username || "—") +
-                  '</span><b>' + esc(String(p.created_at || "").slice(0, 10) || "—") + '</b></div>';
+                  '</span><b>' + esc((window.AnhDevTime && p.created_at ? AnhDevTime.vnDate(p.created_at) : String(p.created_at || "").slice(0, 10)) || "—") /* server-time-vn-v1 */ + '</b></div>';
               }).join("")
             : '<div class="sum-row"><span>Chưa có ai đăng ký bằng mã của bạn.</span></div>';
           refList.hidden = false;
@@ -2807,7 +2967,7 @@
     if (typeof b.shop_balance === "number") state.balance = b.shop_balance;
     if (typeof b.coins === "number") state.coins = b.coins;
     BALANCE.synced = true; BALANCE.web = false;
-    BALANCE.updatedAt = b.updated_at ? new Date(b.updated_at).toLocaleString("vi-VN") : null;
+    BALANCE.updatedAt = b.updated_at ? serverFmt(b.updated_at) : null; /* server-time-vn-v1 */
     refreshUserUI(); renderAccount();
   }
   function markBalanceUnsynced(){
@@ -2865,17 +3025,17 @@
   function depositExpiresAt(d){
     if (!d) return null;
     var sec = (typeof d.expires_in_seconds === "number") ? d.expires_in_seconds : null;
-    if (sec == null && d.expires_at) sec = Math.round(d.expires_at - Date.now() / 1000);
+    if (sec == null && d.expires_at) sec = Math.round(d.expires_at - serverNow() / 1000); /* server-time-vn-v1 */
     if (sec == null || !isFinite(sec)) return null;
     sec = Math.max(0, Math.min(DEPOSIT_TTL_MAX_SECONDS, sec));
-    return Date.now() + sec * 1000;
+    return serverNow() + sec * 1000; /* server-time-vn-v1 */
   }
   function fmtCountdown(remain){
     remain = Math.max(0, Math.min(DEPOSIT_TTL_MAX_SECONDS, Math.round(remain || 0)));
     return ("0" + Math.floor(remain / 60)).slice(-2) + ":" + ("0" + (remain % 60)).slice(-2);
   }
   function depositDue(iv){
-    return !!(iv && iv.status === "pending" && iv.expiresAt && Date.now() >= iv.expiresAt);
+    return !!(iv && iv.status === "pending" && iv.expiresAt && serverNow() >= iv.expiresAt); /* server-time-vn-v1 */
   }
   function markDepositExpired(iv){
     if (!iv || iv.status === "success") return false;
@@ -2990,6 +3150,9 @@
 
   $("#productArea").addEventListener("click", function(e){
     if (e.target.closest("[data-stock-more]")){ loadMoreStock(); return; }
+    var spb = e.target.closest("[data-stock-page]");
+    if (spb && !spb.disabled){ goStockPage(parseInt(spb.getAttribute("data-stock-page"), 10) || 1);
+      var _pt = document.getElementById("products"); if (_pt) _pt.scrollIntoView({ behavior:"smooth" }); return; } /* shop-pagination-stamp-check-v1 */
     var b = e.target.closest("[data-page]"); if (!b || b.disabled) return;
     state.filter.page = parseInt(b.getAttribute("data-page"), 10) || 1;
     renderProducts();
@@ -3551,6 +3714,12 @@
      Ket qua ban o che do mua: backend DA hoan tien + xoa acc truoc khi tra
      done/banned — frontend chi hien thi, khong tu hoan tien. */
   function renderWebBuySuccess(p, order, acc, noteHtml, showRetry){
+    /* check-progress-undefined-fix-v1: backend giu tk/mk khi check pending (account=null) -> khong in undefined */
+    if (!acc || !acc.username || !acc.password){
+      acc = { username: "Đang kiểm tra — xem trong Đơn hàng", password: "—" };
+      if (!noteHtml) noteHtml = checkNoteWarn("Acc đang được kiểm tra ngầm — thông tin đăng nhập sẽ mở trong Đơn hàng khi kiểm tra xong.");
+      showRetry = true;
+    }
     $("#buySub").textContent = "Mua thành công · Mã đơn " + order.code;
     $("#buyBody").innerHTML =
       (noteHtml ? noteHtml : "") +
@@ -3665,16 +3834,39 @@
       } else {
         /* Checker tat / chua co check cho don nay / loi mang: bao ro roi
            hien ket qua mua nhu cu, kem nut Kiem tra lai. */
-        renderWebBuySuccess(p, order, acc, checkNoteWarn("Không kết nối được máy chủ check — acc vẫn hiển thị bình thường."), true);
+        if (acc && acc.username) renderWebBuySuccess(p, order, acc, checkNoteWarn("Không kết nối được máy chủ check — acc vẫn hiển thị bình thường."), true);
+        else fetchOrderCredentials(order.code).then(function(a){ renderWebBuySuccess(p, order, a, checkNoteWarn("Không kết nối được máy chủ check — acc vẫn hiển thị bình thường."), true); }).catch(function(){ renderWebBuySkipped(p, order); });
       }
     });
+  }
+  /* shop-pagination-stamp-check-v1: check ban tay chi 1 lan moi don (luu tren trinh duyet);
+     bam lai thi bao ro, khong goi checker nua. Lan bat dau loi (rate limit,
+     checker tat, khong tim thay don) khong tinh la da check. */
+  var MANUAL_CHECKED_KEY = "anhdev_manual_checked_orders_v1";
+  var manualCheckBusy = {};
+  function manualCheckedCodes(){
+    try { var a = JSON.parse(localStorage.getItem(MANUAL_CHECKED_KEY) || "[]");
+      return Array.isArray(a) ? a : []; } catch (e) { return []; }
+  }
+  function hasManualChecked(code){ return manualCheckedCodes().indexOf(String(code)) >= 0; }
+  function markManualChecked(code){
+    var a = manualCheckedCodes();
+    if (a.indexOf(String(code)) < 0) a.push(String(code));
+    try { localStorage.setItem(MANUAL_CHECKED_KEY, JSON.stringify(a.slice(-500))); } catch (e) {}
   }
   function openManualCheck(code){
     /* Nut "Kiem tra ban" o don random: POST /api/shop/orders/<code>/check-ban
        (JWT chu don) roi mo modal o che do manual — chi xem ket qua,
        KHONG hoan tien. */
+    if (hasManualChecked(code)){
+      toast("Đơn này đã kiểm tra ban rồi — mỗi đơn chỉ được kiểm tra 1 lần.", "warning");
+      return;
+    }
+    if (manualCheckBusy[code]){ toast("Đơn này đang được kiểm tra, chờ kết quả nhé.", "warning"); return; }
     if (!window.CheckLoading){ toast("Không mở được màn kiểm tra, thử tải lại trang.", "error"); return; }
+    manualCheckBusy[code] = true; /* shop-pagination-stamp-check-v1 */
     CheckLoading.startManualCheck(code, state.webToken).then(function(r){
+      delete manualCheckBusy[code];
       if (!r.started){
         if (r.reason === "rate_limited") toast("Bạn bấm kiểm tra quá nhiều lần. Thử lại sau 1 giờ.", "error");
         else if (r.reason === "checker_disabled") toast("Chưa cấu hình service kiểm tra ban.", "error");
@@ -3683,7 +3875,12 @@
         else toast("Không bắt đầu được lần kiểm tra, thử lại sau.", "error");
         return;
       }
+      markManualChecked(code); /* shop-pagination-stamp-check-v1: chi danh dau khi da bat dau that */
+      renderOrders();
       CheckLoading.open({ code: code, mode: "manual" });
+    }).catch(function(){
+      delete manualCheckBusy[code];
+      toast("Không bắt đầu được lần kiểm tra, thử lại sau.", "error");
     });
   }
   function completeWebBuy(p){
@@ -4015,7 +4212,9 @@
         /* Don acc random: nut kiem tra ban thu cong — chi xem ket qua,
            KHONG hoan tien (xem openManualCheck). Don demo / don info /
            don da hoan tien thi khong co nut nay. */
-        checkBtn = '<button type="button" class="btn btn-ghost ord-check-btn" data-check-ban="' + esc(o.code) + '" style="margin-left:8px">Kiểm tra ban</button>';
+        checkBtn = '<button type="button" class="btn btn-ghost ord-check-btn' +
+          (hasManualChecked(o.code) ? ' is-checked' : '') + '" data-check-ban="' + esc(o.code) +
+          '" style="margin-left:8px">' + (hasManualChecked(o.code) ? 'Đã kiểm tra ban' : 'Kiểm tra ban') + '</button>'; /* shop-pagination-stamp-check-v1 */
       }
       return '<div class="order"><div class="order-top"><b>' + esc(o.productName) + '</b>' + (o.demo ? '<span class="badge pend">Demo</span>' : '') + (o.refunded ? '<span class="badge">Đã hoàn tiền</span>' : '<span class="badge">Đã bàn giao</span>') + eyeBtn + checkBtn + '</div>' +
         '<div class="meta">Mã đơn ' + esc(o.code) + ' · ' + esc(o.time) + ' · ' + fmt(o.price) + '</div>' + cred + '</div>';
@@ -4278,7 +4477,7 @@
     if (!m) return String(ts);
     var d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +(m[6] || 0)));
     if (isNaN(d.getTime())) return String(ts);
-    return d.toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" }) + " · " + d.toLocaleDateString("vi-VN");
+    return d.toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Ho_Chi_Minh" }) + " · " + d.toLocaleDateString("vi-VN", { timeZone: "Asia/Ho_Chi_Minh" }); /* server-time-vn-v1 */
   }
   /* Đồng bộ ĐƠN MUA ACC từ backend (GET /api/shop/orders — đơn thật đã lưu
      trong shop_orders). Chỉ chạy cho tài khoản web; đơn backend thắng khi
@@ -4336,7 +4535,7 @@
            "Khong tim thay don hang nay" vi khong phai chu don hien tai. */
         var leftovers = state.orders.filter(function(o){
           return o && o.code && byCode[o.code]
-            && typeof o.ts === "number" && (Date.now() - o.ts) < 180000;
+            && typeof o.ts === "number" && (serverNow() - o.ts) < 180000; /* server-time-vn-v1 */
         });
         if (leftovers.length){ merged = leftovers.concat(merged); changed = true; }
         if (changed) state.orders = merged.slice(0, 5000);
@@ -4553,7 +4752,7 @@
       sup.hidden = false;
     } else {
       // ĐANG CHỜ: icon quay tròn liên tục + đúng 2 nút Xác nhận đã chuyển / Huỷ
-      var remain = iv.expiresAt ? Math.max(0, Math.min(DEPOSIT_TTL_MAX_SECONDS, Math.round((iv.expiresAt - Date.now()) / 1000))) : null;
+      var remain = iv.expiresAt ? Math.max(0, Math.min(DEPOSIT_TTL_MAX_SECONDS, Math.round((iv.expiresAt - serverNow()) / 1000) /* server-time-vn-v1 */)) : null;
       st.innerHTML = '<span class="spinner"></span> ' + L("payWaiting") +
         (remain != null ? " · QR còn hạn " + fmtCountdown(remain) : "");
       btn.style.display = "";
@@ -5064,9 +5263,9 @@
     renderCombos();
   };
   window.__setSellerCategory = function(id){ /* admin-as-shop-v1 */
-    window.__sellerCategoryId = id;
+    window.__sellerCategoryId = (id == null || id === "") ? null : Number(id); /* category-filter-empty-v1 */
     if (sellerCurrent === ADMIN_SHOP_SLUG) loadAdminShop(1, false);
-    else if (typeof renderShopAccounts === 'function') renderShopAccounts();
+    else if (typeof renderShopAccounts === 'function') { SELLER_PAGE = 1; renderShopAccounts(); } /* shop-pagination-stamp-check-v1 */
   };
 
 })();

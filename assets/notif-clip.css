@@ -1,0 +1,6 @@
+/* notif-clip-v1: bell panel (.af-notis) sat at bottom:222px (bell-discount
+   cleanup) but kept base max-height:60vh, so 222px+60vh overflowed the top
+   of the viewport and the header/X were clipped off-screen. Cap height to
+   the space actually above the panel, keep internal scroll. */
+.af-notis{max-height:calc(100vh - 238px)!important;max-height:calc(100dvh - 238px)!important;overflow-y:auto!important;overscroll-behavior:contain}
+@media(max-width:640px){.af-notis{max-height:calc(100vh - 232px)!important;max-height:calc(100dvh - 232px)!important}}

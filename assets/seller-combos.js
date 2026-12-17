@@ -14,8 +14,8 @@
   }
   function token() {
     try {
-      if (typeof window.__anhdevToken === "function") {
-        var t = jwtShape(window.__anhdevToken());
+      if (!!window.AnhDevAuth) {
+        var t = jwtShape((window.AnhDevAuth&&window.AnhDevAuth.claims?JSON.stringify(window.AnhDevAuth.claims()):''));
         if (t) return t;
       }
     } catch (e) {}
@@ -205,7 +205,7 @@
 (c.check_ban_enabled === false
           ? " · Check ban: Tắt"
           : " · Check ban: +" + money(c.check_ban_price) + " (" + money(c.check_ban_price_per_acc || 200) + "/acc)") +
-        (c.is_new ? " · NEW" + (c.new_until ? " đến " + String(c.new_until).slice(0, 10) : "") : "")));
+        (c.is_new ? " · NEW" + (c.new_until ? " đến " + (window.AnhDevTime ? AnhDevTime.vnDate(c.new_until) : String(c.new_until).slice(0, 10)) /* server-time-vn-v1 */ : "") : "")));
       var row = el("div", "sc-row");
       var sel = el("select", "sc-input");
       var all = el("option", "", "Tất Cả"); all.value = "";
@@ -250,7 +250,7 @@
       nwWrap.appendChild(el("span", "", "NEW"));
       var nd = input("", "number", 7, 1); nd.max = 365; nd.style.width = "76px";
       if (c.new_until) {
-        var ms = Date.parse(String(c.new_until).replace(" ", "T") + "Z") - Date.now();
+        var ms = (window.AnhDevTime ? AnhDevTime.parse(c.new_until) : Date.parse(String(c.new_until).replace(" ", "T") + "Z")) - (window.AnhDevTime ? AnhDevTime.now() : Date.now()); /* server-time-vn-v1 */
         nd.value = Math.min(365, Math.max(1, Math.ceil(ms / 86400000) || 7));
       }
       var gn = input("", "text"); gn.maxLength = 60; gn.value = c.game_name || "";

@@ -1,0 +1,4 @@
+/* timezone-status-all-v1: status badges must never vanish after a
+   re-render, in either theme. Colours stay whatever the badge class set. */
+.tz-status-on{opacity:1!important;visibility:visible!important}
+#sec-checklog td .tz-status-on{display:inline-flex!important;align-items:center;gap:4px;white-space:nowrap}

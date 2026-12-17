@@ -50,6 +50,8 @@ function clean(){
   var seen={};
   root.querySelectorAll(":scope .badge,:scope .eyebrow,:scope small,:scope .hint,:scope .sub,:scope .shop-label,:scope .gian-hang-label").forEach(function(el){
    var t=norm(el.textContent);if(!t)return;
+/* sold-badge-dedupe-fix-v1: badge trong bang la trang thai tung dong, khong dedupe/an. */
+if(el.closest&&el.closest("table")){el.classList.remove("ad-redundant-hidden");return;}
    if(seen[t]||/^GIAN HÀNG\s*[·:-]/.test(t)||/^GIAN HÀNG:/.test(t))hide(el);
    seen[t]=el;
   });

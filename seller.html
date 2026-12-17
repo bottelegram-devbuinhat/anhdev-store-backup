@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi">
-<head>
+<head><script src="assets/backup-config.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
@@ -8,13 +8,18 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://api-shoplq.duckdns.org; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'">
 <!-- Frame-buster chong clickjacking: chay dau tien, file rieng de khong vi pham CSP (script-src khong co 'unsafe-inline'). -->
 <script src="assets/frame-buster.js"></script>
+    <script src="assets/server-time-vn.js?v=20261215-srvtime1"></script><!-- server-time-vn-v1 -->
 <title>AnhDev Seller — Quản lý gian hàng</title>
 <link rel="stylesheet" href="admin.css">
 <link rel="stylesheet" href="seller.css">
 <link rel="stylesheet" href="assets/category-admin.css?v=20261211-panelperf">
   <link rel="stylesheet" href="assets/seller-combos.css?v=20261211-sellercombo">
-<link rel="stylesheet" href="assets/store-messaging.css?v=20261212-panel-scroll"><!-- store-messaging-v1 -->
-<link rel="stylesheet" href="assets/ui-ux-upgrade.css?v=20261212-uiux"><!-- ui-ux-upgrade-v1 --><script src="assets/ui-ux-upgrade.js?v=20261212-perf2"></script><link rel="stylesheet" href="assets/remove-redundant-ui.css?v=20261212-redundant"><!-- remove-redundant-ui-v1 --><script src="assets/remove-redundant-ui.js?v=20261212-perf2" defer></script><script src="assets/backup-config.js?v=20261212-odr1"></script>
+<link rel="stylesheet" href="assets/store-messaging.css?v=20261213-typing-seen-show"><!-- store-messaging-v1 -->
+<link rel="stylesheet" href="assets/ui-ux-upgrade.css?v=20261212-uiux"><!-- ui-ux-upgrade-v1 --><script src="assets/ui-ux-upgrade.js?v=20261212-perf2"></script><link rel="stylesheet" href="assets/remove-redundant-ui.css?v=20261212-redundant"><!-- remove-redundant-ui-v1 --><script src="assets/remove-redundant-ui.js?v=20261212-perf2" defer></script><link rel="stylesheet" href="assets/color-consistency.css?v=20261212-color"><!-- color-consistency-v1 --><script src="assets/color-consistency.js?v=20261212-color"></script><link rel="stylesheet" href="assets/admin-errors-layout-font.css?v=20261213-adminfix"><!-- admin-errors-layout-font-v1 --><script src="assets/admin-errors-layout-font.js?v=20261213-adminfix"></script><link rel="stylesheet" href="assets/timezone-status-all.css?v=20261213-tzstatus1">
+<link rel="stylesheet" href="assets/notif-clip.css?v=20261214-notifclip1">
+<link rel="stylesheet" href="assets/procurveux.css?v=20261214">
+<script src="assets/procurveux-auth.js?v=20261214"></script>
+<link rel="stylesheet" href="assets/procurveux-remaining.css"><link rel="stylesheet" href="assets/admin-orders-redesign.css?v=20261215-ao1"><!-- admin-orders-redesign-v1 -->
 </head>
 <body>
 <header class="site-header">
@@ -153,7 +158,7 @@
       </section>
     </section>
   </section>
-</main>
+<!-- seller-voucher-fix-v1 --><section class="card section-gap" id="sellerVoucherBox"><h3>Voucher của shop bạn</h3><p class="sub">Voucher bạn tạo chỉ áp dụng cho sản phẩm của shop bạn; tiền giảm trừ vào doanh thu của bạn. Voucher của admin áp dụng toàn sàn, bạn vẫn nhận giá bán trừ phí.</p><div style="display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))"><input id="svCode" placeholder="Mã voucher"><select id="svType"><option value="percent">Giảm %</option><option value="fixed">Giảm tiền</option></select><input id="svValue" type="number" min="1" placeholder="Giá trị"><input id="svMin" type="number" min="0" placeholder="Đơn tối thiểu"><input id="svMax" type="number" min="0" placeholder="Giảm tối đa"><input id="svLimit" type="number" min="1" placeholder="Lượt dùng"></div><button class="btn btn-primary" id="svCreate" type="button">Tạo voucher</button><p class="err" id="svErr"></p><div id="svList"></div></section><script>(function(){function tok(){try{return window.AnhDevAuth&&window.AnhDevAuth.token()}catch(e){return null}}function api(m,p,b){return fetch(p,{method:m,headers:Object.assign({"Content-Type":"application/json"},tok()?{Authorization:"Bearer "+tok()}:{}),body:b?JSON.stringify(b):undefined}).then(function(r){return r.json()})}function load(){api("GET","/api/seller/vouchers").then(function(d){var el=document.getElementById("svList");if(!d.ok){el.textContent=d.message||"Chưa tải được voucher";return}el.innerHTML=d.vouchers.map(function(v){return "<div>"+v.code+" · "+(v.type==="percent"?v.value+"%":v.value+"đ")+" · đã dùng "+(v.used_count||0)+(v.usage_limit?"/"+v.usage_limit:"")+" · "+(v.active?"Đang bật":"Đã tắt")+' <button data-sv="'+v.id+'">Tắt</button></div>'}).join("")||"Chưa có voucher";el.querySelectorAll("[data-sv]").forEach(function(x){x.onclick=function(){api("POST","/api/seller/vouchers/"+x.dataset.sv+"/disable",{}).then(load)}})}).catch(function(){})}document.addEventListener("DOMContentLoaded",function(){load();document.getElementById("svCreate").onclick=function(){var b={code:svCode.value.trim(),type:svType.value,value:+svValue.value,min_order:+svMin.value||0,max_discount:+svMax.value||null,usage_limit:+svLimit.value||null,active:1};api("POST","/api/seller/vouchers",b).then(function(d){svErr.textContent=d.ok?"Đã tạo voucher":(d.message||"Không tạo được");if(d.ok)load()})}});setTimeout(load,1500)})();</script></main>
 
 <footer>
   <div class="container">AnhDev Seller · không hiển thị tài khoản/mật khẩu acc game.</div>
@@ -161,12 +166,14 @@
 
 <div id="toast" aria-live="polite"></div>
 
-<script src="seller.js" defer></script>
+<script src="seller.js?v=20261215-srvtime1" defer></script>
 <script src="assets/category-admin.js?v=20261211-panelperf" defer></script>
-  <script src="assets/seller-combos.js?v=20261211-gamelabel" defer></script>
-<script src="assets/seller-game-name.js?v=20261211-gamelabel" defer></script><!-- product-card-game-label-v1 --><script src="assets/store-messaging.js?v=20261212-panel-scroll" defer></script>
+  <script src="assets/seller-combos.js?v=20261215-srvtime1" defer></script>
+<script src="assets/seller-game-name.js?v=20261211-gamelabel" defer></script><!-- product-card-game-label-v1 --><script src="assets/store-messaging.js?v=20261215-srvtime1" defer></script>
 <!-- messaging-admin-grant-v1 -->
 <script src="assets/delete-fix.js?v=20261212-deletefix"></script><!-- delete-functions-fix-v1 -->
-<script src="assets/tz-vn.js?v=20261212-tzvn" defer></script><!-- timezone-maintenance-top-v1 -->
-</body>
+<!-- timezone-maintenance-top-v1 -->
+<script src="assets/timezone-status-all.js?v=20261213-tzstatus1"></script>
+<script src="assets/procurveux.js?v=20261214" defer></script>
+<script src="assets/procurveux-remaining.js" defer></script><script src="assets/admin-wheel-voucher-toast.js?v=20261215-wvt1"></script><!-- admin-wheel-voucher-toast-v1 --></body>
 </html>

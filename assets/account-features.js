@@ -1,10 +1,10 @@
 (function(){"use strict";
 var API=(window.ANHDEV_BACKEND_URL||"https://api-shoplq.duckdns.org").replace(/\/$/,"");
-function token(){try{return sessionStorage.getItem("anhdev_web_token")||localStorage.getItem("anhdev_web_token")||""}catch(e){return""}}
+function token(){try{if(window.AnhDevAuth&&window.AnhDevAuth.hasSession&&window.AnhDevAuth.hasSession())return"session";return sessionStorage.getItem("anhdev_web_token")||localStorage.getItem("anhdev_web_token")||""}catch(e){return""}} /* admin-bell-token-v1 admin-auth-bridge-fix-v1 */
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function money(n){return Number(n||0).toLocaleString("vi-VN")+"đ"}
-function api(p,o){o=o||{};var h={"Content-Type":"application/json"};if(token())h.Authorization="Bearer "+token();
- return fetch(API+p,{method:o.method||"GET",headers:h,credentials:"include",body:o.body?JSON.stringify(o.body):undefined}).then(function(r){return r.json().catch(function(){return{}}).then(function(d){if(!r.ok)throw new Error(d.message||d.error||("HTTP "+r.status));return d})})}
+function api(p,o){o=o||{};var h={"Content-Type":"application/json"};var _tk=token();if(_tk&&_tk!=="session")h.Authorization="Bearer "+_tk;
+ return (window.AnhDevAuth&&window.AnhDevAuth.fetch?window.AnhDevAuth.fetch:fetch)(API+p,{method:o.method||"GET",headers:h,credentials:"include",body:o.body?JSON.stringify(o.body):undefined}).then(function(r){return r.json().catch(function(){return{}}).then(function(d){if(!r.ok)throw new Error(d.message||d.error||("HTTP "+r.status));return d})})}
 function table(head,rows){return '<table class="af-table"><thead><tr>'+head.map(function(h){return"<th>"+esc(h)+"</th>"}).join("")+"</tr></thead><tbody>"+(rows.join("")||'<tr><td colspan="'+head.length+'">Chưa có dữ liệu</td></tr>')+"</tbody></table>"}
 function txTable(items,admin){return table(admin?["ID","Người dùng","Loại giao dịch","Số tiền","Số dư trước","Số dư sau","Mô tả","Thời gian"]:["ID","Loại giao dịch","Số tiền","Số dư trước","Số dư sau","Mô tả","Thời gian"],
  items.map(function(x){var cells=["#"+x.id];if(admin)cells.push(x.username);cells.push(x.type,money(x.amount),money(x.old_balance),money(x.new_balance),x.description||"",x.created_at||"");
@@ -31,10 +31,10 @@ function mountUser(){ /* account-hidden-page-v1: section lives on /tai-khoan onl
   else if(kind==="balance")api("/api/account-features/transactions?page_size=50").then(function(d){panel("<h4>Lịch sử giao dịch gần đây</h4>"+txTable(d.items,false))}).catch(err);
   else if(kind==="security")api("/api/account-features/security").then(function(d){panel("<p>Telegram: <b>"+(d.telegram_linked?"Đã liên kết":"Chưa liên kết")+"</b></p><p>2FA: "+esc(d.two_factor==="not_available"?"Chưa hỗ trợ cho user thường":"OTP Telegram cho admin nếu đã bật")+'</p><button class="af-btn" id="afRevoke">Đăng xuất mọi thiết bị</button><h4>Đăng nhập gần đây</h4>'+table(["Kết quả","Thiết bị","IP","Thời gian"],d.recent_logins.map(function(x){return"<tr><td>"+(x.success?"Thành công":"Thất bại")+"</td><td>"+esc(x.device)+"</td><td>"+esc(x.ip)+"</td><td>"+esc(x.created_at)+"</td></tr>"})));
    document.getElementById("afRevoke").onclick=function(){api("/api/auth/revoke-sessions",{method:"POST"}).then(function(){alert("Đã thu hồi mọi phiên, đăng nhập lại.");location.href="login.html"}).catch(err)}}).catch(err);
-  else if(kind==="wheel")api("/api/account-features/wheel").then(function(d){panel('<div class="af-wheel" id="afWheel">VÒNG QUAY<br>'+d.spins+' lượt</div><p>'+(d.enabled?"Giải: "+d.prizes.map(function(p){return esc(p.label)}).join(" · "):"Vòng quay đang tắt, admin chưa mở.")+'</p><button class="af-btn" id="afSpin" '+(d.enabled&&d.spins>0?"":"disabled")+'>Quay ngay</button><p class="af-muted">Lượt quay chỉ nhận bằng mã hoặc admin cộng.</p><input class="af-input" id="afSpinCode" placeholder="Nhập mã lượt quay"><button class="af-btn" id="afRedeemCode">Nhận lượt</button><p id="afMsg"></p><h4>Lịch sử quay</h4>'+table(["Giải","Mã voucher","Thời gian"],d.history.map(function(x){return"<tr><td>"+esc(x.prize_label)+"</td><td>"+esc(x.voucher_code||"")+"</td><td>"+esc(x.created_at)+"</td></tr>"})));
+  else if(kind==="wheel")api("/api/account-features/wheel").then(function(d){panel('<div class="af-wheel" id="afWheel">VÒNG QUAY<br>'+d.spins+' lượt</div>'+(d.enabled?'<p hidden aria-hidden="true" style="display:none">Giải: '+d.prizes.map(function(p){return esc(p.label)}).join(" · ")+'</p>':"<p>Vòng quay đang tắt, admin chưa mở.</p>")+'<button class="af-btn" id="afSpin" '+(d.enabled&&d.spins>0?"":"disabled")+'>Quay ngay</button><p class="af-muted">Lượt quay chỉ nhận bằng mã hoặc admin cộng.</p><input class="af-input" id="afSpinCode" placeholder="Nhập mã lượt quay"><button class="af-btn" id="afRedeemCode">Nhận lượt</button><p id="afMsg"></p><h4>Lịch sử quay</h4>'+table(["Giải","Mã voucher","Thời gian"],d.history.map(function(x){return"<tr><td>"+esc(x.prize_label)+"</td><td>"+esc(x.voucher_code||"")+"</td><td>"+esc(x.created_at)+"</td></tr>"})));
    var redeem=document.getElementById("afRedeemCode");if(redeem)redeem.onclick=function(){redeem.disabled=true;api("/api/account-features/wheel/redeem-code",{method:"POST",body:{code:val("afSpinCode")}}).then(function(r){document.getElementById("afMsg").textContent=r.message+" Hiện có "+r.spins+" lượt.";setTimeout(function(){show("wheel")},700)}).catch(function(e){document.getElementById("afMsg").textContent=e.message;redeem.disabled=false})};
-   var btn=document.getElementById("afSpin");if(btn)btn.onclick=function(){btn.disabled=true;document.getElementById("afWheel").style.transform="rotate(1440deg)";
-    api("/api/account-features/wheel/spin",{method:"POST",body:{idempotency_key:Date.now()+"-"+Math.random().toString(16).slice(2)}}).then(function(r){document.getElementById("afMsg").textContent="Kết quả: "+r.result.prize_label+(r.result.voucher_code?" · Mã "+r.result.voucher_code:"")+" · Còn "+r.spins+" lượt"}).catch(function(e){document.getElementById("afMsg").textContent=e.message;btn.disabled=false})}}).catch(err);
+   var btn=document.getElementById("afSpin");if(btn)btn.onclick=function(){btn.disabled=true;var _t0=Date.now(),_wait=function(fn){setTimeout(fn,Math.max(0,5000-(Date.now()-_t0)))}; /* wheel-horizontal-spin5s-v1: hold result until 5s spin ends */
+    api("/api/account-features/wheel/spin",{method:"POST",body:{idempotency_key:Date.now()+"-"+Math.random().toString(16).slice(2)}}).then(function(r){var show=function(){document.getElementById("afMsg").textContent="Kết quả: "+r.result.prize_label+(r.result.voucher_code?" · Mã "+r.result.voucher_code:"")+" · Còn "+r.spins+" lượt"};if(window.__anhdevWheelLand)window.__anhdevWheelLand(r.result.prize_label,show);else _wait(show)}).catch(function(e){var showE=function(){document.getElementById("afMsg").textContent=e.message;btn.disabled=false};if(window.__anhdevWheelLand)window.__anhdevWheelLand(null,showE);else _wait(showE)}) /* sold-check-rootfix-v3 */}}).catch(err);
   else if(kind==="support")support(panel,err);
  }
  var afProfileBtn=wrap.querySelector('[data-af="profile"]');if(afProfileBtn)afProfileBtn.classList.add("on");show("profile");
@@ -47,17 +47,62 @@ function mountUser(){ /* account-hidden-page-v1: section lives on /tai-khoan onl
     document.getElementById("afTicketDetail").innerHTML="<h4>#"+x.ticket.id+" "+esc(x.ticket.subject)+"</h4>"+x.messages.map(function(m){return'<div class="af-noti"><b>'+esc(m.sender_role)+"</b> "+esc(m.created_at)+"<br>"+esc(m.body)+"</div>"}).join("")+'<textarea class="af-input" id="afReply" rows="3"></textarea><button class="af-btn" id="afSendReply">Trả lời</button>';
     document.getElementById("afSendReply").onclick=function(){api("/api/account-features/support/tickets/"+b.dataset.ticket,{method:"POST",body:{message:val("afReply")}}).then(function(){show("support")}).catch(err)}}).catch(err)}}).catch(err)}
 }
-function bell(){
+function bell(){/* admin-bell-badge-fix-v1: no bell in admin */
+ if(/admin\.html$/.test(location.pathname))return;
  if(!token()||document.getElementById("afBell"))return;
- var b=document.createElement("button");b.id="afBell";b.className="af-bell";b.innerHTML='🔔<span class="af-badge" id="afBadge" hidden>0</span>';document.body.appendChild(b);
- var box=document.createElement("div");box.className="af-notis";box.hidden=true;document.body.appendChild(box);
+ var b=document.createElement("button");b.id="afBell";b.className="af-bell";b.setAttribute("aria-label","Thông báo");b.setAttribute("aria-haspopup","dialog");b.setAttribute("aria-expanded","false");/* notification-close-x-v1 */b.innerHTML='🔔<span class="af-badge" id="afBadge" hidden>0</span>';document.body.appendChild(b);
+ var box=document.createElement("div");box.className="af-notis";box.hidden=true;
+ box.setAttribute("role","dialog");box.setAttribute("aria-label","Thông báo");
+ box.innerHTML='<div class="af-row"><b>Thông báo</b><span class="af-notis-actions"><button class="af-btn af-notis-close" type="button" data-notis-close aria-label="Đóng thông báo" title="Đóng">×</button></span></div><p class="af-muted">Đang tải…</p>';
+ document.body.appendChild(box);
+ function closeNotis(focusBell){/* notification-close-x-v1 */
+  if(box.hidden)return;
+  box.hidden=true;
+  b.setAttribute("aria-expanded","false");
+  if(focusBell)b.focus();
+ }
+ box.addEventListener("click",function(ev){
+  if(ev.target.closest&&ev.target.closest("[data-notis-close]")){
+   ev.preventDefault();closeNotis(true);
+  }
+ });
+ document.addEventListener("click",function(ev){
+  if(!box.hidden&&!box.contains(ev.target)&&!b.contains(ev.target))closeNotis(false);
+ });
+ document.addEventListener("keydown",function(ev){
+  if((ev.key==="Escape"||ev.key==="Esc")&&!box.hidden){
+   ev.preventDefault();ev.stopPropagation();closeNotis(true);
+  }
+ },true);
  function load(){api("/api/account-features/notifications").then(function(d){var badge=document.getElementById("afBadge");badge.hidden=!d.unread;badge.textContent=d.unread;
-  box.innerHTML='<div class="af-row"><b>Thông báo</b><button class="af-btn" id="afReadAll">Đọc tất cả</button></div>'+(d.items.map(function(n){return'<div class="af-noti '+(n.is_read?"":"unread")+'"><b>'+esc(n.title)+"</b><br>"+esc(n.body)+'<div class="af-muted">'+esc(n.created_at)+'</div><button class="af-btn" data-read="'+n.id+'">Đã đọc</button> <button class="af-btn" data-del="'+n.id+'">Xóa</button>'+(n.link?' <a href="'+esc(n.link)+'">Mở</a>':"")+"</div>"}).join("")||"<p>Chưa có thông báo.</p>");
+  box.innerHTML='<div class="af-row"><b>Thông báo</b><span class="af-notis-actions"><button class="af-btn" id="afReadAll">Đọc tất cả</button><button class="af-btn af-notis-close" type="button" data-notis-close aria-label="Đóng thông báo" title="Đóng">×</button></span></div>'/* notification-close-x-v1 */+(d.items.map(function(n){return'<div class="af-noti '+(n.is_read?"":"unread")+'"><b>'+esc(n.title)+"</b><br>"+esc(n.body)+'<div class="af-muted">'+esc(n.created_at)+'</div><button class="af-btn" data-read="'+n.id+'">Đã đọc</button> <button class="af-btn" data-del="'+n.id+'">Xóa</button>'+((n.kind==="message"&&(/^(#messages)(\/\d+)?$/.test(n.link||"")||/^Tin nhắn mới từ /.test(n.title||"")))?' <button class="af-btn" data-open-chat="'+n.id+'" data-chat-link="'+esc(n.link||"")+'" data-chat-title="'+esc(n.title||"")+'">Mở</button>':(n.link?' <a href="'+esc(n.link)+'">Mở</a>':""))/* notification-open-chat-v1 */+"</div>"}).join("")||"<p>Chưa có thông báo.</p>");
   box.querySelector("#afReadAll").onclick=function(){api("/api/account-features/notifications/read-all",{method:"POST"}).then(load)};
   box.onclick=function(ev){var r=ev.target.closest("[data-read]"),del=ev.target.closest("[data-del]");
+   var openChat=ev.target.closest("[data-open-chat]");
+   if(openChat){/* notification-open-chat-v1 */
+    ev.preventDefault();
+    var chatLink=openChat.dataset.chatLink||"",chatTitle=openChat.dataset.chatTitle||"";
+    var chatMatch=chatLink.match(/^#messages\/(\d+)$/);
+    var sender=chatTitle.replace(/^Tin nhắn mới từ\s+/,"").trim();
+    var attempt=function(){
+     if(chatMatch&&window.__anhdevOpenChat)return window.__anhdevOpenChat(chatMatch[1]);
+     if(sender&&window.__anhdevOpenChatForPeer)return window.__anhdevOpenChatForPeer(sender);
+     return null;
+    };
+    var opened=attempt();
+    if(!opened)opened=new Promise(function(resolve,reject){
+     setTimeout(function(){var retry=attempt();if(retry)retry.then(resolve,reject);else reject(new Error("Chat chưa sẵn sàng"))},350);
+    });
+    Promise.resolve(opened).then(function(){
+     box.hidden=true;
+     return api("/api/account-features/notifications/"+openChat.dataset.openChat+"/read",{method:"POST"});
+    }).then(load).catch(function(){box.hidden=false;load()});
+    return;
+   }
+
    if(r)api("/api/account-features/notifications/"+r.dataset.read+"/read",{method:"POST"}).then(load);
    if(del)api("/api/account-features/notifications/"+del.dataset.del,{method:"DELETE"}).then(load)}}).catch(function(){})}
- b.onclick=function(){box.hidden=!box.hidden;if(!box.hidden)load()};load();setInterval(load,60000);
+ b.onclick=function(){box.hidden=!box.hidden;b.setAttribute("aria-expanded",box.hidden?"false":"true");if(!box.hidden)load()};/* notification-close-x-v1 */load();setInterval(load,60000);
 }
 function mountAdmin(){
  if(!document.querySelector('a[href="#sec-voucher"]')||document.getElementById("sec-wheel"))return;
@@ -117,8 +162,8 @@ function initHeaderAccount(){
  chip.addEventListener("keydown",function(ev){if((ev.key==="Enter"||ev.key===" ")&&afToken()){ev.preventDefault();toggle()}});
  document.addEventListener("click",function(ev){if(!menu.hidden&&!menu.contains(ev.target)&&!chip.contains(ev.target))close()});
  document.addEventListener("keydown",function(ev){if(ev.key==="Escape"&&!menu.hidden){close();chip.focus()}});
- window.addEventListener("resize",function(){if(!menu.hidden)place()});
- window.addEventListener("scroll",function(){if(!menu.hidden)place()},{passive:true});
+ var rafP=0;window.addEventListener("resize",function(){if(menu.hidden||rafP)return;rafP=requestAnimationFrame(function(){rafP=0;if(!menu.hidden)place()})});
+ window.addEventListener("scroll",function(){if(!menu.hidden)close()},{passive:true});/* account-menu-lag-color-v1 */
  function openAccount(kind){ /* account-panel-v1 */
   document.dispatchEvent(new CustomEvent("anhdev:account-open",{detail:{kind:kind}}));
  }
@@ -148,3 +193,18 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 new MutationObserver(clean).observe(document.documentElement,{childList:true,subtree:true});})();
 
 /* contact-admin-fix-v1 */
+
+/* messaging-auto-reply-v1 */
+(function(){"use strict";
+function tok(){try{return sessionStorage.getItem("anhdev_web_token")||localStorage.getItem("anhdev_web_token")||""}catch(e){return""}}
+function api(path,opt){opt=opt||{};return fetch((window.ANHDEV_API_BASE||"https://api-shoplq.duckdns.org")+path,{method:opt.method||"GET",headers:{"Content-Type":"application/json",Authorization:"Bearer "+tok()},body:opt.body?JSON.stringify(opt.body):undefined}).then(function(r){return r.json().then(function(d){if(!r.ok||d.ok===false)throw new Error(d.message||d.error||"Lỗi");return d})})}
+var afAutoReplyTried=false; /* admin-system-flicker-v1 */
+function mount(){
+ var sec=document.getElementById("sec-system");if(!sec||document.getElementById("afAutoReplyBox")||afAutoReplyTried)return;afAutoReplyTried=true;
+ var box=document.createElement("div");box.id="afAutoReplyBox";box.innerHTML='<h4>Tin nhắn tự động</h4><label><input type="checkbox" id="afAutoReplyOn"> Bật trả lời tự động</label><label>Tên shop<input class="af-input" id="afAutoReplyShop"></label><label>Link web<input class="af-input" id="afAutoReplySite"></label><label>Cooldown mỗi hội thoại (giờ)<input class="af-input" id="afAutoReplyCooldown" type="number" min="1" max="720"></label><label>Mẫu tin nhắn<textarea class="af-input" id="afAutoReplyTemplate" rows="7" maxlength="2000"></textarea></label><p class="sub">Chỗ trống: [Tên Shop], [Link web], {username}. Chỉ gửi 1 lần/hội thoại trong thời gian cooldown.</p><button class="af-btn" id="afAutoReplySave">Lưu tin nhắn tự động</button><p id="afAutoReplyMsg"></p>';
+ sec.appendChild(box);
+ api("/api/admin/messaging-auto-reply").then(function(d){var c=d.config;document.getElementById("afAutoReplyOn").checked=!!c.enabled;document.getElementById("afAutoReplyShop").value=c.shop_name||"";document.getElementById("afAutoReplySite").value=c.website||"";document.getElementById("afAutoReplyCooldown").value=c.cooldown_hours||24;document.getElementById("afAutoReplyTemplate").value=c.template||""}).catch(function(e){var m=document.getElementById("afAutoReplyMsg");if(m)m.textContent="Chưa tải được tin nhắn tự động: "+e.message;}); /* admin-system-flicker-v1: keep box, no observer remount loop */
+ document.getElementById("afAutoReplySave").onclick=function(){var v=function(id){return document.getElementById(id).value};api("/api/admin/messaging-auto-reply",{method:"POST",body:{enabled:document.getElementById("afAutoReplyOn").checked,shop_name:v("afAutoReplyShop"),website:v("afAutoReplySite"),cooldown_hours:Number(v("afAutoReplyCooldown")),template:v("afAutoReplyTemplate")}}).then(function(){document.getElementById("afAutoReplyMsg").textContent="Đã lưu."}).catch(function(e){document.getElementById("afAutoReplyMsg").textContent=e.message})};
+}
+new MutationObserver(mount).observe(document.documentElement,{childList:true,subtree:true});mount();
+})();

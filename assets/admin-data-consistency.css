@@ -1,0 +1,11 @@
+/* admin-data-consistency-v1 */
+.table-wrap{overflow:auto;max-height:70vh}
+.table-wrap table{min-width:760px}
+.table-wrap thead th{position:sticky;top:0;z-index:2}
+.table-wrap td,.table-wrap th{overflow-wrap:anywhere;vertical-align:top}
+.table-wrap td.code{white-space:normal;min-width:130px}
+.table-wrap .badge{white-space:normal;line-height:1.35}
+.table-wrap td.act{white-space:normal;min-width:96px}
+.adc-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0;font-size:13px}
+.adc-stale{color:var(--status-warning,#b45309)}
+@media(max-width:640px){.table-wrap table{min-width:680px}}

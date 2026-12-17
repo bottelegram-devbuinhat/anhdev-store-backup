@@ -1,0 +1,21 @@
+/* account-flicker-v1: stop layout jitter while account layers re-render.
+   Reserve scrollbar space, keep a stable account height during innerHTML
+   re-renders, disable scroll anchoring fights and menu/panel transitions. */
+html{scrollbar-gutter:stable}
+html body #view-account{overflow-anchor:none}
+html body #view-account #accountBody{min-height:560px}
+html body #view-account .af-panel,
+html body #view-account .apm-holder{min-height:360px}
+html body #view-account .af-menu,
+html body #view-account .af-menu button,
+html body #view-account .af-panel,
+html body #view-account .apm-holder,
+html body #view-account .sum-row{
+  animation:none!important;
+  transition:none!important;
+}
+@media(max-width:760px){
+  html body #view-account #accountBody{min-height:480px}
+  html body #view-account .af-panel,
+  html body #view-account .apm-holder{min-height:280px}
+}

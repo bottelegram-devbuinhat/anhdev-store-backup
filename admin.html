@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi">
-<head>
+<head><script src="assets/backup-config.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
@@ -8,6 +8,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://api-shoplq.duckdns.org; media-src 'self' https://api-shoplq.duckdns.org; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'">
 <!-- Frame-buster chong clickjacking: chay dau tien, file rieng de khong vi pham CSP (script-src khong co 'unsafe-inline'). -->
 <script src="assets/frame-buster.js"></script>
+    <script src="assets/server-time-vn.js?v=20261215-srvtime1"></script><!-- server-time-vn-v1 -->
 <title>AnhDev Admin — Quản lý shop</title>
 <!--
   Giao diện admin làm lại theo phong cách TailAdmin (bản free) —
@@ -23,10 +24,16 @@
 <!-- store-messaging-v1 -->
 <!-- order-history-compact-v1 -->
 <!-- order-history-detail-resource-v1 -->
-<!-- ui-ux-upgrade-v1 --><!-- remove-redundant-ui-v1 --><style id="admin-hide-before-login">body:not(.admin-authed) main>*:not(#loginSec),body:not(.admin-authed) .sidebar,body:not(.admin-authed) .sidebar-overlay,body:not(.admin-authed) .topbar-actions,body:not(.admin-authed) #chip,body:not(.admin-authed) .af-bell,body:not(.admin-authed) .af-chat-btn,body:not(.admin-authed) .msg-fab,body:not(.admin-authed) .chat-fab{display:none!important}body:not(.admin-authed) #loginSec{display:block!important}</style><!-- admin-presentation-actions-v1 --><!-- admin-scroll-wheel-form-v1 --><style id="admin-login-click-fix">body:not(.admin-authed) .main-wrap,body:not(.admin-authed) main.content,body:not(.admin-authed) #loginSec,body:not(.admin-authed) #loginSec *{pointer-events:auto!important}body:not(.admin-authed) #loginSec{position:relative!important;z-index:50!important;visibility:visible!important;opacity:1!important}body:not(.admin-authed) #loginUser,body:not(.admin-authed) #loginPass,body:not(.admin-authed) #loginBtn{position:relative!important;z-index:51!important;visibility:visible!important;opacity:1!important}body:not(.admin-authed) #loginUser,body:not(.admin-authed) #loginPass{cursor:text!important;user-select:text!important}body:not(.admin-authed) #loginBtn{cursor:pointer!important}body:not(.admin-authed) .sidebar,body:not(.admin-authed) #sidebarOverlay,body:not(.admin-authed) .sidebar-overlay{display:none!important;pointer-events:none!important}body:not(.admin-authed) .af-notis:not(.open),body:not(.admin-authed) .store-chat-panel:not(.open),body:not(.admin-authed) .modal-wrap:not(.open),body:not(.admin-authed) #announcementModal[hidden],body:not(.admin-authed) #ohModal[hidden]{pointer-events:none!important}body:not(.admin-authed) #toast{pointer-events:none!important}body:not(.admin-authed) #toast *{pointer-events:auto!important}</style><!-- wheel-purchase-spins-v2 --><link rel="stylesheet" href="assets/admin-perf-root.css?v=20261212-perfroot"><!-- admin-load-flash-v1 --><link rel="stylesheet" href="assets/admin-load-flash.css?v=20261212-loadflash"><link rel="stylesheet" href="assets/admin-bundle.css?v=20261212-perfroot"><script src="assets/admin-perf-root.js?v=20261212-perfroot"></script><script src="assets/admin-load-flash.js?v=20261212-loadflash"></script><link rel="stylesheet" href="assets/login-device-fix.css?v=20261212-ldf"><!-- login-device-fix-v1 -->
+<!-- ui-ux-upgrade-v1 --><!-- remove-redundant-ui-v1 --><style id="admin-hide-before-login">body:not(.admin-authed) main>*:not(#loginSec),body:not(.admin-authed) .sidebar,body:not(.admin-authed) .sidebar-overlay,body:not(.admin-authed) .topbar-actions,body:not(.admin-authed) #chip,body:not(.admin-authed) .af-bell,body:not(.admin-authed) .af-chat-btn,body:not(.admin-authed) .msg-fab,body:not(.admin-authed) .chat-fab{display:none!important}body:not(.admin-authed) #loginSec{display:block!important}</style><!-- admin-presentation-actions-v1 --><!-- admin-scroll-wheel-form-v1 --><style id="admin-login-click-fix">body:not(.admin-authed) .main-wrap,body:not(.admin-authed) main.content,body:not(.admin-authed) #loginSec,body:not(.admin-authed) #loginSec *{pointer-events:auto!important}body:not(.admin-authed) #loginSec{position:relative!important;z-index:50!important;visibility:visible!important;opacity:1!important}body:not(.admin-authed) #loginUser,body:not(.admin-authed) #loginPass,body:not(.admin-authed) #loginBtn{position:relative!important;z-index:51!important;visibility:visible!important;opacity:1!important}body:not(.admin-authed) #loginUser,body:not(.admin-authed) #loginPass{cursor:text!important;user-select:text!important}body:not(.admin-authed) #loginBtn{cursor:pointer!important}body:not(.admin-authed) .sidebar,body:not(.admin-authed) #sidebarOverlay,body:not(.admin-authed) .sidebar-overlay{display:none!important;pointer-events:none!important}body:not(.admin-authed) .af-notis:not(.open),body:not(.admin-authed) .store-chat-panel:not(.open),body:not(.admin-authed) .modal-wrap:not(.open),body:not(.admin-authed) #announcementModal[hidden],body:not(.admin-authed) #ohModal[hidden]{pointer-events:none!important}body:not(.admin-authed) #toast{pointer-events:none!important}body:not(.admin-authed) #toast *{pointer-events:auto!important}</style><!-- wheel-purchase-spins-v2 --><link rel="stylesheet" href="assets/admin-perf-root.css?v=20261212-perfroot"><!-- admin-load-flash-v1 --><link rel="stylesheet" href="assets/admin-load-flash.css?v=20261212-loadflash"><link rel="stylesheet" href="assets/admin-bundle.css?v=20261212-perfroot"><script src="assets/admin-perf-root.js?v=20261215-tgchecker1"></script><script src="assets/admin-load-flash.js?v=20261212-loadflash"></script><link rel="stylesheet" href="assets/login-device-fix.css?v=20261212-ldf"><!-- login-device-fix-v1 -->
 <link rel="stylesheet" href="assets/order-detail-resource-fix.css?v=20261212-odr1"><!-- order-detail-backup-fix-v1 -->
-<script src="assets/backup-config.js?v=20261212-odr1"></script>
-</head>
+<link rel="stylesheet" href="assets/color-consistency.css?v=20261212-color"><!-- color-consistency-v1 --><script src="assets/color-consistency.js?v=20261212-color"></script><!-- messaging-zalo-presence-v1 admin css --><link rel="stylesheet" href="assets/store-messaging.css?v=20261213-typing-seen-show"><link rel="stylesheet" href="assets/admin-errors-layout-font.css?v=20261213-adminfix"><!-- admin-errors-layout-font-v1 --><script src="assets/admin-errors-layout-font.js?v=20261213-adminfix"></script><link rel="stylesheet" href="assets/admin-category-section-only.css?v=20261213-catsec1">
+<link rel="stylesheet" href="assets/timezone-status-all.css?v=20261213-tzstatus1">
+<link rel="stylesheet" href="assets/admin-status-suggest.css?v=20261214-statussuggest1">
+<link rel="stylesheet" href="assets/notif-clip.css?v=20261214-notifclip1">
+<link rel="stylesheet" href="assets/procurveux.css?v=20261214">
+<script src="assets/procurveux-auth.js?v=20261214"></script>
+<link rel="stylesheet" href="assets/procurveux-remaining.css"><link rel="stylesheet" href="assets/admin-orders-redesign.css?v=20261215-ao1"><!-- admin-orders-redesign-v1 -->
+<link rel="stylesheet" href="assets/admin-data-consistency.css?v=20261215-adc1"><link rel="stylesheet" href="assets/admin-orders-table-fix.css?v=20261215-aotf1"><!-- admin-orders-table-fix-v1 --><link rel="stylesheet" href="assets/admin-bell-badge-fix.css?v=20261215-abbf1"><link rel="stylesheet" href="assets/admin-sold-table-fix.css?v=20261217-codecontrast1"><!-- admin-sold-table-fix-v1 --><!-- admin-bell-badge-fix-v1 --><style id="wpBoxFix">/* admin-wheel-ui-fix-v2 */#sec-wheel #wpBox{margin:16px 0!important}#sec-wheel #wpBox .wp-grid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))!important;gap:12px!important;margin:12px 0!important}#sec-wheel #wpBox label:has(>input[type="number"]){display:flex!important;flex-direction:column!important;gap:6px!important;font-weight:600!important;margin:0 0 12px!important;width:auto!important}#sec-wheel #wpBox .wp-grid label:has(>input[type="number"]){margin:0!important}#sec-wheel #wpBox input[type="number"]{width:100%!important;box-sizing:border-box!important;min-height:44px!important;padding:10px 12px!important;font:inherit!important}</style></head>
 <body class="logged-out">
 <div class="app">
   <!-- Sidebar -->
@@ -906,6 +913,15 @@
                 <input class="input mono" id="voucherUsageLimit" type="number" min="0" step="1" placeholder="Để trống = không giới hạn" autocomplete="off">
               </div>
               <div class="field">
+                <label for="voucherPerAccountLimit">Mỗi tài khoản dùng tối đa</label>
+                <input class="input mono" id="voucherPerAccountLimit" type="number" min="0" step="1" value="1" placeholder="1 · 0 = không giới hạn" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="voucherMaxAccountsPerIp">Số tài khoản tối đa trên mỗi IP</label>
+                <input class="input mono" id="voucherMaxAccountsPerIp" type="number" min="0" step="1" value="3" placeholder="3 · 0 = không giới hạn" autocomplete="off">
+              </div>
+              <!-- voucher-anti-fraud-limits-v1 -->
+              <div class="field">
                 <label for="voucherExpires">Hết hạn</label>
                 <input class="input" id="voucherExpires" type="datetime-local" autocomplete="off">
               </div>
@@ -1055,7 +1071,7 @@
 
 <div id="toast" aria-live="polite"></div>
 
-<script src="admin.js?v=20261211-combotoggle" defer></script>
+<script src="admin.js?v=20261217-codecontrast1" defer></script>
 
 
 <!-- combo-check-price-per-acc-v1 --><!-- combo-check-cleanup-v1 --><!-- combo-check-toggle-v1 --><!-- account-hidden-page-v1 --><!-- account-panel-v1 -->
@@ -1064,7 +1080,11 @@
 <!-- messaging-admin-grant-v1 -->
 <script src="assets/admin-auth-guard.js?v=20261212-hide"></script><script src="assets/delete-fix.js?v=20261212-deletefix"></script><!-- delete-functions-fix-v1 -->
 <script src="assets/login-device-fix.js?v=20261212-ldf" defer></script>
-<script src="assets/tz-vn.js?v=20261212-tzvn" defer></script><!-- timezone-maintenance-top-v1 -->
+<!-- timezone-maintenance-top-v1 -->
 <script src="assets/order-detail-resource-fix.js?v=20261212-odr1" defer></script>
-</body>
+<script src="assets/admin-category-section-only.js?v=20261213-catsec1"></script>
+<script src="assets/timezone-status-all.js?v=20261217-avf1"></script>
+<script src="assets/admin-status-suggest.js?v=20261214-statussuggest1"></script>
+<script src="assets/procurveux.js?v=20261214" defer></script>
+<script src="assets/procurveux-remaining.js" defer></script><script src="assets/admin-data-consistency.js?v=20261215-authbridge1" defer></script><script src="assets/admin-wheel-voucher-toast.js?v=20261215-wvt3"></script><!-- admin-wheel-voucher-toast-v1 --></body>
 </html>

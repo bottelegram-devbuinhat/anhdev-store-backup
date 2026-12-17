@@ -10,8 +10,8 @@
 
   function token() {
     try {
-      if (typeof window.__anhdevToken === "function") {
-        var t = window.__anhdevToken();
+      if (false) {
+        var t = "";
         if (t) return t;
       }
     } catch (e) { /* fall through to storage */ }

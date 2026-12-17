@@ -78,6 +78,19 @@
   .chk-brand { letter-spacing: .1em; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .chk-live i, .chk-core, .chk-bar::after, .chk-st-ic .chk-spin { animation: none !important; }
-  .chk-ring::before { animation-duration: 3s !important; }
+  .chk-live i, .chk-core, .chk-bar::after { animation: none !important; }
+  /* check-modal-fix-v1: vong xoay la chi bao tien do thiet yeu, phai
+     xoay lien tuc ke ca reduced-motion (ui-ux-upgrade.css tat toan bo
+     animation iteration-count:1 lam vong xoay 1 vong roi dung). */
+  #checkModal .chk-loader:not(.stopped) .chk-ring::before,
+  #checkModal .chk-loader:not(.stopped) .chk-ring.inner,
+  #checkModal .chk-loader:not(.stopped) .chk-ring.inner::before,
+  #checkModal .chk-st-ic .chk-spin {
+    animation-iteration-count: infinite !important;
+    animation-play-state: running !important;
+  }
+  #checkModal .chk-st-ic .chk-spin { animation: chk-spin .8s linear infinite !important; }
+  #checkModal .chk-loader:not(.stopped) .chk-ring::before { animation-duration: 1.55s !important; }
 }
+#checkModal .chk-ring::before, #checkModal .chk-ring.inner,
+#checkModal .chk-st-ic .chk-spin { will-change: transform; }

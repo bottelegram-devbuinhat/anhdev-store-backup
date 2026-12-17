@@ -6,7 +6,7 @@
   var loadedToken="",loadingToken="";
   function jwt(v){var m=String(v||"").match(/eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/);return m?m[0]:"";}
   function token(){
-    try{if(typeof window.__anhdevToken==="function"){var t=jwt(window.__anhdevToken());if(t)return t;}}catch(e){}
+    try{if(!!window.AnhDevAuth){var t=jwt((window.AnhDevAuth&&window.AnhDevAuth.claims?JSON.stringify(window.AnhDevAuth.claims()):''));if(t)return t;}}catch(e){}
     var keys=["anhdev_seller_token","seller_token","anhdev_web_token","web_token","token","jwt"],stores=[];
     try{stores.push(sessionStorage);}catch(e){} try{stores.push(localStorage);}catch(e){}
     for(var i=0;i<stores.length;i++)for(var k=0;k<keys.length;k++){

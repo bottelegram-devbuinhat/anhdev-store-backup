@@ -25,15 +25,17 @@ function makeRow(p){
  type.value=TYPES.some(function(x){return x[0]===p.type})?p.type:"none";
  var value=el("input");value.type="number";value.min="0";value.step="1";value.value=Number(p.value)||0;value.dataset.f="value";
  var weight=el("input");weight.type="number";weight.min="0.01";weight.step="any";weight.value=Number(p.weight)||1;weight.dataset.f="weight";
- var chance=el("div","af-prize-chance","—");
+ var chance=el("input","af-prize-chance");chance.type="number";chance.min="0";chance.max="100";chance.step="any";chance.dataset.f="chance";chance.title="Tỉ lệ % — sửa được, trọng số tự đổi theo";chance.style.width="84px"; /* wheel-label-percent-v1 */
  var actions=el("div","af-prize-actions");
  var dup=el("button",null,"Nhân bản");dup.type="button";dup.title="Nhân bản giải này";
  var del=el("button",null,"Xoá");del.type="button";del.title="Xoá giải này";
  dup.onclick=function(){var d=readRow(row);var n=makeRow(d);row.after(n);dirty=true;refresh();n.querySelector("[data-f=label]").focus()};
  del.onclick=function(){if(rowsEl.children.length<=1){showError("Phải có ít nhất 1 giải.");return}row.remove();dirty=true;refresh()};
  actions.append(dup,del);
- row.append(field("Tên giải",label),field("Loại giải",type),field("Giá trị",value),field("Trọng số",weight),chance,actions);
+ row.append(field("Tên giải",label),field("Loại giải",type),field("Giá trị",value),field("Trọng số",weight),field("Tỉ lệ (%)",chance),actions);
  [label,type,value,weight].forEach(function(c){c.addEventListener("input",function(){dirty=true;refresh()});c.addEventListener("change",function(){dirty=true;refresh()})});
+ chance.addEventListener("input",function(){applyChance(row,false)});
+ chance.addEventListener("change",function(){applyChance(row,true)});
  syncRow(row);return row;
 }
 function syncRow(row){
@@ -65,11 +67,23 @@ function collect(){
  return{prizes:out,errors:errors};
 }
 function showError(m){if(errorEl)errorEl.textContent=m||"";var msg=document.getElementById("afWheelMsg");if(msg&&m)msg.textContent=m}
+function applyChance(row,final){ /* wheel-label-percent-v1: % -> weight, others fixed */
+ var c=row.querySelector("[data-f=chance]"),pct=Number(c.value);
+ if(!isFinite(pct))return;
+ if(final)pct=Math.min(99.9,Math.max(0.1,pct));
+ else if(!(pct>0&&pct<100))return;
+ var others=0;Array.prototype.forEach.call(rowsEl.children,function(r){if(r!==row){var w=Number(r.querySelector("[data-f=weight]").value);if(w>0)others+=w}});
+ if(!(others>0)){c.value=100;return}
+ var w=pct/(100-pct)*others;
+ row.querySelector("[data-f=weight]").value=Math.round(w*10000)/10000;
+ dirty=true;refresh();
+ if(final)c.value=(Math.round(pct*10)/10);
+}
 function refresh(){
  if(!rowsEl)return;
  var total=0;Array.prototype.forEach.call(rowsEl.children,function(r){syncRow(r);var w=Number(r.querySelector("[data-f=weight]").value);if(w>0)total+=w});
- Array.prototype.forEach.call(rowsEl.children,function(r){var w=Number(r.querySelector("[data-f=weight]").value);r.querySelector(".af-prize-chance").textContent=total>0&&w>0?(w/total*100).toFixed(1).replace(/\.0$/,"")+"%":"—"});
- if(totalEl)totalEl.textContent="Tổng trọng số: "+(total||0)+" · Tỉ lệ từng giải tự tính theo trọng số.";
+ Array.prototype.forEach.call(rowsEl.children,function(r){var w=Number(r.querySelector("[data-f=weight]").value),c=r.querySelector(".af-prize-chance");if(document.activeElement!==c)c.value=total>0&&w>0?(w/total*100).toFixed(1).replace(/\.0$/,""):""});
+ if(totalEl)totalEl.textContent="Tổng trọng số: "+(total||0)+" · Sửa Trọng số hoặc Tỉ lệ (%) đều được, hai ô tự đồng bộ.";
 }
 function populate(prizes){
  rowsEl.textContent="";

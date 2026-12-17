@@ -1,0 +1,77 @@
+/* wheel-design-v1: approved emerald/gold wheel. The approved rules were
+   scoped to .aap-body (old drawer) so the signed-in #view-account wheel
+   fell back to the base pink/blue/orange/green 4-colour disc. This layer
+   loads last and covers every render path. */
+#view-account .af-wheel,
+.af-wrap .af-wheel,
+.aap-body .af-wheel,
+#afWheel{
+  position:relative!important;
+  isolation:isolate;
+  width:min(280px,72vw)!important;
+  height:min(280px,72vw)!important;
+  aspect-ratio:1/1;
+  margin:26px auto 16px!important;
+  border:10px solid #0b3d30!important;
+  outline:3px solid #d9b45b!important;
+  border-radius:50%!important;
+  box-shadow:0 18px 40px rgba(11,46,37,.35),inset 0 0 0 4px #fff8e6!important;
+  background:conic-gradient(#0e7a5f 0 45deg,#f3d27a 45deg 90deg,#fff3d6 90deg 135deg,#12836a 135deg 180deg,#e8a33d 180deg 225deg,#0b3d30 225deg 270deg,#f7e3ac 270deg 315deg,#35c4a0 315deg 360deg)!important;
+  color:#0b2e25!important;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif!important;
+  font-size:19px!important;
+  font-weight:900!important;
+  letter-spacing:.04em;
+  text-align:center;
+  text-shadow:0 1px 0 rgba(255,255,255,.55);
+  display:grid!important;
+  place-items:center;
+}
+#view-account .af-wheel::before,
+.af-wrap .af-wheel::before,
+.aap-body .af-wheel::before,
+#afWheel::before{
+  content:"";
+  position:absolute;
+  top:-28px;left:50%;
+  transform:translateX(-50%);
+  border:13px solid transparent;
+  border-top:20px solid #d98a16;
+  filter:drop-shadow(0 3px 3px rgba(0,0,0,.25));
+  z-index:2;
+}
+#view-account .af-wheel::after,
+.af-wrap .af-wheel::after,
+.aap-body .af-wheel::after,
+#afWheel::after{
+  content:"";
+  position:absolute;
+  inset:33%;
+  border-radius:50%;
+  background:#fffdf4;
+  border:3px solid #d9b45b;
+  box-shadow:0 4px 14px rgba(0,0,0,.18);
+  z-index:-1;
+}
+#afSpin{
+  background:linear-gradient(180deg,#f3d27a,#d9a83c)!important;
+  color:#0b2e25!important;
+  border:1px solid #b98a2e!important;
+  border-radius:999px!important;
+  padding:11px 26px!important;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif!important;
+  font-weight:800!important;
+  box-shadow:0 8px 20px rgba(185,138,46,.35);
+  cursor:pointer;
+}
+#afSpin:disabled{opacity:.55;cursor:not-allowed;box-shadow:none}
+html[data-theme="dark"] #view-account .af-wheel,
+html[data-theme="dark"] .af-wrap .af-wheel,
+html[data-theme="dark"] #afWheel{
+  border-color:#06231b!important;
+  outline-color:#e8c877!important;
+  box-shadow:0 18px 40px rgba(0,0,0,.55),inset 0 0 0 4px #123f35!important;
+}
+@media (prefers-reduced-motion:reduce){
+  #view-account .af-wheel,.af-wrap .af-wheel,#afWheel{transition:none!important}
+}

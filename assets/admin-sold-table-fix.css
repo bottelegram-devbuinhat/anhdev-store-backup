@@ -1,0 +1,25 @@
+/* admin-sold-table-fix-v1 (2026-12-15)
+   Screenshot: sold table time "2026-12-15 17:52:1" truncated/overlapped
+   by check badge; floating chat button covers Check button.
+   Root cause: time td.mono nowrap in 16% column (~144px at 900px
+   min-width) but timestamp needs ~170px, overflow spills under badge.
+   Fix: wider table + time column, time may wrap at the space
+   (date/time two lines worst case, never overlap), check column
+   trimmed, action column padded right so chat FAB (58px, right:18px)
+   never covers Check. Same FAB clearance for orders table. */
+#soldOut .table-wrap table{min-width:1080px}
+#soldOut th:nth-child(1),#soldOut td:nth-child(1){width:12%}
+#soldOut th:nth-child(2),#soldOut td:nth-child(2){width:13%}
+#soldOut th:nth-child(3),#soldOut td:nth-child(3){width:9%}
+#soldOut th:nth-child(4),#soldOut td:nth-child(4){width:19%}
+#soldOut th:nth-child(5),#soldOut td:nth-child(5){width:30%}
+#soldOut th:nth-child(6),#soldOut td:nth-child(6){width:17%}
+#soldOut td:nth-child(4){white-space:normal;overflow-wrap:normal;
+ word-break:keep-all;font-variant-numeric:tabular-nums}
+#soldOut td.act,#ordOut td.act{padding-right:92px}
+#soldOut .badge{max-width:100%}
+@media(max-width:640px){#soldOut td.act,#ordOut td.act{padding-right:84px}}
+
+/* acc-code-contrast-fix-v1 */
+.acc-code{color:#064e3b!important;font-weight:800;opacity:1;letter-spacing:.01em}
+html[data-theme="dark"] .acc-code,body.dark .acc-code{color:#7ee2b8!important}

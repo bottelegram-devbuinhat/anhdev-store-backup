@@ -76,7 +76,7 @@ function enhanceNotify(){
  var hint=document.createElement("p");
  hint.className="ap-notify-hint";
  hint.id="afNotifyAllHint";
- sec.insertBefore(hint,el("afNotifyTitle")||null);
+ var _nt=el("afNotifyTitle");if(_nt&&_nt.parentNode===sec)sec.insertBefore(hint,_nt);else sec.appendChild(hint); /* admin-auth-bridge-fix-v1 */
  function sync(){
   if(users){
    users.disabled=all.checked;

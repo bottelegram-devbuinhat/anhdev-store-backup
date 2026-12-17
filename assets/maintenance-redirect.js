@@ -46,7 +46,8 @@
     var token = storedToken();
     if (!token) return Promise.resolve(false);
     var c = claims(token);
-    if (c.role !== 'admin' || (c.exp && c.exp * 1000 <= Date.now())) {
+    var nowMs = window.AnhDevTime ? AnhDevTime.now() : Date.now(); /* server-time-vn-v1 */
+    if (c.role !== 'admin' || (c.exp && c.exp * 1000 <= nowMs)) {
       return Promise.resolve(false);
     }
     /* Do not trust the unsigned client-side claim alone: ask the backend. */

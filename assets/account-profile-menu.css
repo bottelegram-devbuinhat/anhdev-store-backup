@@ -1,0 +1,8 @@
+/* account-profile-menu-v1: holder sits in the right column like afPanel;
+   hidden attribute must win over the card display rules. */
+#view-account .apm-holder[hidden],
+#view-account .af-panel[hidden]{display:none!important}
+#view-account .apm-holder{min-width:0;overflow-wrap:anywhere}
+#view-account .apm-holder .sum-row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#view-account .apm-holder .modal-actions{display:flex;gap:10px;flex-wrap:wrap}
+#view-account .apm-holder .modal-actions .btn{flex:1 1 160px;text-align:center}

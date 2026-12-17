@@ -1,0 +1,100 @@
+/* color-consistency-v1: one AnhDev palette for store/admin/seller.
+   Light = ivory/white + deep emerald + antique gold.
+   Dark = obsidian emerald + bright emerald + champagne gold.
+   Account keeps its approved white/orange-active identity in light;
+   in dark it follows the shared dark surface instead of staying white. */
+:root,html[data-theme="light"]{
+ --ad-bg:#f6f4ee;--ad-surface:#ffffff;--ad-elevated:#f4f1e8;--ad-ink:#121e1a;--ad-muted:#4e5b55;
+ --ad-line:#d9d2c0;--ad-primary:#0c4a3b;--ad-primary-hover:#08352a;--ad-on-primary:#ffffff;
+ --ad-soft:#e6efea;--ad-gold:#c68b2c;--ad-gold-text:#92400e;--ad-gold-soft:#fef3c7;
+ --ad-danger:#b91c1c;--ad-danger-soft:#ffe4e6;--ad-success:#047857;--ad-success-soft:#d1fae5;
+ --ad-warning:#92400e;--ad-warning-soft:#fef3c7;--ad-info:#0c4a3b;--ad-info-soft:#e6efea;
+ --ad-orange:#e8912d;--ad-shadow:0 10px 30px rgba(12,74,59,.12);color-scheme:light;
+ /* store aliases */
+ --bg:var(--ad-bg);--bg-soft:var(--ad-elevated);--surface:var(--ad-surface);--surface-2:var(--ad-elevated);
+ --ink:var(--ad-ink);--ink-2:var(--ad-muted);--muted:var(--ad-muted);--line:var(--ad-line);
+ --wine:var(--ad-primary);--wine-deep:var(--ad-primary-hover);--wine-soft:var(--ad-soft);
+ --gold:var(--ad-gold-text);--gold-soft:var(--ad-gold-soft);--head-tint:var(--ad-soft);
+ --ok:var(--ad-success);--ok-soft:var(--ad-success-soft);--danger:var(--ad-danger);
+ --danger-soft:var(--ad-danger-soft);--crimson:var(--ad-danger);--danger-fill:var(--ad-danger);
+ --wine-btn:var(--ad-primary);--on-wine:var(--ad-on-primary);
+ --bg-main:var(--ad-bg);--bg-surface:var(--ad-surface);--bg-subtle:var(--ad-elevated);
+ --border-subtle:var(--ad-line);--border-strong:#b9c8bd;--bg-input:var(--ad-surface);
+ --brand-primary:var(--ad-primary);--brand-primary-hover:var(--ad-primary-hover);
+ --brand-secondary:var(--ad-soft);--brand-secondary-text:var(--ad-primary);
+ --brand-gold:var(--ad-gold);--brand-crimson:var(--ad-danger);
+ --accent-primary:var(--ad-primary);--accent-hover:var(--ad-primary-hover);--accent-subtle:var(--ad-soft);
+ --accent-gold:var(--ad-gold-text);--accent-crimson:var(--ad-danger);
+ --text-primary:var(--ad-ink);--text-secondary:var(--ad-muted);--text-muted:var(--ad-muted);--text-inverse:#fff;
+ /* admin/seller aliases (was TailAdmin blue/grey) */
+ --bg-canvas:var(--ad-bg);--bg-elevated:var(--ad-elevated);--bg-active:var(--ad-soft);
+ --bg-glass:rgba(246,244,238,.88);--brand-50:var(--ad-soft);--brand-100:#d7e8dd;
+ --status-success:var(--ad-success);--status-warning:var(--ad-warning);
+ --status-danger:var(--ad-danger);--status-info:var(--ad-info);
+ --success-subtle:var(--ad-success-soft);--warning-subtle:var(--ad-warning-soft);
+ --danger-subtle:var(--ad-danger-soft);--info-subtle:var(--ad-info-soft);
+ --font-display:'Be Vietnam Pro',system-ui,sans-serif;--font-body:'Be Vietnam Pro',system-ui,sans-serif;
+}
+html[data-theme="dark"]{
+ --ad-bg:#090d0c;--ad-surface:#111917;--ad-elevated:#182320;--ad-ink:#f2f6f4;--ad-muted:#a8bab2;
+ --ad-line:rgba(52,211,153,.24);--ad-primary:#10b981;--ad-primary-hover:#34d399;--ad-on-primary:#082a20;
+ --ad-soft:#162420;--ad-gold:#f5b942;--ad-gold-text:#f5b942;--ad-gold-soft:#2e2410;
+ --ad-danger:#fb7185;--ad-danger-soft:#3d1520;--ad-success:#34d399;--ad-success-soft:#0f2e25;
+ --ad-warning:#f5b942;--ad-warning-soft:#2e2410;--ad-info:#6ee7b7;--ad-info-soft:#162420;
+ --ad-orange:#f0a13c;--ad-shadow:0 14px 36px rgba(0,0,0,.5);color-scheme:dark;
+ --bg:var(--ad-bg);--bg-soft:var(--ad-elevated);--surface:var(--ad-surface);--surface-2:var(--ad-elevated);
+ --ink:var(--ad-ink);--ink-2:var(--ad-muted);--muted:var(--ad-muted);--line:var(--ad-line);
+ --wine:var(--ad-primary);--wine-deep:var(--ad-primary-hover);--wine-soft:var(--ad-soft);
+ --gold:var(--ad-gold-text);--gold-soft:var(--ad-gold-soft);--head-tint:var(--ad-soft);
+ --ok:var(--ad-success);--ok-soft:var(--ad-success-soft);--danger:var(--ad-danger);
+ --danger-soft:var(--ad-danger-soft);--crimson:var(--ad-danger);--danger-fill:#dc2626;
+ --wine-btn:var(--ad-primary);--on-wine:var(--ad-on-primary);
+ --bg-main:var(--ad-bg);--bg-surface:var(--ad-surface);--bg-subtle:var(--ad-elevated);
+ --border-subtle:var(--ad-line);--border-strong:rgba(52,211,153,.38);--bg-input:#0e1614;
+ --brand-primary:var(--ad-primary);--brand-primary-hover:var(--ad-primary-hover);
+ --brand-secondary:var(--ad-soft);--brand-secondary-text:#6ee7b7;
+ --brand-gold:var(--ad-gold);--brand-crimson:#f43f5e;
+ --accent-primary:var(--ad-primary);--accent-hover:var(--ad-primary-hover);--accent-subtle:var(--ad-soft);
+ --accent-gold:var(--ad-gold-text);--accent-crimson:var(--ad-danger);
+ --text-primary:var(--ad-ink);--text-secondary:var(--ad-muted);--text-muted:var(--ad-muted);--text-inverse:#082a20;
+ --bg-canvas:var(--ad-bg);--bg-elevated:var(--ad-elevated);--bg-active:var(--ad-soft);
+ --bg-glass:rgba(9,13,12,.88);--brand-50:var(--ad-soft);--brand-100:#1d332b;
+ --status-success:var(--ad-success);--status-warning:var(--ad-warning);
+ --status-danger:var(--ad-danger);--status-info:var(--ad-info);
+ --success-subtle:var(--ad-success-soft);--warning-subtle:var(--ad-warning-soft);
+ --danger-subtle:var(--ad-danger-soft);--info-subtle:var(--ad-info-soft);
+ --font-display:'Be Vietnam Pro',system-ui,sans-serif;--font-body:'Be Vietnam Pro',system-ui,sans-serif;
+}
+@media(prefers-color-scheme:dark){html:not([data-theme]){color-scheme:dark}}
+body{background:var(--ad-bg)!important;color:var(--ad-ink)!important;font-family:'Be Vietnam Pro',system-ui,sans-serif}
+a{color:var(--ad-primary)}
+:focus-visible{outline:3px solid var(--ad-gold)!important;outline-offset:2px}
+.card,.panel,.admin-card,.seller-card,.shop-card,.product-card,.acc-card,.combo-card,
+.af-panel,.af-notis,.store-chat-panel,.oh-wrap,.oh-dialog{
+ background:var(--ad-surface)!important;color:var(--ad-ink)!important;
+ border-color:var(--ad-line)!important;box-shadow:var(--ad-shadow)}
+.sidebar,.topbar,.site-header,.header,header{background-color:var(--ad-surface)!important;color:var(--ad-ink)!important;border-color:var(--ad-line)!important}
+html[data-theme="dark"] .sidebar{background-color:#0b1512!important}
+.nav-item.active,.sidebar-nav .active,[aria-current="page"]{background:var(--ad-soft)!important;color:var(--ad-primary)!important}
+.brand-accent,.eyebrow,.price,.product-price,.acc-price{color:var(--ad-primary)!important}
+.brand-mark,.avatar{background:var(--ad-primary)!important;color:var(--ad-on-primary)!important}
+input,select,textarea,.input,.top-search{background:var(--bg-input)!important;color:var(--ad-ink)!important;border-color:var(--ad-line)!important}
+input::placeholder,textarea::placeholder{color:var(--ad-muted)!important}
+.btn-primary,.buy-btn,.btn-buy,button[type="submit"].btn{background:var(--ad-primary)!important;color:var(--ad-on-primary)!important;border-color:var(--ad-primary)!important}
+.btn-primary:hover,.buy-btn:hover,.btn-buy:hover{background:var(--ad-primary-hover)!important}
+.btn-secondary,.btn-light{background:var(--ad-surface)!important;color:var(--ad-primary)!important;border:1px solid var(--ad-line)!important}
+table th,.oh-table th{background:var(--ad-primary)!important;color:var(--ad-on-primary)!important}
+table td,.oh-table td{background:var(--ad-surface);color:var(--ad-ink);border-color:var(--ad-line)!important}
+/* hardcoded blue/navy modules -> shared palette */
+[class*="category"] .btn-primary,[class*="category"] button.primary{background:var(--ad-primary)!important;color:var(--ad-on-primary)!important}
+.oh-wrap,.oh-table,.oh-dialog{background:var(--ad-surface)!important;color:var(--ad-ink)!important}
+.smUnread,.af-badge{background:var(--ad-danger)!important;color:#fff!important}
+.store-chat-panel,.af-notis{color:var(--ad-ink)!important}
+/* approved account identity: white + orange active in light, shared dark in dark */
+html[data-theme="light"] #view-account,html[data-theme="light"] .account-view{background:#fff!important;color:#1f2937!important}
+#view-account .active,#view-account [aria-selected="true"],.account-view .active{border-color:var(--ad-orange)!important}
+html[data-theme="dark"] #view-account,html[data-theme="dark"] .account-view{background:var(--ad-bg)!important;color:var(--ad-ink)!important}
+html[data-theme="dark"] #view-account .card,html[data-theme="dark"] .account-view .card{background:var(--ad-surface)!important;color:var(--ad-ink)!important}
+.ad-theme-toggle{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:999px;
+ border:1px solid var(--ad-line);background:var(--ad-surface);color:var(--ad-primary);cursor:pointer;margin-left:8px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}

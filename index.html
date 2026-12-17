@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="vi">
-  <head>
+  <head><script src="assets/backup-config.js"></script>
 <!-- Google Tag Manager -->
 <script src="assets/gtm-loader.js"></script>
 <!-- End Google Tag Manager -->
@@ -9,16 +9,18 @@
     <!-- Content Security Policy: chi cho phep tai nguyen trang thuc su dung.
          style-src giu 'unsafe-inline' vi trang co <style> noi tuyen + nhieu style="..."
          (doi het sang file rieng la refactor lon, de vo giao dien). script-src KHONG co
-         'unsafe-inline' vi script chinh da doi sang assets/app.js?v=20261212-contactadmin"onTelegramAuth(user)" thanh ham bang eval()
+         'unsafe-inline' vi script chinh da doi sang assets/app.js?v=20261215-infoshuffle1"onTelegramAuth(user)" thanh ham bang eval()
          (ham __parseFunction trong file widget) — khong co 'unsafe-eval' thi
          widget nem Uncaught EvalError ngay khi tai trang va nut dang nhap
          Telegram khong bao gio hien. Khong co code nao khac cua store dung
          eval (da grep: app.js / animations.js / admin-random-search.js = 0).
          frame-ancestors KHONG de trong <meta> vi trinh duyet bo qua directive
          nay o meta (chi co tac dung qua HTTP header) va log warning console.
-         [DOI-DOMAIN-BACKEND] Khi da dien API_BASE_URL trong assets/app.js?v=20261212-contactadmin"Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-eval' https://telegram.org https://cdn.jsdelivr.net https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://api-shoplq.duckdns.org https://img.vietqr.io https://t.me https://cdn.telegram.org https://www.googletagmanager.com https://*.google-analytics.com; media-src 'self' https://api-shoplq.duckdns.org; connect-src 'self' https://anhdev-balance.nhatdz2k011.workers.dev https://api-shoplq.duckdns.org https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; frame-src https://oauth.telegram.org https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+         [DOI-DOMAIN-BACKEND] Khi da dien API_BASE_URL trong assets/app.js?v=20261213-pagecheck1"Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-eval' https://telegram.org https://cdn.jsdelivr.net https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://api-shoplq.duckdns.org https://img.vietqr.io https://t.me https://cdn.telegram.org https://www.googletagmanager.com https://*.google-analytics.com; media-src 'self' https://api-shoplq.duckdns.org; connect-src 'self' https://anhdev-balance.nhatdz2k011.workers.dev https://api-shoplq.duckdns.org https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; frame-src https://oauth.telegram.org https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
     <!-- Frame-buster chong clickjacking: chay dau tien, file rieng de khong vi pham CSP (script-src khong co 'unsafe-inline'). -->
     <script src="assets/frame-buster.js"></script>
+    <script src="assets/server-time-vn.js?v=20261215-srvtime1"></script><!-- server-time-vn-v1 -->
+    <script src="assets/maintenance-redirect.js?v=20261215-srvtime1"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark light" />
     <link rel="icon" href="data:," />
@@ -526,7 +528,7 @@
     <link rel="stylesheet" href="assets/uiverse.css" />
     <!-- Music player (floating bar): CSS rieng, xem assets/music-player.css. -->
     <link rel="stylesheet" href="assets/music-player.css" />
-    <link rel="stylesheet" href="assets/check-loading.css" />
+    <link rel="stylesheet" href="assets/check-loading.css?v=20261215-tgcheck1" />
   <style id="storeSearchCleanStyle">/* store-search-image-clean-v1 */
 .uiv-glow-layer,.uiv-glow-dark-border,.uiv-glow-white,.uiv-glow-border,.uiv-glow-input-mask,.uiv-glow-pink-mask,.uiv-glow-filter-border{display:none!important}
 #uivSearchClear{background:#eef2f7!important;color:#475569!important;border:1px solid #dbe3ee!important;border-radius:999px!important;width:30px!important;height:30px!important;min-width:30px!important;display:grid;place-items:center;font-size:18px;line-height:1;box-shadow:none!important}
@@ -543,15 +545,29 @@
 @media(max-width:640px){.cat-row{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;padding:2px 2px 8px;margin:10px 0;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}.cat-row::-webkit-scrollbar{display:none}.cat-btn{flex:0 0 auto;white-space:nowrap;max-width:82vw;padding:8px 12px;gap:7px;font-size:13px}.cat-btn img,.cat-icon{width:24px;height:24px}}
 </style>
 <style id="storeShopsOnlyStyle">/* store-shops-only-v1 */#products,#comboSection,#buySubmenu{display:none!important}</style>
-<link rel="stylesheet" href="assets/account-features.css?v=20261212-accountpanel"><!-- admin-wheel-history-support-v1 -->
-<link rel="stylesheet" href="assets/store-messaging.css?v=20261212-panel-scroll"><!-- store-messaging-v1 -->
+<link rel="stylesheet" href="assets/account-features.css?v=20261212-notification-close-x"><!-- admin-wheel-history-support-v1 -->
+<link rel="stylesheet" href="assets/store-messaging.css?v=20261213-typing-seen-show"><!-- store-messaging-v1 -->
 <link rel="stylesheet" href="assets/order-history.css?v=20261212-detail1"><!-- order-history-compact-v1 -->
 <!-- order-history-detail-resource-v1 -->
 <link rel="stylesheet" href="assets/ui-ux-upgrade.css?v=20261212-uiux"><!-- ui-ux-upgrade-v1 --><script src="assets/ui-ux-upgrade.js?v=20261212-perf2"></script><link rel="stylesheet" href="assets/remove-redundant-ui.css?v=20261212-redundant"><!-- remove-redundant-ui-v1 --><script src="assets/remove-redundant-ui.js?v=20261212-perf2" defer></script><script src="assets/wheel-purchase-spins.js?v=20261212-perf2" defer></script><!-- wheel-purchase-spins-v2 --><link rel="stylesheet" href="assets/order-detail-resource-fix.css?v=20261212-odr1"><!-- order-detail-backup-fix-v1 -->
-<link rel="stylesheet" href="assets/account-white-exact.css?v=20261212-whiteexact1"><!-- account-white-exact-v1 -->
-<link rel="stylesheet" href="assets/account-fullpage.css?v=20261212-fullpage1"><!-- account-fullpage-v1 -->
-<script src="assets/backup-config.js?v=20261212-odr1"></script>
-</head>
+
+
+<link rel="stylesheet" href="assets/color-consistency.css?v=20261212-color"><!-- color-consistency-v1 --><script src="assets/color-consistency.js?v=20261212-color"></script><link rel="stylesheet" href="assets/account-view-switch.css?v=20261212-viewswitch1"><!-- account-view-switch-v1 -->
+<link rel="stylesheet" href="assets/account-sidebar-white.css?v=20261212-sidebarwhite1"><!-- account-sidebar-white-v1 -->
+<link rel="stylesheet" href="assets/account-profile-menu.css?v=20261212-profilemenu1"><!-- account-profile-menu-v1 -->
+<link rel="stylesheet" href="assets/admin-errors-layout-font.css?v=20261213-adminfix"><!-- admin-errors-layout-font-v1 --><script src="assets/admin-errors-layout-font.js?v=20261213-adminfix"></script><link rel="stylesheet" href="assets/account-flicker.css?v=20261213-flicker1">
+<link rel="stylesheet" href="assets/announcement-x-circle.css?v=20261213-xcircle1">
+<link rel="stylesheet" href="assets/account-values-blank.css?v=20261213-valuesblank1">
+<link rel="stylesheet" href="assets/account-menu-lag-color.css?v=20261213-menulag1">
+<link rel="stylesheet" href="assets/wheel-design.css?v=20261213-wheel1">
+<link rel="stylesheet" href="assets/shop-cards-uniform.css?v=20261213-shopcards1">
+<link rel="stylesheet" href="assets/timezone-status-all.css?v=20261213-tzstatus1">
+<link rel="stylesheet" href="assets/account-nav-values-recheck.css?v=20261213-navvalues1">
+<link rel="stylesheet" href="assets/shop-pagination-stamp-check.css?v=20261213-pagecheck1">
+<link rel="stylesheet" href="assets/notif-clip.css?v=20261214-notifclip1">
+<link rel="stylesheet" href="assets/procurveux.css?v=20261214">
+<script src="assets/procurveux-auth.js?v=20261214"></script>
+<link rel="stylesheet" href="assets/procurveux-remaining.css"></head>
   <body>
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K8HW9VT7" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -723,6 +739,7 @@
 
         <div class="content">
           <!-- ======== VIEW: HOME ======== -->
+          <main id="main-content" tabindex="-1">
           <section class="view active" id="view-home">
             <div class="hero">
               <img class="bg" src="assets/heroes/hero-01.webp" alt="Ảnh tướng Liên Quân Mobile trong banner kho tài khoản" loading="eager" decoding="async" fetchpriority="high" width="1920" height="1080" />
@@ -973,6 +990,7 @@
     </div>
 
     <!-- ============ BOTTOM NAV (mobile / Mini App) ============ -->
+    </main>
     <nav class="bottom-nav" aria-label="Điều hướng dưới">
       <button data-nav="home" class="active"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg><span data-i18n="bnHome">Trang chủ</span></button>
       <button data-nav="home" data-scroll="shops"><svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.2L20.5 7H6"/></svg><span data-i18n="bnShop">Kho acc</span></button>
@@ -994,7 +1012,7 @@
         <div class="form-err" id="authErr"></div>
         <!-- Đăng nhập / Tạo tài khoản web (tên đăng nhập + mật khẩu) qua backend VPS.
              Backend (Flask) băm mật khẩu bằng bcrypt và cấp JWT + HttpOnly cookie;
-             xem API_BASE_URL trong assets/app.js?v=20261212-contactadmin"chưa cấu hình", không tạo tài khoản ảo. -->
+             xem API_BASE_URL trong assets/app.js?v=20261213-pagecheck1"chưa cấu hình", không tạo tài khoản ảo. -->
         <form id="authForm" novalidate>
           <!-- Uiverse glitch card header (Phase 1): chi trang tri, form + ID giu nguyen -->
           <div class="uiv-glitch-head">
@@ -1058,14 +1076,14 @@
           <span class="chk-core" id="chkCore"><svg viewBox="0 0 24 24" fill="none"><path d="m12 3 1.8 6.2L20 11l-6.2 1.8L12 19l-1.8-6.2L4 11l6.2-1.8L12 3Z" fill="currentColor"/><path d="m19 15 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z" fill="currentColor"/></svg></span>
         </div>
         <h3 class="chk-title" id="chkTitle">Đang kiểm tra tài khoản</h3>
-        <p class="chk-subtitle" id="chkSubtitle">Hệ thống đang đăng nhập Garena và kiểm tra tình trạng acc. Vui lòng không tắt trang trong lúc chờ.</p>
+        <p class="chk-subtitle" id="chkSubtitle">Hệ thống đang kiểm tra tình trạng acc. Vui lòng không tắt trang trong lúc chờ.</p>
         <ol class="chk-steps" id="chkSteps" aria-label="Các bước kiểm tra">
-          <li data-step="connect_proxy"><span class="chk-st-ic"><span class="chk-dot" aria-hidden="true"></span></span><span class="chk-st-tx">Kết nối proxy</span><span class="chk-st-st">Chờ</span></li>
-          <li data-step="login"><span class="chk-st-ic"><span class="chk-dot" aria-hidden="true"></span></span><span class="chk-st-tx">Đăng nhập Garena</span><span class="chk-st-st">Chờ</span></li>
+          <li data-step="connect_proxy"><span class="chk-st-ic"><span class="chk-dot" aria-hidden="true"></span></span><span class="chk-st-tx">Chuẩn bị kiểm tra</span><span class="chk-st-st">Chờ</span></li>
+          <li data-step="login"><span class="chk-st-ic"><span class="chk-dot" aria-hidden="true"></span></span><span class="chk-st-tx">Gửi yêu cầu kiểm tra</span><span class="chk-st-st">Chờ</span></li>
           <li data-step="check_ban"><span class="chk-st-ic"><span class="chk-dot" aria-hidden="true"></span></span><span class="chk-st-tx">Kiểm tra tình trạng</span><span class="chk-st-st">Chờ</span></li>
-          <li data-step="skins"><span class="chk-st-ic"><span class="chk-dot" aria-hidden="true"></span></span><span class="chk-st-tx">Lấy thông tin tướng/skin</span><span class="chk-st-st">Chờ</span></li>
+          <li data-step="skins"><span class="chk-st-ic"><span class="chk-dot" aria-hidden="true"></span></span><span class="chk-st-tx">Đối chiếu kết quả</span><span class="chk-st-st">Chờ</span></li>
         </ol>
-        <div class="chk-progress-head"><span id="chkStepLabel">Đang kết nối proxy</span><strong id="chkPctText">0%</strong></div>
+        <div class="chk-progress-head"><span id="chkStepLabel">Đang chuẩn bị kiểm tra</span><strong id="chkPctText">0%</strong></div>
         <div class="chk-track" role="progressbar" aria-label="Tiến độ kiểm tra" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="chkTrack"><div class="chk-bar" id="chkBar" style="--progress: 0%"></div></div>
         <p class="chk-conn" id="chkConn">Mất kết nối, đang thử lại…</p>
         <div class="chk-result" id="chkResult" role="alert"></div>
@@ -1128,21 +1146,27 @@
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" integrity="sha384-O55L/6rhHr9CFvrxqv5luxOCcmVaBmETbZbJDP+Do8T0pztTACsFBD/IXCNkj7DV" crossorigin="anonymous" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" integrity="sha384-sPwMflxqfAN+Q5mvlkLmHiX3PORGbZSXHiSGPTXT9VHCD/AB+b+r+vJWsqprv+7k" crossorigin="anonymous" defer></script>
-    <script src="assets/check-loading.js" defer></script>
-    <script src="assets/app.js?v=20261212-contactadmin" defer></script>
+    <script src="assets/check-loading.js?v=20261215-tgcheck1" defer></script>
+    <script src="assets/app.js?v=20261215-srvtime1" defer></script>
     <script src="assets/music-player.js" defer></script>
     <script src="assets/animations.js" defer></script>
   <script src="assets/categories.js?v=20261211-shopsonly" defer></script>
-<script src="assets/account-page.js?v=20261212-accountpanel" defer></script><!-- account-hidden-page-v1 --><script src="assets/account-features.js?v=20261212-accountpanel" defer></script><link rel="stylesheet" href="assets/account-panel.css?v=20261212-accountpanel"><!-- account-panel-v1 --><script src="assets/account-panel.js?v=20261212-accountpanel" defer></script>
+<script src="assets/account-page.js?v=20261212-accountpanel" defer></script><!-- account-hidden-page-v1 --><script src="assets/account-features.js?v=20261217-wheelspin2" defer></script><link rel="stylesheet" href="assets/account-panel.css?v=20261212-accountpanel"><!-- account-panel-v1 --><script src="assets/account-panel.js?v=20261212-accountpanel" defer></script>
 
 
-<script src="assets/store-messaging.js?v=20261212-panel-scroll" defer></script>
+<script src="assets/store-messaging.js?v=20261215-srvtime1" defer></script>
 <script src="assets/order-history.js?v=20261212-detail1" defer></script>
 <!-- messaging-admin-grant-v1 -->
 <script src="assets/delete-fix.js?v=20261212-deletefix"></script><!-- delete-functions-fix-v1 -->
-<script src="assets/tz-vn.js?v=20261212-tzvn" defer></script><!-- timezone-maintenance-top-v1 -->
+<!-- timezone-maintenance-top-v1 -->
 <script src="assets/order-detail-resource-fix.js?v=20261212-odr1" defer></script>
 <script src="assets/account-white-exact.js?v=20261212-whiteexact1" defer></script>
-<script src="assets/account-fullpage.js?v=20261212-fullpage1" defer></script>
-</body>
+<script src="assets/account-view-switch.js?v=20261213-flicker1" defer></script>
+<script src="assets/account-sidebar-white.js?v=20261212-sidebarwhite1" defer></script>
+<script src="assets/account-profile-menu.js?v=20261212-profilemenu1" defer></script>
+<script src="assets/account-values-blank.js?v=20261213-valuesblank1" defer></script>
+<script src="assets/timezone-status-all.js?v=20261213-tzstatus1"></script>
+<script src="assets/account-nav-values-recheck.js?v=20261213-navvalues1" defer></script>
+<script src="assets/procurveux.js?v=20261214" defer></script>
+<script src="assets/procurveux-remaining.js" defer></script><script src="assets/admin-wheel-voucher-toast.js?v=20261215-wvt1"></script><!-- admin-wheel-voucher-toast-v1 --><script src="assets/wheel-visual-fireworks.js?v=20261217-wvf6"></script><!-- wheel-visual-fireworks-v1 --></body>
 </html>

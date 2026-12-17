@@ -39,13 +39,13 @@
 
   var STEPS = [
     { id: "connect_proxy", label: "Chuẩn bị", from: 0, to: 15 },
-    { id: "login", label: "Đăng nhập Garena", from: 15, to: 45 },
+    { id: "login", label: "Gửi yêu cầu kiểm tra", from: 15, to: 45 },
     { id: "check_ban", label: "Kiểm tra tình trạng", from: 45, to: 75 },
-    { id: "skins", label: "Lấy thông tin tướng/skin", from: 75, to: 95 },
+    { id: "skins", label: "Đối chiếu kết quả", from: 75, to: 95 },
     { id: "done", label: "Hoàn tất", from: 100, to: 100 }
   ];
   var PROBE_TIMEOUT_MS = 2500;   // thu poll 1 lan sau khi mua: lau hon thi coi nhu khong co check
-  var FETCH_TIMEOUT_MS = 10000;  // timeout moi lan fetch progress (khop loading.html)
+  var FETCH_TIMEOUT_MS = 25000;  /* check-modal-fix-v1: backend cho checker toi 10s, frontend phai cho lau hon han keo abort dung 10s truoc khi backend tra loi */
   var POLL_INTERVAL_MS = 2500; /* check-polling-clean-module4 */   // poll 1s/lan (khop loading.html)
   var POLL_TIMEOUT_MS = 900000; // hang doi + thu lai doi IP  // 8 phut, dai hon backend 460s  // 5 phut chay ma chua xong -> hien trang thai timeout, cho user chon
 
@@ -94,6 +94,19 @@
     p = Number(p);
     if (!isFinite(p)) return 0;
     return Math.max(0, Math.min(100, Math.round(p)));
+  }
+  /* [check-modal-fix-v1] % chay lien tuc trong 1 buoc: backend dung yen
+     o 0% luc ket noi proxy thi bar van nhich dan toi duoi tran cua buoc
+     (proxy<15, login<45, check<75, skins<95), khong bao gio vuot tran,
+     % that cua backend cao hon thi thang. Khong gia lap hoan tat. */
+  function creepPct(basePct, idx, elapsedInStepSec) {
+    var base = clampPct(basePct);
+    if (idx < 0 || idx >= STEPS.length - 1) return base;
+    var target = STEPS[idx].to - 1;
+    if (base >= target) return base;
+    var t = Math.max(0, Number(elapsedInStepSec) || 0);
+    var v = base + (target - base) * (1 - Math.exp(-t / 18));
+    return Math.max(base, Math.min(target, Math.floor(v)));
   }
   function formatElapsed(seconds) {
     seconds = Math.max(0, Math.floor(Number(seconds) || 0));
@@ -268,7 +281,8 @@
     timer: null, lastData: null, onSkip: null, onDone: null, onTimeout: null,
     onSkipCheck: null, onSkipConfirmed: null, confirmingSkip: false,
     gen: 0, errStreak: 0, skipPosting: false, maxPct: 0, pctAttempt: 0,
-    elapsedBase: 0, elapsedAt: 0, elapsedTimer: null, finalDuration: null, sawRunning: false, stepLabelBase: ""
+    elapsedBase: 0, elapsedAt: 0, elapsedTimer: null, finalDuration: null, sawRunning: false, stepLabelBase: "",
+    creepIdx: -1, creepAttempt: 0, creepBase: 0, creepStepAt: 0, displayedPct: 0
   };
 
   function currentElapsed() {
@@ -288,6 +302,16 @@
     if (!el || !state.active) return;
     if (state.finalDuration == null && state.stepLabelBase)
       el.stepLabel.textContent = state.stepLabelBase + " · Đã chạy " + formatElapsed(currentElapsed());
+    /* check-modal-fix-v1: nhich %/bar moi giay giua 2 lan poll. */
+    if (state.lastData && state.lastData.status === "running" && !state.confirmingSkip && state.creepIdx >= 0) {
+      var c = creepPct(state.creepBase, state.creepIdx, (Date.now() - state.creepStepAt) / 1000);
+      if (c > state.displayedPct) {
+        state.displayedPct = c;
+        el.bar.style.setProperty("--progress", c + "%");
+        el.track.setAttribute("aria-valuenow", String(c));
+        el.pctText.textContent = c + "%";
+      }
+    }
   }
   function startElapsedTick() {
     if (state.elapsedTimer) clearInterval(state.elapsedTimer);
@@ -337,23 +361,21 @@
       var st = li.querySelector(".chk-st-st");
       li.classList.remove("active", "done", "error");
       li.removeAttribute("aria-current");
+      /* check-modal-fix-v1: chi ve lai icon khi trang thai doi, keo
+         .chk-spin bi tao lai moi lan poll -> vong xoay giat/dung. */
+      var kind, html, label;
       if (errorIdx >= 0 && i === errorIdx) {
-        li.classList.add("error");
-        ic.innerHTML = ICON_CROSS;
-        st.textContent = "Lỗi";
+        li.classList.add("error"); kind = "error"; html = ICON_CROSS; label = "Lỗi";
       } else if (i < currentIdx || currentIdx >= STEPS.length - 1) {
-        li.classList.add("done");
-        ic.innerHTML = ICON_CHECK;
-        st.textContent = "Xong";
+        li.classList.add("done"); kind = "done"; html = ICON_CHECK; label = "Xong";
       } else if (i === currentIdx) {
-        li.classList.add("active");
-        li.setAttribute("aria-current", "step");
-        ic.innerHTML = '<span class="chk-spin" aria-hidden="true"></span>';
-        st.textContent = "Đang chạy";
+        li.classList.add("active"); li.setAttribute("aria-current", "step");
+        kind = "active"; html = '<span class="chk-spin" aria-hidden="true"></span>'; label = "Đang chạy";
       } else {
-        ic.innerHTML = '<span class="chk-dot" aria-hidden="true"></span>';
-        st.textContent = "Chờ";
+        kind = "wait"; html = '<span class="chk-dot" aria-hidden="true"></span>'; label = "Chờ";
       }
+      if (li.dataset.chkState !== kind) { li.dataset.chkState = kind; ic.innerHTML = html; }
+      if (st.textContent !== label) st.textContent = label;
     });
   }
 
@@ -439,7 +461,7 @@
     state.confirmingSkip = true;
     showSkip(false);
     showResult("warn", "BỎ QUA KIỂM TRA BAN?",
-      "Bạn xác nhận không được hoàn tiền check ban nếu acc bị ban hoặc lỗi đăng nhập Garena. Tài khoản + mật khẩu sẽ mở ngay.");
+      "Bạn xác nhận không được hoàn tiền check ban nếu acc bị ban hoặc lỗi đăng nhập. Tài khoản + mật khẩu sẽ mở ngay.");
     showActions("Xác nhận không check — không hoàn tiền", confirmSkipCheck,
       "Tiếp tục kiểm tra", cancelSkipConfirm);
   }
@@ -477,6 +499,44 @@
     });
   }
 
+  /* [check-modal-fix-v1] Loi check: hien "Xem tai khoan ngay" ngay,
+     bam thi xac nhan khong hoan tien check ban truoc moi mo acc.
+     Xac nhan xong mo ngay qua onDone (reveal tk|mk khoa hoan tien o
+     backend), khong phu thuoc POST skip-check khi check da ket thuc. */
+  function showViewConfirm(verdict) {
+    state.confirmingSkip = true;
+    showSkip(false);
+    showResult("warn", "XEM TÀI KHOẢN NGAY?",
+      "Check chưa kết luận được. Bạn xác nhận không được hoàn tiền check ban nếu acc bị ban hoặc lỗi đăng nhập. Tài khoản + mật khẩu sẽ mở ngay.");
+    showActions("Xác nhận xem tài khoản — không hoàn tiền", function () {
+      state.confirmingSkip = false;
+      finish(verdict);
+    }, "Kiểm tra lại", function () {
+      state.confirmingSkip = false;
+      retry();
+    });
+  }
+  function renderPollError() {
+    state.stopped = true;
+    finishLoader("bad");
+    el.liveBadge.classList.remove("done");
+    el.liveBadge.classList.add("err");
+    el.liveText.textContent = "Lỗi";
+    el.bar.classList.add("bad");
+    el.title.textContent = "Không kết nối được máy chủ check";
+    el.subtitle.textContent = "Máy chủ kiểm tra không phản hồi. Acc vẫn giữ nguyên, chưa hoàn tiền.";
+    showResult("bad", "KHÔNG KẾT NỐI ĐƯỢC MÁY CHỦ CHECK", "Bạn có thể xem tài khoản ngay hoặc kiểm tra lại.");
+    showSkip(false);
+    if (state.mode === "buy") {
+      showActions("Xem tài khoản ngay", function () { showViewConfirm("error"); },
+        "Kiểm tra lại", function () { retry(); });
+    } else {
+      showActions("Đóng", function () { close(true); },
+        "Kiểm tra lại", function () { retry(); });
+    }
+    el.footText.textContent = "Bạn không bị kẹt ở màn này";
+  }
+
   function render(data) {
     data = data || {};
     if (state.skipPosting) { state.lastData = data; return; }
@@ -490,6 +550,19 @@
     state.pctAttempt = dp.attempt; state.maxPct = dp.maxPct;
     var idx = stepIndex(data.step);
     if (idx < 0) idx = stepFromPercent(pct);
+    /* check-modal-fix-v1: doi buoc/lan thu thi reset moc creep; trong
+       cung buoc % hien = max(% that, % creep theo thoi gian o buoc). */
+    if (status === "running") {
+      if (idx !== state.creepIdx || dp.attempt !== state.creepAttempt) {
+        state.creepIdx = idx; state.creepAttempt = dp.attempt;
+        state.creepBase = pct; state.creepStepAt = Date.now();
+        state.displayedPct = pct;
+      }
+      pct = Math.max(pct, creepPct(state.creepBase, idx, (Date.now() - state.creepStepAt) / 1000));
+      state.displayedPct = pct;
+    } else {
+      state.displayedPct = pct;
+    }
     var stepLabel = STEPS[idx].label;
     if (status === "running" && data.max_attempts >= 1) {
       // Chi hien vong loading + so lan thu n/n (con lai/tong), giau loi IP.
@@ -559,7 +632,7 @@
         showResult("warn", unknownLabel.toUpperCase() + " — Cần kiểm tra lại",
           "Bạn có thể bấm kiểm tra lại sau ít phút.");
         if (state.mode === "buy") {
-          showActions("Xem tài khoản ngay", function () { finish("unknown"); },
+          showActions("Xem tài khoản ngay", function () { showViewConfirm("unknown"); },
             "Kiểm tra lại", function () { retry(); });
         } else {
           showActions("Đóng", function () { close(true); },
@@ -588,7 +661,7 @@
       "Vui lòng thử lại sau.");
     showSkip(false);
     if (state.mode === "buy") {
-      showActions("Xem tài khoản ngay", function () { finish("error"); },
+      showActions("Xem tài khoản ngay", function () { showViewConfirm("error"); },
         "Kiểm tra lại", function () { retry(); });
     } else {
       showActions("Đóng", function () { close(true); },
@@ -647,11 +720,19 @@
       state.timer = setTimeout(function () { poll(gen); }, POLL_INTERVAL_MS);
     }).catch(function (err) {
       if (gen !== state.gen || state.stopped || !state.active) return;
-      if (err && (err.status === 404 || err.status === 401 || err.status === 403)) { state.stopped = true; showConn(true); return; }
       state.errStreak++;
-      showConn(true);
-      /* Host cham/down: backoff 2s->4s->8s thay vi 1 req/s lien tuc. */
-      var delay = Math.min(POLL_INTERVAL_MS * Math.pow(2, state.errStreak), 8000);
+      /* check-modal-fix-v1: 404 luc job chua kip tao / 401 / 403 tam
+         thoi khong duoc dung poll vinh vien; thu lai trong 60s dau.
+         Loi lien tiep 3 lan thi hien ngay nut Xem acc/Kiem tra lai
+         thay vi treo o dong "Mat ket noi". */
+      var hard = err && (err.status === 404 || err.status === 401 || err.status === 403);
+      if ((hard && Date.now() - state.startedAt > 60000) || state.errStreak >= 3) {
+        showConn(false);
+        renderPollError();
+        return;
+      }
+      if (state.errStreak >= 2) showConn(true);
+      var delay = Math.min(POLL_INTERVAL_MS * Math.pow(2, state.errStreak - 1), 5000);
       state.timer = setTimeout(function () { poll(gen); }, delay);
     });
   }
@@ -696,7 +777,7 @@
     showConn(false);
     showSkip(true);
     el.title.textContent = "Đang kiểm tra tài khoản" + codeSuffix();
-    el.subtitle.textContent = "Hệ thống đang đăng nhập Garena và kiểm tra tình trạng acc. Vui lòng không tắt trang trong lúc chờ.";
+    el.subtitle.textContent = "Hệ thống đang kiểm tra tình trạng acc. Vui lòng không tắt trang trong lúc chờ.";
     el.footText.textContent = "Vui lòng không tắt trang trong lúc kiểm tra";
     el.root.classList.add("open");
     render({ step: "connect_proxy", percent: 0, status: "running", code: state.code });
@@ -778,6 +859,7 @@
     stepFromPercent: stepFromPercent,
     clampPct: clampPct,
     displayPct: displayPct,
+    creepPct: creepPct, /* check-modal-fix-v1 */
     formatElapsed: formatElapsed,
     shouldAutoCheck: shouldAutoCheck,
     progressUrl: progressUrl,

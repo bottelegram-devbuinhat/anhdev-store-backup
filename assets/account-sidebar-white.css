@@ -1,0 +1,164 @@
+/* account-sidebar-white-v1: approved account layout.
+   Root cause of the dark sidebar: account-features.css paints .af-menu
+   #101d2b, while the earlier white layers were scoped to the drawer
+   (#anhdevAccountPanel .aap-body). The signed-in account actually renders
+   in #view-account (.af-wrap), so those rules never matched. This layer
+   loads last and covers BOTH render paths. Light: white sidebar/buttons,
+   orange border on the selected item, white cards on the right.
+   Dark: shared AnhDev surface, orange selected border kept. */
+html body #view-account{background:#fff!important;color:#1f2937!important}
+html body #view-account .af-wrap,
+html body #anhdevAccountPanel .af-wrap,
+html body .aap-body .af-wrap{background:#fff!important;background-image:none!important;color:#1f2937!important}
+html body #view-account .af-account-layout,
+html body #anhdevAccountPanel .af-account-layout,
+html body .aap-body .af-account-layout{
+ display:grid!important;grid-template-columns:300px minmax(0,1fr)!important;gap:28px!important;
+ max-width:1180px!important;margin:0 auto!important;align-items:start!important}
+html body #view-account .af-menu-toggle,
+html body #anhdevAccountPanel .af-menu-toggle,
+html body .aap-body .af-menu-toggle{display:none!important}
+/* Left sidebar: white, never the dark #101d2b panel. */
+html body #view-account .af-menu,
+html body #anhdevAccountPanel .af-menu,
+html body .aap-body .af-menu,
+html body .af-wrap .af-menu{
+ position:sticky!important;top:16px!important;left:auto!important;right:auto!important;
+ display:flex!important;flex-direction:column!important;gap:12px!important;
+ width:300px!important;max-width:100%!important;max-height:none!important;
+ margin:0!important;padding:0!important;transform:none!important;
+ background:#fff!important;background-image:none!important;
+ border:0!important;border-radius:0!important;box-shadow:none!important;
+ overflow:visible!important;z-index:auto!important}
+html body #view-account .af-menu[hidden],
+html body #anhdevAccountPanel .af-menu[hidden],
+html body .af-wrap .af-menu[hidden]{display:flex!important}
+html body #view-account .af-menu button,
+html body #anhdevAccountPanel .af-menu button,
+html body .aap-body .af-menu button,
+html body .af-wrap .af-menu button{
+ display:flex!important;align-items:center!important;gap:10px!important;
+ width:100%!important;min-height:52px!important;padding:12px 16px!important;
+ background:#fff!important;background-image:none!important;color:#1f2937!important;
+ border:1px solid #dfe3e6!important;border-radius:8px!important;
+ font-size:15px!important;font-weight:600!important;text-align:left!important;
+ box-shadow:none!important;cursor:pointer!important;box-sizing:border-box!important}
+html body #view-account .af-menu button:hover,
+html body #view-account .af-menu button:focus-visible,
+html body #anhdevAccountPanel .af-menu button:hover,
+html body #anhdevAccountPanel .af-menu button:focus-visible,
+html body .af-wrap .af-menu button:hover,
+html body .af-wrap .af-menu button:focus-visible{
+ background:#fff!important;background-image:none!important;color:#111827!important;
+ border-color:#f0a13c!important;outline:2px solid rgba(240,161,60,.25)!important;outline-offset:1px!important}
+/* Selected item: white fill, orange border (approved sample). */
+html body #view-account .af-menu button.on,
+html body #anhdevAccountPanel .af-menu button.on,
+html body .aap-body .af-menu button.on,
+html body .af-wrap .af-menu button.on{
+ background:#fff!important;background-image:none!important;color:#111827!important;
+ border:1px solid #e8912d!important;box-shadow:inset 0 0 0 1px #e8912d!important}
+html body #view-account .af-menu .af-icon,
+html body #anhdevAccountPanel .af-menu .af-icon,
+html body .af-wrap .af-menu .af-icon{color:#374151!important;flex:0 0 auto!important}
+html body #view-account .af-menu button.on .af-icon,
+html body #anhdevAccountPanel .af-menu button.on .af-icon,
+html body .af-wrap .af-menu button.on .af-icon{color:#e8912d!important}
+html body #view-account .af-menu button[data-af="profile"],
+html body .af-wrap .af-menu button[data-af="profile"]{order:1}
+html body #view-account .af-menu button[data-af="security"],
+html body .af-wrap .af-menu button[data-af="security"]{order:2}
+html body #view-account .af-menu button[data-af="activity"],
+html body .af-wrap .af-menu button[data-af="activity"]{order:3}
+html body #view-account .af-menu button[data-af="balance"],
+html body .af-wrap .af-menu button[data-af="balance"]{order:4}
+html body #view-account .af-menu button[data-af="password"],
+html body .af-wrap .af-menu button[data-af="password"]{order:5}
+html body #view-account .af-menu button[data-af="wheel"],
+html body .af-wrap .af-menu button[data-af="wheel"]{order:6}
+html body #view-account .af-menu button[data-af="support"],
+html body .af-wrap .af-menu button[data-af="support"]{order:7}
+html body #view-account .af-menu button[data-af="voucher"],
+html body .af-wrap .af-menu button[data-af="voucher"]{display:none!important}
+html body #view-account .af-menu button[data-af="logout"],
+html body #anhdevAccountPanel .af-menu button[data-af="logout"],
+html body .af-wrap .af-menu button[data-af="logout"]{
+ order:8;position:static!important;margin:0!important;padding:12px 16px!important;
+ background:#fff!important;background-image:none!important;color:#1f2937!important;
+ border:1px solid #dfe3e6!important;border-radius:8px!important}
+/* Right side: white horizontal cards. */
+html body #view-account .af-panel,
+html body #anhdevAccountPanel .af-panel,
+html body .aap-body .af-panel,
+html body .af-wrap .af-panel{
+ background:#fff!important;background-image:none!important;color:#1f2937!important;
+ border:1px solid #e3e7ea!important;border-radius:10px!important;
+ padding:22px 24px!important;min-width:0!important;max-width:100%!important;
+ box-shadow:0 1px 3px rgba(17,24,39,.04)!important;box-sizing:border-box!important}
+html body #view-account .aw-card,html body #view-account .ale-card,
+html body #anhdevAccountPanel .aw-card,html body #anhdevAccountPanel .ale-card,
+html body .af-wrap .aw-card,html body .af-wrap .ale-card{
+ background:#fff!important;background-image:none!important;color:#1f2937!important;
+ border:1px solid #e3e7ea!important;border-radius:10px!important;
+ padding:22px 24px!important;margin:0 0 20px!important;
+ box-shadow:0 1px 3px rgba(17,24,39,.04)!important;box-sizing:border-box!important}
+html body #view-account .af-table,
+html body #anhdevAccountPanel .af-table,
+html body .af-wrap .af-table{
+ width:100%!important;border-collapse:collapse!important;
+ background:#fff!important;color:#1f2937!important}
+html body #view-account .af-table th,
+html body #anhdevAccountPanel .af-table th,
+html body .af-wrap .af-table th{
+ background:#f8fafc!important;background-image:none!important;color:#374151!important;
+ border-bottom:1px solid #e5e7eb!important;padding:11px 12px!important;text-align:left!important}
+html body #view-account .af-table td,
+html body #anhdevAccountPanel .af-table td,
+html body .af-wrap .af-table td{
+ background:#fff!important;background-image:none!important;color:#1f2937!important;
+ border-bottom:1px solid #eef1f3!important;padding:10px 12px!important}
+html body #view-account .af-input,html body .af-wrap .af-input{
+ background:#fff!important;color:#1f2937!important;border:1px solid #d9dee3!important;border-radius:6px!important}
+/* Dark theme: shared surface, no navy panel, orange selected border. */
+html[data-theme="dark"] body #view-account,
+html[data-theme="dark"] body #view-account .af-wrap,
+html[data-theme="dark"] body .af-wrap .af-menu{
+ background:var(--ad-bg,#090d0c)!important;color:var(--ad-ink,#f2f6f4)!important}
+html[data-theme="dark"] body #view-account .af-menu button,
+html[data-theme="dark"] body .af-wrap .af-menu button,
+html[data-theme="dark"] body #view-account .af-panel,
+html[data-theme="dark"] body .af-wrap .af-panel,
+html[data-theme="dark"] body #view-account .aw-card,
+html[data-theme="dark"] body .af-wrap .aw-card,
+html[data-theme="dark"] body #view-account .af-table td,
+html[data-theme="dark"] body .af-wrap .af-table td{
+ background:var(--ad-surface,#111917)!important;color:var(--ad-ink,#f2f6f4)!important;
+ border-color:var(--ad-line,rgba(52,211,153,.24))!important}
+html[data-theme="dark"] body #view-account .af-menu button.on,
+html[data-theme="dark"] body .af-wrap .af-menu button.on{
+ background:var(--ad-surface,#111917)!important;color:var(--ad-ink,#f2f6f4)!important;
+ border-color:#f0a13c!important;box-shadow:inset 0 0 0 1px #f0a13c!important}
+html[data-theme="dark"] body #view-account .af-menu .af-icon,
+html[data-theme="dark"] body .af-wrap .af-menu .af-icon{color:var(--ad-muted,#a8bab2)!important}
+html[data-theme="dark"] body #view-account .af-menu button.on .af-icon,
+html[data-theme="dark"] body .af-wrap .af-menu button.on .af-icon{color:#f0a13c!important}
+html[data-theme="dark"] body #view-account .af-table th,
+html[data-theme="dark"] body .af-wrap .af-table th{
+ background:var(--ad-elevated,#182320)!important;color:var(--ad-ink,#f2f6f4)!important}
+@media(max-width:820px){
+ html body #view-account .af-account-layout,
+ html body #anhdevAccountPanel .af-account-layout,
+ html body .aap-body .af-account-layout{display:block!important}
+ html body #view-account .af-menu,html body #view-account .af-menu[hidden],
+ html body #anhdevAccountPanel .af-menu,html body .af-wrap .af-menu,html body .af-wrap .af-menu[hidden]{
+  position:static!important;display:grid!important;grid-template-columns:1fr 1fr!important;
+  width:100%!important;gap:10px!important;margin:0 0 18px!important}
+ html body #view-account .af-menu button,html body .af-wrap .af-menu button{
+  min-height:50px!important;padding:10px 12px!important;font-size:14px!important;white-space:normal!important}
+ html body #view-account .af-menu button[data-af="logout"],
+ html body .af-wrap .af-menu button[data-af="logout"]{grid-column:1/-1!important}
+ html body #view-account .af-panel,html body .af-wrap .af-panel,
+ html body #view-account .aw-card,html body .af-wrap .aw-card{padding:18px 16px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ html body #view-account .af-menu button,html body .af-wrap .af-menu button{transition:none!important}}

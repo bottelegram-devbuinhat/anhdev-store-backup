@@ -67,22 +67,27 @@ async function depDetail(code){
  }catch(e){clr(o);o.appendChild(ce("p","err",e.message));}
 }
 async function loadOrders(){
- if(!T)return;var o=el("ordOut");skel("ordOut",3);
+ if(!T)return;var o=el("ordOut");if(!o.querySelector("table"))skel("ordOut",3);
  try{
   var d=await api("/api/admin/orders"+qs({q:v("ordQ"),status:v("ordStatus"),check_status:v("ordCheck"),
    type:v("ordType"),from:v("ordFrom"),to:v("ordTo"),min_amount:v("ordMin"),max_amount:v("ordMax"),
    page:state.ord,page_size:25}),{noCache:true});
-  clr(o);o.appendChild(ce("p","note","Tổng "+fmt(d.totals.count)+" đơn · "+money(d.totals.amount)+" · hoàn tiền "+fmt(d.totals.refunded)));
-  if(!d.items.length){o.appendChild(emptyBox("Không có đơn khớp bộ lọc."));return;}
+  clr(o);o.appendChild(ce("p","ao-summary","Tổng "+fmt(d.totals.count)+" đơn · "+money(d.totals.amount)+" · hoàn tiền "+fmt(d.totals.refunded)));
+  if(!d.items.length){o.appendChild(emptyBox("Không có đơn khớp bộ lọc. Thử xoá bộ lọc rồi tải lại."));
+   var cf=ce("button","btn btn-secondary","Xoá bộ lọc");cf.type="button";
+   cf.onclick=function(){["ordQ","ordStatus","ordCheck","ordType","ordFrom","ordTo","ordMin","ordMax"].forEach(function(i){var n=el(i);if(n)n.value="";});state.ord=1;loadOrders();};
+   o.appendChild(cf);return;}
   o.appendChild(tbl([{t:"Đơn"},{t:"Mã acc"},{t:"Người mua"},{t:"Số tiền"},{t:"Trạng thái"},{t:"Check"},{t:"Hoàn"},{t:"Thời gian"},{t:""}],
    d.items.map(function(x){
-    var b=ce("button","btn btn-secondary btn-sm","Chi tiết");b.type="button";b.onclick=function(){orderDetail(x.id);};
+    var b=ce("button","btn btn-secondary btn-sm","Chi tiết");b.type="button";
+    b.setAttribute("aria-label","Xem chi tiết đơn #"+x.id+" "+(x.code||""));b.onclick=function(){orderDetail(x.id);};
+    var st={delivered:["Đã giao","success"],refunded:["Hoàn tiền","danger"],cancelled:["Đã hủy","gray"],pending:["Đang chờ","warning"]}[x.status]||[x.status||"—","gray"];
     return [{t:"#"+x.id,c:"mono"},{e:codeCell(x.code),c:"code"},{t:(x.buyer||"—")+" (#"+x.user_id+")"},
-     {t:money(x.amount),c:"mono"},{t:x.status+(x.combo_name?" · "+x.combo_name:"")},
+     {t:money(x.amount),c:"mono"},{e:badge(st[0]+(x.combo_name?" · "+x.combo_name:""),st[1])},
      {e:checkBadge(x.check_status,x)},{t:money(x.refund_amount),c:"mono"},{t:when(x.created_at),c:"mono"},{e:b,c:"act"}];
    })));
   pager(o,"ord",d,loadOrders);
- }catch(e){clr(o);o.appendChild(ce("p","err","Không tải đơn: "+e.message));}
+ }catch(e){if(o.querySelector("table")){toast("Lỗi làm mới đơn, giữ dữ liệu cũ: "+e.message,false);return;}clr(o);o.appendChild(ce("p","err","Không tải đơn: "+e.message));}
 }
 async function orderDetail(id){
  var o=el("ordDetail");clr(o);o.appendChild(ce("p","note","Đang tải đơn #"+id+"…"));

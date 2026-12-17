@@ -1,0 +1,6 @@
+/* shop-pagination-stamp-check-v1: tem gian hang luon hien + pager gon. */
+.card .badge-shop,.card .shop-stamp{display:inline-flex!important;visibility:visible!important;opacity:1!important;align-items:center}
+.shop-pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin:18px 0}
+.shop-pager .pg-nums{display:inline-flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.ord-check-btn.is-checked{opacity:.78}
+@media (max-width:640px){.shop-pager .pg-info{order:-1;width:100%;text-align:center}}

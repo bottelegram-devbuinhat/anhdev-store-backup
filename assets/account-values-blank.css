@@ -1,0 +1,11 @@
+/* account-values-blank-v1: overview values must never render invisible
+   (white/transparent on the white card) in either theme. */
+html body #view-account .apm-holder .sum-row b,
+html body #view-account #accountBody .sum-row b,
+html body #view-account .apm-holder .sum-row code{
+ color:#111827!important;opacity:1!important;visibility:visible!important;
+ text-align:right;word-break:break-word}
+html[data-theme="dark"] body #view-account .apm-holder .sum-row b,
+html[data-theme="dark"] body #view-account #accountBody .sum-row b,
+html[data-theme="dark"] body #view-account .apm-holder .sum-row code{
+ color:var(--ad-ink,#f2f6f4)!important}

@@ -4,7 +4,7 @@
 
 const A = "https://api-shoplq.duckdns.org";
 let T = "";
-window.__anhdevToken = function(){ return T; }; /* category-system-v1 */
+window.AnhDevAuth = window.__anhdevAuthClient ? window.__anhdevAuthClient(function(){ return T; }) : null; /* procurveux-auth-v1 */
 let U = null;
 let R = false;
 
