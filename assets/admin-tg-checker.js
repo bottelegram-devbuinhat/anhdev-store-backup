@@ -1,10 +1,4 @@
-/* admin-tg-checker-v1 (2026-12-15): panel "Check acc qua bot Telegram"
-   trong muc Quan ly check (#sec-checkmanage).
-   - Bot chinh @shopngocbach_checker_bot: hien dang hoi bao nhieu giay (30s)
-   - Bot phu  @aovchecker_bot: dung khi bot chinh dang hoi
-   - So luot gui, thanh cong / that bai / loi, log gan nhat
-   Panel chi doc thong ke tu /api/admin/checker-telegram/* (JWT admin qua
-   AnhDevAuth.fetch). Khong hien tk/mk o bat ky dau. */
+
 (function () {
   "use strict";
   if (window.__anhdevTgChecker) return;

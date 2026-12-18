@@ -1,6 +1,5 @@
 "use strict";
-/* A = URL API backend. T = JWT phiên (chỉ RAM, không lưu trữ). U = user đang đăng nhập.
-   R = true khi admin mở trang ở chế độ chỉ xem (read-only). */
+
 
 const A = "https://api-shoplq.duckdns.org";
 let T = "";
@@ -556,27 +555,4 @@ el("listJsonBtn").addEventListener("click", sendListJson);
 window.addEventListener("pagehide", clearToken);
 checkSession();
 
-/* Chú thích biến (QT-48):
-   A = URL API backend · T = JWT phiên (chỉ RAM) · U = user đang đăng nhập
-   R = admin xem read-only · el = lấy phần tử theo id · ce = tạo phần tử
-   clr = xóa hết con · fmt = định dạng số vi-VN · err = gán chữ lỗi
-   ic = tạo icon SVG · tbl = dựng bảng · kv = đổi cặp khóa/giá trị thành hàng
-   emptyBox = khối trạng thái rỗng · api = gọi API (trả JSON, lỗi thì throw)
-   toast = thông báo nổi · lock = khóa nút khi gửi · skel = khung xương tải
-   showRegStatus = hiện trạng thái yêu cầu mở gian hàng
-   probeRequest = dò trạng thái yêu cầu cũ qua GET /api/seller/requests/mine (404 = chưa gửi)
-   doRegister = gửi yêu cầu mở gian hàng (POST /api/seller/requests)
-   feeText = câu phí bán ("10%" / "5.000đ mỗi acc") · normMe = chuẩn hoá /api/seller/me
-   renderFee = hiện phí hiện hành · loadFee = tải phí (GET /api/seller/fee)
-   renderListings = bảng acc đang bán · renderSales = bảng lịch sử bán + phí
-   loadSeller = tải dashboard seller (GET /api/seller/me)
-   loadAdmin = admin xem read-only (ẩn form đăng acc)
-   parseChatLines = parse dòng chat thành accounts + lỗi
-   parseJsonText = parse mảng JSON thành accounts + lỗi
-   setListTab = đổi tab chế độ nhập · doListAdd = đăng acc bán (POST /api/seller/listings)
-   sendListChat/Json = gửi theo từng chế độ · a = mảng accounts · g = lỗi parse
-   d = dữ liệu JSON · e = lỗi · n = số / tên shop · s = phần tử · b = nút bấm
-   u = tên user · p = mật khẩu · m = dữ liệu đã chuẩn hoá / chế độ tab
-   st = trạng thái (pending/approved/rejected) · q = yêu cầu seller cũ
-   f = phí bán · r = 1 hàng bảng / 1 acc parse · v = 1 bản ghi · w = khung chứa
-   t = phần tử bảng · y = tbody / tổng lỗi · x = lỗi parse · z = bộ 3 tab */
+

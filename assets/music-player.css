@@ -1,12 +1,4 @@
-/* ============================================================================
-   Music player — thanh phat nhac noi (floating bar, goc duoi trai)
-   ----------------------------------------------------------------------------
-   Vi tri: desktop nam TREN dock giua (dock cao ~60px, cach day 16px) de
-   khong che nhau; mobile nam TREN bottom-nav (cao ~64px + safe-area).
-   Co the thu gon thanh nut tron (FAB) de khong che noi dung.
-   Mau/bo dung token san co cua store (Neon Aurora) nen tu doi theo theme
-   sang/toi. Animation chi transform + opacity.
-   ============================================================================ */
+
 .mp{
   position:fixed; left:16px; bottom:88px; z-index:46;
   width:min(420px, calc(100vw - 32px));

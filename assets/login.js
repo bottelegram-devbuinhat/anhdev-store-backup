@@ -176,9 +176,7 @@
     N("Quên mật khẩu? Mở bot @devbn_bot và nhắn cho admin để được đặt lại mật khẩu.", "info");
   });
 
-  /* Dang nhap Telegram THAT (Telegram Login Widget goi ham nay).
-     Luu phien dung dinh dang cua store (key "anhdev_user", co telegram_id)
-     de index.html/app.js khoi phuc phien; xoa token web nhu app.js. */
+  
   window.onTelegramAuth = function (a) {
     if (!a || !a.id) return;
     var n = [a.first_name, a.last_name].filter(Boolean).join(" ") || a.username || "Khách Telegram";
@@ -223,9 +221,7 @@
     } catch (i) {}
   });
 
-  /* Khoi phuc phien: neu da co token thi xac thuc lai roi ve cua hang.
-     "Khong ghi nho" (R = "0") + phien trinh duyet moi -> xoa token.
-     Chi xoa token khi /me tra 401/403; loi mang thi giu token. */
+  
   (function () {
     try { if (new URLSearchParams(location.search).get("manual") === "1") return; } catch (i) {}
     var m = false;
@@ -244,20 +240,4 @@
   })();
 })();
 
-/* ==========================================================================
-   Chú thích biến (QT-48) — biến 1 chữ cái cho logic nội bộ:
-   A: API_BASE_URL (backend Render) | B: busy, dang gui (chong double-submit)
-   C: ham xoa notice | D: ham dat trang thai busy | E: ham lay thong bao loi
-   F: ham goi API JSON (fetch + timeout 60s) | G: ham xu ly sau khi auth xong
-   H: ham chuyen ve index.html | K: ham xoa token web | M: mode ("login"/"register")
-   N: ham hien notice | R: key localStorage "anhdev_web_remember"
-   S: ham luu phien (token + co ghi nho) | T: key token web (localStorage neu ghi nho / sessionStorage neu khong)
-   U: key localStorage "anhdev_user" (phien Telegram) | V: ham kiem tra form
-   Y: ham hien loi chao + chuyen trang | c: o xac nhan mat khau
-   f: form | g: nhom o xac nhan | l: nhan nut gui | o: o notice
-   p: o mat khau | r: checkbox ghi nho | s: nut gui | u: o ten dang nhap
-   v: khoi tuy chon dang nhap | w: vong xoay mini 14px | z: danh sach tab
-   Bien cuc bo trong ham (a, b, d, e, g, h, i, j, k, m, n, q, t, x, y):
-   dung lai theo pham vi ham — xem chu thich tai cho trong code.
-   Mat khau KHONG bao gio luu vao localStorage/sessionStorage.
-   ========================================================================== */
+

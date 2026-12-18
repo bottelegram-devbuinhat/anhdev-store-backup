@@ -1,6 +1,4 @@
-/* Module 1: single token-storage policy for store + login.
-   Remembered non-admin: localStorage (3 days, JWT expiry still enforced).
-   Admin / not remembered: sessionStorage only. Network errors never clear. */
+
 (function (root) {
   "use strict";
   var T = "anhdev_web_token", R = "anhdev_web_remember";

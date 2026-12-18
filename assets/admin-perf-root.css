@@ -1,8 +1,4 @@
-/* admin-perf-root-v1: external critical CSS.
-   admin.html CSP is style-src 'self' (no 'unsafe-inline'), so the inline
-   <style> blocks injected by hide-before-login / login-click-fix payloads
-   were BLOCKED by the browser. These rules live in a same-origin file so
-   they actually apply: login first, clickable, admin hidden pre-auth. */
+
 body:not(.admin-authed) main>*:not(#loginSec),
 body:not(.admin-authed) .sidebar,
 body:not(.admin-authed) .sidebar-overlay,

@@ -1,5 +1,5 @@
 
-/* procurveux-v1 tokens/layout/a11y/dark/notif/chat */
+
 :root{--pc-bg:#f7f3e8;--pc-surface:#fffdf7;--pc-elev:#fff;--pc-text:#1d2b24;--pc-muted:#52635a;--pc-border:#d8cfb8;--pc-input:#fff;--pc-focus:#b8860b;--pc-primary:#0c4a3b;--pc-primary-text:#fff;--pc-gold:#c9a227;--pc-danger:#b42318;--pc-radius:14px;--pc-body:15px;--pc-caption:12.5px;--pc-bottom:76px}
 html[data-theme="dark"],body.dark{--pc-bg:#0b1512;--pc-surface:#12211b;--pc-elev:#182b23;--pc-text:#eef6f0;--pc-muted:#b9c9bf;--pc-border:#335044;--pc-input:#0f1d17;--pc-focus:#f5b942;--pc-primary:#177a5c}
 body{font-size:var(--pc-body);padding-bottom:calc(var(--pc-bottom) + env(safe-area-inset-bottom,0px));scroll-padding-bottom:calc(var(--pc-bottom) + 16px)}

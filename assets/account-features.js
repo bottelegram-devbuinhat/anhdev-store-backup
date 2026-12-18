@@ -1,6 +1,6 @@
 (function(){"use strict";
 var API=(window.ANHDEV_BACKEND_URL||"https://api-shoplq.duckdns.org").replace(/\/$/,"");
-function token(){try{if(window.AnhDevAuth&&window.AnhDevAuth.hasSession&&window.AnhDevAuth.hasSession())return"session";return sessionStorage.getItem("anhdev_web_token")||localStorage.getItem("anhdev_web_token")||""}catch(e){return""}} /* admin-bell-token-v1 admin-auth-bridge-fix-v1 */
+function token(){try{if(window.AnhDevAuth&&window.AnhDevAuth.hasSession&&window.AnhDevAuth.hasSession())return"session";return sessionStorage.getItem("anhdev_web_token")||localStorage.getItem("anhdev_web_token")||""}catch(e){return""}} 
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function money(n){return Number(n||0).toLocaleString("vi-VN")+"đ"}
 function api(p,o){o=o||{};var h={"Content-Type":"application/json"};var _tk=token();if(_tk&&_tk!=="session")h.Authorization="Bearer "+_tk;

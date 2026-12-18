@@ -6,21 +6,10 @@
 <!-- End Google Tag Manager -->
 
     <meta charset="utf-8" />
-    <!-- Content Security Policy: chi cho phep tai nguyen trang thuc su dung.
-         style-src giu 'unsafe-inline' vi trang co <style> noi tuyen + nhieu style="..."
-         (doi het sang file rieng la refactor lon, de vo giao dien). script-src KHONG co
-         'unsafe-inline' vi script chinh da doi sang assets/app.js?v=20261215-infoshuffle1"onTelegramAuth(user)" thanh ham bang eval()
-         (ham __parseFunction trong file widget) — khong co 'unsafe-eval' thi
-         widget nem Uncaught EvalError ngay khi tai trang va nut dang nhap
-         Telegram khong bao gio hien. Khong co code nao khac cua store dung
-         eval (da grep: app.js / animations.js / admin-random-search.js = 0).
-         frame-ancestors KHONG de trong <meta> vi trinh duyet bo qua directive
-         nay o meta (chi co tac dung qua HTTP header) va log warning console.
-         [DOI-DOMAIN-BACKEND] Khi da dien API_BASE_URL trong assets/app.js?v=20261213-pagecheck1"Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-eval' https://telegram.org https://cdn.jsdelivr.net https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://api-shoplq.duckdns.org https://img.vietqr.io https://t.me https://cdn.telegram.org https://www.googletagmanager.com https://*.google-analytics.com; media-src 'self' https://api-shoplq.duckdns.org; connect-src 'self' https://anhdev-balance.nhatdz2k011.workers.dev https://api-shoplq.duckdns.org https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; frame-src https://oauth.telegram.org https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
-    <!-- Frame-buster chong clickjacking: chay dau tien, file rieng de khong vi pham CSP (script-src khong co 'unsafe-inline'). -->
-    <script src="assets/frame-buster.js"></script>
+    
+    <script src="assets/page-boot.js"></script>
     <script src="assets/server-time-vn.js?v=20261215-srvtime1"></script><!-- server-time-vn-v1 -->
-    <script src="assets/maintenance-redirect.js?v=20261217-maintfullscreen1"></script>
+    <script src="assets/maintenance-redirect.js?v=20261218-maintfullscreen2"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark light" />
     <link rel="icon" href="data:," />
@@ -1010,9 +999,7 @@
           <button id="tabRegister" data-i18n="authRegTab">Đăng ký</button>
         </div>
         <div class="form-err" id="authErr"></div>
-        <!-- Đăng nhập / Tạo tài khoản web (tên đăng nhập + mật khẩu) qua backend VPS.
-             Backend (Flask) băm mật khẩu bằng bcrypt và cấp JWT + HttpOnly cookie;
-             xem API_BASE_URL trong assets/app.js?v=20261213-pagecheck1"chưa cấu hình", không tạo tài khoản ảo. -->
+        
         <form id="authForm" novalidate>
           <!-- Uiverse glitch card header (Phase 1): chi trang tri, form + ID giu nguyen -->
           <div class="uiv-glitch-head">
@@ -1141,8 +1128,7 @@
 
     <div class="toast-container" id="toastContainer" role="status" aria-live="polite"></div>
 
-    <!-- GSAP 3 + Lenis + canvas-confetti (CDN, pinned, crossorigin) — PART 3.
-         Da whitelist https://cdn.jsdelivr.net trong CSP (script-src) o tren. -->
+    
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" integrity="sha384-O55L/6rhHr9CFvrxqv5luxOCcmVaBmETbZbJDP+Do8T0pztTACsFBD/IXCNkj7DV" crossorigin="anonymous" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" integrity="sha384-sPwMflxqfAN+Q5mvlkLmHiX3PORGbZSXHiSGPTXT9VHCD/AB+b+r+vJWsqprv+7k" crossorigin="anonymous" defer></script>

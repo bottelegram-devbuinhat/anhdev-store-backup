@@ -1,12 +1,5 @@
 /* ==== admin.css ==== */
-/*
-  AnhDev Admin — giao diện mô phỏng TailAdmin Free (MIT License)
-  https://github.com/TailAdmin/tailadmin-free-tailwind-dashboard-template
-  CSS tĩnh tự viết theo bố cục/màu của template (sidebar, header,
-  stat cards, bảng, badge, dark mode), không dùng Tailwind/Alpine runtime.
-  Token cũ (--bg-*, --text-*, --accent-*, --status-*) được giữ tên để
-  seller.html/seller.css dùng chung không vỡ.
-*/
+
 @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700;800&display=swap');
 
 :root{
@@ -360,9 +353,7 @@ footer .container{padding-top:var(--space-5);padding-bottom:var(--space-5);color
   .top-search{min-width:0}
 }
 
-/* ---------- Doanh thu + Don thu cong (Gaming Dark, chi 2 muc nay) ----------
-   Accent neon violet -> cyan tren nen TailAdmin; mau chu/nen lay tu token
-   chung nen dung duoc ca sang lan toi. */
+
 .rev-sec,.man-sec{--rev-violet:#8B5CF6;--rev-cyan:#22D3EE;scroll-margin-top:88px;overflow:hidden}
 .rev-sec::before,.man-sec::before{
   content:"";position:absolute;inset:0 0 auto 0;height:3px;
@@ -463,9 +454,7 @@ footer .container{padding-top:var(--space-5);padding-bottom:var(--space-5);color
 .maint-switch input:disabled + .maint-track{opacity:0.55}
 .maint-switch-label{font-size:0.875rem;font-weight:600;color:var(--text-primary)}
 
-/* ---------- UX bo sung: collapse, xuat CSV, chart phu, tim chuc nang ----------
-   Mau chu/nen lay tu token chung (sang + toi deu dung); accent neon
-   violet/cyan chi cho chart + highlight. */
+
 .card.section-gap{scroll-margin-top:88px}
 .collapse-btn{
   display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;flex:none;

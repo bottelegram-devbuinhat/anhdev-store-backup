@@ -1,10 +1,4 @@
-/* admin-load-flash-v1: no section flash on admin load.
-   Loaded in <head> (external file, CSP style-src 'self') so these rules
-   apply before first paint: every admin section starts hidden, only the
-   active one (set by admin-load-flash.js from the URL hash) is shown.
-   Previously all ~25 sections rendered stacked, then lazy payloads wrapped
-   tables in scroll frames seconds later -> flash + layout jump, and
-   content-visibility could leave some info blank. */
+
 #dashSec>section[id^="sec-"],
 main.content>section[id^="sec-"]{display:none!important}
 #dashSec>section[id^="sec-"].alf-active,

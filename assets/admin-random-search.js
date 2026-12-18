@@ -1,24 +1,4 @@
-/* ============================================================================
-   AnhDev Store — ADMIN: tìm kiếm skin Acc Random (chỉ role === "admin")
-   ----------------------------------------------------------------------------
-   File module riêng, CHỈ được nạp bằng dynamic import từ assets/app.js khi
-   /api/auth/me xác nhận role === "admin". Tài khoản thường / chưa đăng nhập
-   không bao giờ tải file này, không gọi API /api/admin/*, không thấy badge
-   hay toggle admin.
 
-   BẢO MẬT:
-   - Dữ liệu skin thật CHỈ đến qua GET /api/admin/random-search (hoặc
-     /api/admin/random-index) kèm header Authorization: Bearer <JWT> — server
-     tự kiểm tra role=admin (403 nếu không phải admin).
-   - KHÔNG hardcode bất kỳ dữ liệu skin thật, token hay mật khẩu nào ở đây.
-   - KHÔNG lưu dữ liệu Random vào localStorage / IndexedDB / cookie — chỉ
-     giữ trong biến RAM của module (results). cleanupAdminRandomSearch()
-     (gọi khi đăng xuất) gán results = null và gỡ toàn bộ DOM admin.
-   - Mọi chuỗi từ API đều qua esc() trước khi chèn vào DOM (chống XSS).
-   - Module không import file nào khác; mọi thứ cần dùng đều nhận qua ctx.
-   - File này là ES module (export). Test jsdom nạp bằng cách strip từ khóa
-     `export` (xem tests/test-admin-frontend.js) vì Node không coi .js là ESM.
-   ============================================================================ */
 
 var ctx = null;
 var initialized = false;

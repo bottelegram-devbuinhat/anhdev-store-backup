@@ -1,8 +1,4 @@
-/* maintenance-fullscreen-v1
-   Main domain, maintenance ON: full-screen page, countdown, go to backup.
-   Backup: welcome page on arrival, then a prominent banner while shopping;
-   maintenance OFF: full-screen page, countdown back to main.
-   Admin/login/seller pages are never redirected; a verified admin may stay. */
+/* maintenance-fullscreen-v2 */
 (function () {
   'use strict';
   var API = 'https://api-shoplq.duckdns.org';
@@ -17,7 +13,6 @@
   var pollTimer = null;
   var countTimer = null;
   var overlay = null;
-  var banner = null;
   var shownState = null;
   var paused = false;
   var prevOverflow = '';
@@ -53,9 +48,7 @@
   function hideAll() {
     stopCountdown();
     if (overlay && overlay.parentNode) overlay.parentNode.removeChild(overlay);
-    if (banner && banner.parentNode) banner.parentNode.removeChild(banner);
     overlay = null;
-    banner = null;
     shownState = null;
     paused = false;
     if (document.body) document.body.style.overflow = prevOverflow;
@@ -122,6 +115,8 @@
     var ringNum = null;
     var ringCircle = null;
     var barFill = null;
+    var cdDeadline = 0;
+    var cdPausedLeft = null;
     var CIRC = 2 * Math.PI * 34;
     if (opts.seconds && opts.onDone) {
       var ringWrap = el('div', 'position:relative;width:88px;height:88px;margin:20px auto 4px');
@@ -129,7 +124,7 @@
       svg.innerHTML = '<svg viewBox="0 0 84 84" aria-hidden="true" style="width:88px;height:88px;transform:rotate(-90deg)">' +
         '<circle cx="42" cy="42" r="34" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="7"/>' +
         '<circle class="anhdev-ring" cx="42" cy="42" r="34" fill="none" stroke="#f5d67b" ' +
-        'stroke-width="7" stroke-linecap="round" stroke-dasharray="' + CIRC.toFixed(1) + '" ' +
+        'stroke-width="7" stroke-linecap="round" stroke-dasharray="' + CIRC.toFixed(1) + ' ' + CIRC.toFixed(1) + '" ' +
         'stroke-dashoffset="0"/></svg>';
       ringWrap.appendChild(svg);
       ringNum = el('div', 'position:absolute;inset:0;display:flex;align-items:center;' +
@@ -161,6 +156,11 @@
       stay.onclick = function () {
         if (opts.seconds && opts.onDone) {
           paused = !paused;
+          if (paused) cdPausedLeft = Math.max(0, cdDeadline - Date.now());
+          else if (cdPausedLeft !== null) {
+            cdDeadline = Date.now() + cdPausedLeft;
+            cdPausedLeft = null;
+          }
           stay.textContent = paused ? 'Tiếp tục đếm ngược' : opts.stayText;
           note.textContent = paused
             ? 'Đã tạm dừng. Bấm “Tiếp tục đếm ngược” khi bạn sẵn sàng.'
@@ -192,62 +192,32 @@
 
     if (opts.seconds && opts.onDone) {
       var totalMs = opts.seconds * 1000;
-      var elapsed = 0;
       var circleNode = null;
       /* The ring circle lives inside the svg markup above. */
       if (ringCircle && ringCircle.querySelector) {
         circleNode = ringCircle.querySelector('.anhdev-ring');
       }
+      var renderCountdown = function (leftMs) {
+        var frac = Math.max(0, Math.min(1, leftMs / totalMs));
+        if (ringNum) ringNum.textContent = String(Math.ceil(leftMs / 1000));
+        if (barFill) barFill.style.width = (frac * 100) + '%';
+        if (circleNode) {
+          circleNode.setAttribute('stroke-dasharray',
+            (CIRC * frac).toFixed(1) + ' ' + CIRC.toFixed(1));
+          circleNode.setAttribute('stroke-dashoffset', '0');
+        }
+      };
+      cdDeadline = Date.now() + totalMs;
+      renderCountdown(totalMs);
       countTimer = setInterval(function () {
         if (paused || redirecting) return;
-        elapsed += 100;
-        var leftMs = Math.max(0, totalMs - elapsed);
-        if (ringNum) ringNum.textContent = String(Math.ceil(leftMs / 1000));
-        if (barFill) barFill.style.width = (leftMs / totalMs * 100) + '%';
-        if (circleNode) {
-          circleNode.setAttribute('stroke-dashoffset',
-            String((CIRC * (1 - leftMs / totalMs)).toFixed(1)));
-        }
+        var leftMs = Math.max(0, cdDeadline - Date.now());
+        renderCountdown(leftMs);
         if (leftMs <= 0) { stopCountdown(); opts.onDone(); }
       }, 100);
     }
   }
 
-  function showBanner() {
-    if (shownState === 'backup-on' && banner) return;
-    if (sessionGet('anhdev_backup_banner_closed')) { hideAll(); shownState = 'backup-on'; return; }
-    hideAll();
-    shownState = 'backup-on';
-    banner = el('div', 'position:sticky;top:0;left:0;right:0;width:100%;' +
-      'z-index:2147483646;display:flex;align-items:center;justify-content:center;' +
-      'gap:12px;flex-wrap:wrap;box-sizing:border-box;text-align:center;' +
-      'background:linear-gradient(90deg,#064e3b,#047857 55%,#065f46);color:#fef3c7;' +
-      'font:600 18px/1.5 system-ui,sans-serif;padding:20px 16px;' +
-      'border-bottom:3px solid #d4af37;box-shadow:0 6px 24px rgba(0,0,0,.4)');
-    banner.id = 'anhdev-maintenance-redirect-banner';
-    banner.setAttribute('role', 'alert');
-    banner.appendChild(el('strong', 'font-size:21px;font-weight:800;color:#fff',
-      'Web chính đang bảo trì'));
-    banner.appendChild(el('span', null,
-      'Bạn đang dùng web dự phòng AnhDev Store — vẫn mua bình thường.'));
-    var back = el('a', 'color:#064e3b;background:linear-gradient(180deg,#ffe9a8,#d4af37);' +
-      'text-decoration:none;font-weight:800;padding:8px 18px;border-radius:999px',
-      'Về shop chính');
-    back.href = MAIN;
-    banner.appendChild(back);
-    var close = el('button', 'color:#fef3c7;background:transparent;border:0;' +
-      'font-size:22px;font-weight:800;cursor:pointer;padding:4px 10px', '×');
-    close.setAttribute('aria-label', 'Đóng thông báo');
-    close.onclick = function () {
-      sessionSet('anhdev_backup_banner_closed');
-      hideAll();
-      shownState = 'backup-on';
-    };
-    banner.appendChild(close);
-    var host = document.body || document.documentElement;
-    if (host.firstChild) host.insertBefore(banner, host.firstChild);
-    else host.appendChild(banner);
-  }
 
   function storedToken() {
     try {
@@ -325,8 +295,7 @@
             from: 'Web chính', to: 'Web dự phòng',
             seconds: 3, onDone: goBackup,
             primaryText: 'Chuyển ngay', primaryHref: BACKUP + (location.hash || ''),
-            stayText: 'Ở lại',
-            footText: 'Đăng nhập quản trị', footHref: '/admin.html'
+            stayText: 'Ở lại'
           });
           return true;
         }
@@ -352,13 +321,14 @@
             onPrimary: function () {
               sessionSet('anhdev_backup_welcomed');
               hideAll();
-              showBanner();
+              shownState = 'backup-on';
             },
             stayText: null,
             footText: 'Về shop chính', footHref: MAIN
           });
-        } else {
-          showBanner();
+        } else if (shownState !== 'backup-on') {
+          hideAll();
+          shownState = 'backup-on';
         }
         return false;
       }

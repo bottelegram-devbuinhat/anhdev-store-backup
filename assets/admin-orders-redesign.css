@@ -1,6 +1,4 @@
-/* admin-orders-redesign-v1 (ProCurveUX): visual/UX only.
-   Shared admin/seller tokens on top of color-consistency --ad-* palette
-   (deep emerald + warm gold). No API/behaviour change. */
+
 :root{
  --ao-primary:var(--ad-primary,#0c4a3b);--ao-primary-hover:var(--ad-primary-hover,#08352a);
  --ao-on-primary:var(--ad-on-primary,#fff);--ao-ink:var(--ad-ink,#121e1a);

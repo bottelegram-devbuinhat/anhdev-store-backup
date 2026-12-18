@@ -1,39 +1,4 @@
-/* ============================================================================
-   CheckLoading — man hinh cho kiem tra ban acc, dung trong store (modal).
-   ----------------------------------------------------------------------------
-   Lay tu loading.html goc (files/check-ban/loading.html: cung 4 buoc, cung
-   contract JSON GET /api/check/progress?code=, cung cach poll 1s/lan),
-   chuyen sang dang modal trong trang de giu nguyen phien mua (tk|mk chi nam
-   trong RAM — mo sang trang khac la mat). Theme: CSS dung bien cua store
-   (check-loading.css) nen tu theo sang/toi, khong can JS theme o day.
 
-   Cach dung (app.js):
-     CheckLoading.shouldAutoCheck(p)     // true neu mua acc co thong tin
-     CheckLoading.probeCheck(code)       // thu poll 1 lan: co check dang
-                                         // chay khong? 404 = khong co check
-     CheckLoading.open({ code, mode, onSkip, onDone, onTimeout, timeoutMs })
-     CheckLoading.startManualCheck(code, token) // POST
-                                         // /api/shop/orders/<code>/check-ban
-                                         // (check thu cong cho acc random,
-                                         // chi xem)
-     CheckLoading.close()
-
-   mode "buy": mua acc co thong tin — ket qua ban = backend da hoan tien +
-   xoa acc (frontend chi hien thi, khong tu hoan tien). nut "Bo qua" hoac
-   dong modal giua chung = xem acc ngay (onSkip).
-   mode "manual": bam nut "Kiem tra ban" o don random — chi xem ket qua,
-   KHONG hoan tien, KHONG xoa acc. Dong modal giua chung chi dung poll.
-
-   Backend can co (xem files/check-ban/PROGRESS_CONTRACT.md):
-     GET  /api/check/progress?code=LQxxxx -> {step,percent,message,status,
-                                              code,result?,account_url?,shop_url?}
-     POST /api/shop/orders/<code>/check-ban (JWT chu don, 5/gio) -> 202
-          pending | 409 check_in_progress (van mo modal poll tiep) |
-          409 order_refunded | 429 rate_limited | 503 checker_disabled |
-          404 order_not_found
-   Neu backend chua co endpoint manual, startManualCheck tra
-   {started:false} va app.js bao "khong kiem tra duoc luc nay", khong mo modal.
-   ========================================================================== */
 (function () {
   "use strict";
 
@@ -232,14 +197,7 @@
     });
   }
 
-  /* Bat dau 1 lan check thu cong (acc random): POST
-     /api/shop/orders/<code>/check-ban (JWT chu don, kem header
-     Authorization — token truyen tu app.js, khong doc sessionStorage
-     o day). Backend tra 202 nhan viec, 409 check_in_progress la da co
-     check dang chay cho code nay roi (van mo modal poll tiep).
-     Moi truong hop khac = khong bat dau duoc (kem reason de app.js
-     bao dung loi: rate_limited / checker_disabled / refunded /
-     not_found). */
+  
   function startManualCheck(code, token) {
     var ctrl = null, timer = null;
     try {

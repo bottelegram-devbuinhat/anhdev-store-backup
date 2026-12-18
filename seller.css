@@ -1,4 +1,4 @@
-/* AnhDev Seller — style riêng cho seller.html (dùng chung token admin.css). */
+
 .shop-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .shop-head h2{overflow-wrap:anywhere}
 .status-pill{display:inline-flex;align-items:center;font-family:var(--font-mono);font-size:0.8125rem;font-weight:600;border-radius:var(--radius-full);padding:6px 14px;border:1px solid var(--border-strong);color:var(--text-secondary);white-space:nowrap}

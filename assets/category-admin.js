@@ -76,7 +76,7 @@
   }
 
   /* ---- scoped styles (emerald / champagne gold) ---- */
-  /* styles: assets/category-admin.css (CSP-safe external stylesheet) */
+  
   
 
   var box = document.createElement("section");
@@ -249,7 +249,7 @@
     });
   }
 
-  /* lastToken state declared above */
+  
   function setControls(on) {
     box.querySelectorAll("#catName,#catOrder,#catAdd,#catAssignSel," +
       "#catCodes,#catComboIds,#catAssign").forEach(function (el) {

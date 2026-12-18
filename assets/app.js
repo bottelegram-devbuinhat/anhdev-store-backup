@@ -10,19 +10,7 @@
      (vd "https://t.me/ten_admin"). Mặc định trỏ về admin @koka113. */
   var ADMIN_SUPPORT_URL = "https://t.me/koka113"; /* contact-admin-fix-v1 */
 
-  /* ===== BACKEND VPS — TÀI KHOẢN WEB + NẠP THẺ CÀO (Flask) =====
-     Để trống "" = chưa cấu hình: form nạp thẻ qua máy chủ + đăng nhập TK/MK
-     sẽ báo "chưa cấu hình backend", còn đăng nhập Telegram + các luồng demo
-     vẫn chạy bình thường.
-     KHI ĐÃ ĐIỀN: nhớ thêm domain này vào connect-src của CSP trong
-     index.html (meta Content-Security-Policy — tìm dòng có ghi chú
-     "DOI-DOMAIN-BACKEND") — nếu không trình duyệt sẽ chặn fetch tới backend.
-     TUYỆT ĐỐI KHÔNG điền PARTNER_ID / PARTNER_KEY / JWT_SECRET vào file này
-     — chúng chỉ nằm trong file .env trên VPS. Frontend không bao giờ gọi
-     thẳng cổng gạch thẻ (TheSieuRe): mọi thẻ cào đi qua backend, backend
-     mới ký sign = md5(partnerKey + code + serial) và gọi cổng thẻ.
-     API số dư / nạp tiền qua Cloudflare Worker là API_BASE riêng
-     (đừng nhầm với API_BASE_URL này). */
+  
   var API_BASE_URL = "https://api-shoplq.duckdns.org";
   window.ANHDEV_BACKEND_URL = API_BASE_URL;
   /* server-time-vn-v1: gio host doi VN, khong lay dong ho may khach. */
@@ -524,12 +512,7 @@
     if (typeof renderCardDiscount === "function") renderCardDiscount();
     if (typeof updateCardExpected === "function") updateCardExpected();
   }
-  /* Đăng nhập Telegram THẬT — phiên chỉ sống trong tab hiện tại: ghi vào
-     sessionStorage (+ biến RAM state.user / state.tgLoginData), KHÔNG ghi
-     localStorage (localStorage tồn tại qua nhiều phiên, XSS đọc được là
-     kẻ xấu dùng lại được login_data đã ký). Đọc lần đầu vẫn chấp nhận bản
-     localStorage cũ (do bản trước / trang login ghi) để migrate một lần
-     sang sessionStorage rồi xoá bản cũ — người dùng cũ không bị văng. */
+  
   var USER_KEY = "anhdev_user";
   function readSessionOrMigrate(key){
     var ss = null, ls = null, v = null;
@@ -814,9 +797,7 @@
       + '<div class="pg-nums">' + nums + '</div>'
       + '<button class="pg-btn" data-page="' + (p + 1) + '"' + (p >= totalPages ? ' disabled' : '') + '>' + L("pgNext") + ' &rarr;</button></div>';
   }
-  /* Chèn HTML đã build vào #productArea qua DocumentFragment — 1 lần append,
-     tránh nhiều lần reflow khi render. (Chuỗi HTML vẫn build bằng cardHtml/esc
-     như cũ nên không đổi hành vi XSS-safe.) */
+  
   function setAreaHtml(area, html){
     var tmp = document.createElement("div");
     tmp.innerHTML = html;
@@ -939,7 +920,7 @@
     var a = SEARCH_ALIASES[tok];
     return a ? normText(a) : tok;
   }
-  /* Tách query thành token đã mở alias (alias nhiều từ như "triệu vân" tách tiếp). */
+  
   function expandQueryTokens(q){
     var out = [];
     normText(q).split(/\s+/).forEach(function(t){
@@ -1047,9 +1028,7 @@
       .slice(0, 6);
     SEARCH_INDEX = { phrases: phrases, popular: popular, built: true, updatedAt: SYNC.updatedAt || null };
   }
-  /* Gợi ý 6–8 cụm: (1) prefix nguyên cụm -> (2) mọi token là tiền tố của 1 từ
-     trong cụm -> (3) mọi token là chuỗi con; trong cùng hạng thì số acc nhiều
-     lên trước. Chỉ cụm có >=1 acc (mọi cụm trong index đều có >=1). */
+  
   function searchSuggestions(q){
     var nq = normText(q).trim();
     if (!nq) return { type: "popular", items: SEARCH_INDEX.popular };
@@ -1224,8 +1203,7 @@
       syncUivClearBtn();
       if (sugTimer) clearTimeout(sugTimer);
       sugTimer = setTimeout(function(){
-        /* Chế độ soi skin admin đang BẬT: query đi qua module admin (API
-           /api/admin/random-search kèm JWT), không chạy lọc thường. */
+        
         if (adminSearchMode && adminQueryHandler){
           adminQueryHandler(sugInput.value.trim());
           return;
@@ -1634,12 +1612,7 @@
       .then(function(data){ clearTimeout(timer); return data; },
             function(err){ clearTimeout(timer); throw err; });
   }
-  /* ===== GỌI BACKEND VPS (tài khoản web + nạp thẻ) =====
-     Backend trả JSON {ok, ...} hoặc {error}. Gửi kèm:
-     - Authorization: Bearer <jwt> nếu đã đăng nhập web (token lấy từ
-       /api/auth/login hoặc /api/auth/register; backend cũng set HttpOnly
-       cookie — fetch dùng credentials:"include" để cookie đi kèm).
-     - Content-Type: application/json. */
+  
   var WEB_TOKEN_KEY = "anhdev_web_token";
   var WEB_REMEMBER_KEY = "anhdev_web_remember";
   function isNetworkError(err){
@@ -3170,13 +3143,7 @@ renderShopAccounts();
     if (e.key === "Escape") $$(".modal-wrap.open").forEach(closeModal);
   });
 
-  /* ================= AUTH — TÀI KHOẢN WEB (TK/MK qua backend VPS) =================
-     Tab "Đăng nhập" / "Tạo tài khoản" gọi backend VPS (API_BASE_URL).
-     Backend băm mật khẩu bằng bcrypt, cấp JWT + HttpOnly cookie (session);
-     frontend chỉ giữ token trong sessionStorage + bộ nhớ để gửi kèm header
-     Bearer. Chưa cấu hình API_BASE_URL thì form báo rõ, không tạo
-     tài khoản ảo. Lỗi đăng nhập backend trả về luôn là thông báo chung
-     ("Sai tên đăng nhập hoặc mật khẩu") để tránh dò tài khoản. */
+  
   var authMode = "login";
   var authBusy = false;
   /* Ma gioi thieu: ?ref=CODE tu link moi -> tu dien + khoa o nhap,
@@ -3344,26 +3311,14 @@ renderShopAccounts();
         applyAdminRole(u.role || "user");
       })
       .catch(function(err){
-        /* Chi xoa token khi backend tra 401/403 (token het han/sai). Loi
-           mang/timeout (vd Render cold start bi abort sau 8s) thi GIU token
-           de lan mo sau thu khoi phuc lai, thay vi bat dang nhap lai. */
+        
         if (err && (err.status === 401 || err.status === 403)) saveWebToken(null);
         state.authRestoring = false;
         state.userRole = null; teardownAdminModule();
         refreshUserUI(); renderOrders();
       });
   }
-  /* ================= ADMIN — TÌM KIẾM SKIN ACC RANDOM (role=admin) =================
-     Chỉ tài khoản web có role === "admin" (theo /api/auth/me, JWT ký kèm role)
-     mới được nạp module assets/admin-random-search.js bằng dynamic import
-     (lazy-load). Tài khoản thường / chưa đăng nhập / token cũ không có role:
-     KHÔNG tải file module, KHÔNG gọi API /api/admin/*, KHÔNG thấy badge hay
-     toggle admin. Dữ liệu skin thật chỉ đi qua API admin kèm JWT Bearer,
-     KHÔNG lưu localStorage/IndexedDB — đăng xuất là cleanupAdminRandomSearch()
-     xoá sạch khỏi RAM + gỡ DOM. Module không import file nào khác ngoài ctx.
-     LƯU Ý: import() động chạy trong classic script ở trình duyệt hiện đại;
-     window.__adminModuleLoader chỉ là seam cho test jsdom (không có trong
-     code chạy thật — test gán loader giả trước khi eval app.js). */
+  
   var adminModule = null;         // module admin đã import (null = chưa nạp)
   var adminModulePromise = null;  // promise đang nạp (tránh import 2 lần)
   var adminSearchMode = false;    // toggle "Soi skin Acc Random" đang BẬT
@@ -3411,7 +3366,7 @@ renderShopAccounts();
       resetSearch: function(){ state.filter.q = ""; state.filter.page = 1; }
     };
   }
-  /* Áp role sau khi /api/auth/me xác nhận. Token cũ không có role -> "user". */
+  
   function applyAdminRole(role){
     state.userRole = (role === "admin") ? "admin" : "user";
     if (state.userRole !== "admin"){ teardownAdminModule(); return; }
@@ -3482,9 +3437,7 @@ renderShopAccounts();
     return false;
   }
 
-  /* Doc token web TRUOC khi khoi phuc phien Telegram: setUser(user Telegram)
-     xoa token web da luu (phien Telegram thang — xem setUser), nen doc sau
-     thi khong con token de khoi phuc phien web nua. */
+  
   var bootWebToken = loadWebToken();
   /* Telegram Mini App: tự nhận diện tài khoản Telegram */
   try {
@@ -3512,15 +3465,7 @@ renderShopAccounts();
       refreshWebBalance();
     }
   }
-  /* Khôi phục phiên tài khoản web (đã đăng nhập bằng TK/MK trước đó).
-     Token lưu ở sessionStorage; /api/auth/me xác thực lại và lấy số dư thật.
-     CHAY BAT KE da co user Telegram hay chua: truoc day khoi nay bi chan
-     boi `if (!state.user)` nen cu co phien Telegram (Mini App tu dang
-     nhap / user Telegram da luu) la token web bi bo qua — user tuong minh
-     da dang nhap web nhung state.user.web van false, canWebBuy() false
-     nen moi acc that deu roi ve modal bot. /me thanh cong thi phien web
-     thang (setUser web xoa phien Telegram da luu, nhu thiet ke cu);
-     /me that bai thi giu nguyen phien Telegram dang co. */
+  
   if (bootWebToken){ state.webToken = bootWebToken; restoreWebSession(); }
 
   /* ================= BUY FLOW ================= */
@@ -3855,9 +3800,7 @@ renderShopAccounts();
     try { localStorage.setItem(MANUAL_CHECKED_KEY, JSON.stringify(a.slice(-500))); } catch (e) {}
   }
   function openManualCheck(code){
-    /* Nut "Kiem tra ban" o don random: POST /api/shop/orders/<code>/check-ban
-       (JWT chu don) roi mo modal o che do manual — chi xem ket qua,
-       KHONG hoan tien. */
+    
     if (hasManualChecked(code)){
       toast("Đơn này đã kiểm tra ban rồi — mỗi đơn chỉ được kiểm tra 1 lần.", "warning");
       return;
@@ -4189,9 +4132,7 @@ renderShopAccounts();
           '<div class="cred-row"><span class="k">' + L("credPass") + '</span><code class="cred-val">' + CRED_MASK + '</code><button class="copy-btn" data-copy="' + esc(o.pass) + '">Copy</button></div></div>';
         eyeBtn = '<button type="button" class="ord-eye-btn" data-eye="' + i + '" aria-pressed="false" aria-label="' + esc(L("eyeShow")) + '" title="' + esc(L("eyeShow")) + '" style="margin-left:auto;background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:8px;width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none">' + EYE_SVG + '</button>';
       } else {
-        /* Don khong co tk|mk local (mua o trinh duyet/may khac): giu nhan
-           "da hien thi 1 lan" + them nut Xem lai tai khoan — goi
-           GET /api/shop/orders/<code>/credentials (JWT, chi chu don). */
+        
         cred = '<div class="cred"><div class="cred-row"><span class="k">' + L("ordRecv") + '</span><span style="font-size:13px">' +
           (o.checkStatus === "pending" ? "⏳ Đang kiểm tra ban — acc sạch mới mở tài khoản + mật khẩu."
             : o.checkStatus === "clean" ? "✓ Đã kiểm tra: acc không bị ban."
@@ -4247,13 +4188,7 @@ renderShopAccounts();
         if (code) openManualCheck(code);
       });
     });
-    /* Xem lai tk|mk cho don khong co ban local: GET /api/shop/orders/<code>/
-       credentials (JWT, chi chu don) -> luu tk|mk vao state.orders (CHỈ
-       TRONG RAM, không ghi localStorage) roi render lai de hien dang che +
-       nut mat nhu don mua trong phien. saveWebOrders() chỉ lưu metadata
-       nên lần tải lại trang sau vẫn phải bấm Xem lại để gọi API lấy lại.
-       Khoa nut trong luc goi de khong goi trung 2 lan; loi thi toast +
-       giu nguyen fallback. */
+    
     $$(".ord-reveal-btn", box).forEach(function(btn){
       btn.addEventListener("click", function(){
         if (btn.disabled) return;
@@ -4380,25 +4315,7 @@ renderShopAccounts();
     $("#accLogout").addEventListener("click", function(){ setUser(null); state.balance = 0; refreshUserUI(); toast("Đã đăng xuất.", "info"); showView("home"); });
   }
 
-  /* ĐƠN MUA ACC — cache metadata ở localStorage + đồng bộ từ backend.
-     NGUYÊN NHÂN GỐC CỦA BUG "lịch sử không lưu được gì": state.orders trước
-     đây chỉ được thêm trong bộ nhớ khi mua ngay trong phiên (completeWebBuy /
-     completePurchase) — app KHÔNG BAO GIỜ gọi GET /api/shop/orders và KHÔNG
-     lưu đơn xuống localStorage. Tải lại trang là state.orders = [] nên
-     renderOrders() hiện "Chưa có đơn hàng nào" dù backend đã lưu đơn trong
-     shop_orders. Sửa: (a) loadWebOrders() khôi phục metadata đơn web đã mua
-     từ localStorage theo từng tài khoản web; (b) refreshBackendOrders() lấy
-     đơn thật từ GET /api/shop/orders rồi gộp (đơn local có tk|mk trong RAM
-     thắng khi trùng mã); (c) completeWebBuy() lưu metadata đơn mới xuống
-     localStorage ngay sau khi mua.
-     BẢO MẬT (P1): tk|mk CHỈ nằm trong RAM của phiên mua (state.orders) —
-     KHÔNG BAO GIỜ ghi xuống localStorage. localStorage chỉ giữ metadata
-     không nhạy cảm {code, productId, productName, price, time, cat} để
-     Lịch sử còn hiện sau khi tải lại trang; muốn xem lại tk|mk thì bấm
-     "Xem lại tài khoản" để gọi GET /api/shop/orders/<code>/credentials.
-     loadWebOrders() tự chữa dữ liệu cũ: gặp bản lưu cũ còn user/pass thì
-     xoá các trường đó rồi lưu lại bản sạch; JSON hỏng thì về danh sách
-     rỗng, không throw. Đăng xuất thì xoá đơn khỏi bộ nhớ. */
+  
   var WEB_ORDERS_KEY_PREFIX = "anhdev_web_orders_";
   function webOrdersKey(){
     var u = state.user;

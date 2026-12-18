@@ -103,8 +103,7 @@
         throw new Error("no server_now_ms");
       });
     }).catch(function () {
-      /* Backend cu: lay header Date cua host phuc vu trang (same-origin
-         doc duoc; cross-origin API thi Date bi CORS an). */
+      
       if (typeof location === "undefined" ||
           /github\.io$/i.test(location.hostname || "")) return null;
       var s0 = Date.now();

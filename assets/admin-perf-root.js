@@ -76,7 +76,7 @@
     if (idx >= LAZY.length) return;
     var src = LAZY[idx++];
     var s = document.createElement("script");
-    s.src = src + (src.indexOf("?")>=0?"&":"?") + "v=20261217-badgefix1"; /* admin-bell-token-v1 admin-auth-bridge-fix-v1 admin-wheel-ui-fix-v1 admin-wheel-ui-fix-v2 */
+    s.src = src + (src.indexOf("?")>=0?"&":"?") + "v=20261217-badgefix1"; 
     s.onload = s.onerror = function () { idle(loadNext); };
     document.body.appendChild(s);
   }

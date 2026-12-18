@@ -1,5 +1,5 @@
 "use strict";
-/* A = URL API backend. T = JWT phiên admin (chỉ RAM, không lưu trữ). U = user đang đăng nhập. */
+
 
 const A = "https://api-shoplq.duckdns.org";
 let T = "";
@@ -883,9 +883,7 @@ async function doManualTransition(x, status, btn){
   }
 }
 
-/* ---------- Bảo trì shop ----------
-   GET /api/maintenance (công khai) -> {ok, maintenance, message};
-   POST /api/admin/maintenance {enabled} (JWT admin) -> cùng dạng. */
+
 function renderMaintenance(on){
   el("maintenanceToggle").checked = !!on;
   let s = el("maintenanceStatus");
@@ -1953,15 +1951,7 @@ async function saveSellerFee(){
 }
 
 
-/* ---------- Check acc (check ban) ----------
-   Backend co 2 endpoint:
-   - GET /api/check/progress?code= (cong khai): doc tien do/ket qua
-     check gan nhat cua bat ky ma acc nao; 404 no_check = chua tung
-     check, 404 not_found = khong co don/check nao cho ma nay.
-   - POST /api/admin/shop/stock/<code>/check-ban (JWT admin): chay
-     check moi cho BAT KY acc nao trong kho (con ban hay da ban),
-     toi da 5 lan/gio. Acc con trong kho ma bi ban se bi khoa khoi
-     kho; acc da ban chi xem ket qua, khong hoan tien. */
+
 
 function checkStepText(step){
   if (step === "connect_proxy") return "Kết nối proxy";
@@ -3676,59 +3666,7 @@ el("scanExportBtn").addEventListener("click", downloadScanExport);
 window.addEventListener("pagehide", clearToken);
 checkSession();
 
-/* Chú thích biến (QT-48):
-   A = URL API backend · T = JWT phiên admin (chỉ RAM) · U = user đang đăng nhập
-   el = lấy phần tử theo id · ce = tạo phần tử (thẻ, class, chữ) · clr = xóa hết con
-   fmt = định dạng số vi-VN · err = gán chữ lỗi · ic = tạo icon SVG
-   tbl = dựng bảng (tiêu đề, hàng) · kv = đổi cặp khóa/giá trị thành hàng bảng
-   emptyBox = khối trạng thái rỗng · api = gọi API (trả JSON, lỗi thì throw)
-   toast = thông báo nổi · lock = khóa nút khi gửi · skel = khung xương tải
-   r = Response fetch · d = dữ liệu JSON · e = lỗi · n = số · s = phần tử
-   b = nút bấm · u = tên user · p = mật khẩu · f = mật khẩu nhập lại · q = từ khóa tìm kiếm
-   doChangePassword = đổi mật khẩu web (POST /api/admin/users/:u/password)
-   h = headers · o = tùy chọn gọi API / phần tử đích · m = thông báo
-   t0 = thời điểm bắt đầu đo · ms = mili giây · c = mã acc · k = khóa
-   a = mảng (icon, hàng) / thead · v = 1 bản ghi · x = nút / lỗi · w = khung chứa
-   t = phần tử bảng · y = tbody · b = hàng tiêu đề · q = 1 hàng dữ liệu · g = nút Xóa
-   parseChatLines = parse dòng chat thành accounts + lỗi · parseJsonText = parse mảng JSON thành accounts + lỗi
-   doBulkAdd = gửi bulk-add (POST /api/admin/shop/stock/bulk-add) · setBulkTab = đổi tab chế độ nhập
-   loadBulkFile = đọc file .json/.txt vào textarea · sendBulkChat/Json/Txt = gửi theo từng chế độ
-   g = lỗi parse client · m = chế độ tab (chat/json/txt) · z = bộ 3 [chế độ, id tab, id pane] · i = ô file input
-   f = file đã chọn · x = nội dung file/text · y = tổng lỗi (server + parse) · c = dòng mã đã thêm
-   apiUpload = gọi API upload file multipart (chỉ gắn Bearer, không set Content-Type)
-   normMusic = chuẩn hoá danh sách nhạc (tracks/music/items/files/data, chuỗi hoặc object)
-   fmtSize = định dạng dung lượng B/KB/MB · loadMusic = tải danh sách nhạc (GET /api/music/list)
-   doMusicUpload = tải file nhạc lên (POST /api/admin/music/upload) · delMusic = xóa 1 bài nhạc (DELETE /api/admin/music/:filename)
-   usersCache = danh sach user da load (loc client-side) · usersLoaded = da tai danh sach lan nao chua
-   roleFilter = bo loc role hien tai (all/user/admin/seller) · renderUsers = ve bang user tu cache theo roleFilter
-   setRoleFilter = doi chip loc role (khong goi API) · normSellerRequests = chuan hoa list yeu cau mo gian hang
-   sellerStatusText = dich status request (pending/approved/rejected) · loadSellerRequests = tai list yeu cau (GET /api/seller/requests)
-   decideSellerRequest = duyet/tu choi yeu cau (POST /api/admin/seller/requests/:id/approve|reject)
-   feeLabel = dinh dang phi (percent % / fixed đ) · loadSellerFee = tai phi hien tai (GET /api/seller/fee)
-   saveSellerFee = luu phi moi (POST /api/admin/settings/seller-fee, chi nhan so nguyen, percent 0-100, fixed >= 0)
-   loadLoginHistory = tai lich su dang nhap (GET /api/admin/login-history, loc theo username, gio VN bang fmtTime)
-   badge/roleBadge/checkBadge = pill trang thai kieu TailAdmin · copyBtn/codeCell = nut copy ma acc
-   soldCache/soldLoaded/soldSortAsc/soldCheckMap = cache don da ban + trang thai check theo ma
-   renderSold/loadSoldCheckAll = ve bang don da ban (loc/sap xep) + tai trang thai check toan bo don
-   histCache/histLoaded/histFilter/renderLoginHistory/setHistFilter = cache + loc ket qua lich su dang nhap
-   doCheckView/doCheckRun/pollCheck/fetchCheckProgress/renderCheckResult/gotoCheck = muc Check acc
-     (GET /api/check/progress cong khai; POST /api/admin/shop/stock/:code/check-ban cho moi acc)
-   toggleTheme/setSidebar/wireScrollspy = vo giao dien TailAdmin (theme trong phien, sidebar, scrollspy)
-   isMobileSidebar/sidebarVisible/syncSidebarBtn/toggleSidebar = hamburger (desktop thu gon khong overlay, mobile drawer + X, Escape dong)
-   loadRevenue/renderRevenueChart/renderRecentOrders = muc Doanh thu (GET /api/admin/shop/revenue, bieu do SVG 6 thang)
-   loadManual/renderManual/manualActions/doManualCreate/doManualTransition = don thu cong
-     (GET/POST /api/admin/shop/manual-orders, PATCH .../:id {status}; gia trong = khong gui price, lay gia kho)
-   manualStatusBadge/sourceBadge/manualErrText = badge trang thai/nguon + dich loi backend sang tieng Viet
-   loadStockStat = tai so kho random (GET /api/admin/random-index) · refreshAfterManual = tai lai manual+revenue+sold+kho
-   NS = namespace SVG · W/H/base/top/slot/bw/cx = kich thuoc bieu do · z = bo [trang thai, nhan nut, class nut]
-   COLLAPSIBLE_SECTIONS/collapseState/setSectionCollapsed/expandSection/initCollapsible = thu gon muc dai
-     (nhac mac dinh thu gon, chi RAM; sec-stock chi thu gon ket qua #searchOut)
-   revenueCache/revenueLoaded/manualCacheAll/manualLoadedAll = cache de xuat CSV khong goi lai API
-   csvField/buildCsv/csvFilename/downloadCsv/CSV_EXPORTS/doExportCsv = xuat CSV Blob (BOM, CRLF, nhay kep doi)
-   ensureSoldData/ensureUsersData/ensureRevenueData/ensureManualData = lay du lieu xuat, thieu thi fetch endpoint cu
-   renderOrdersChart/renderStockChart/svgNode/dayLabel = chart don 14 ngay + donut kho theo loai acc
-   ADMIN_SECTIONS/normalizeSearchText/searchAdminSections/isAccountCode = tim chuc nang khong dau + ma LQxxxx
-   gsItems/gsActive/renderSearchResults/chooseSearchItem/routeStockSearch/scrollToSection = dropdown tim kiem + highlight */
+
 
 window.addEventListener("unhandledrejection",function(e){toast("Thao tác thất bại: "+((e.reason&&e.reason.message)||e.reason||"lỗi không rõ"),false);});
 window.addEventListener("error",function(e){if(e.message)toast("Lỗi giao diện: "+e.message,false);});
